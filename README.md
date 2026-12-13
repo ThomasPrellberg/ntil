@@ -14,7 +14,15 @@ Click the board to enlarge it. Click, scroll or pinch to zoom, drag to pan and c
 
 For each n ≥ 6, let p be the largest odd prime with 2p ≤ n. [Hall, Jackson, Sudbery and Wild (1975)](https://doi.org/10.1016/0097-3165(75)90043-6) give 3(p − 1) points on a grid of side 2p. The browser constructs them on demand using xy ≡ 1 (mod p) and the twelve blocks in [Construction 2.7 and Theorem 2.8 of Kovács, Nagy and Szabó](https://arxiv.org/pdf/2508.07632#page=7). Empty rows and columns extend the configuration to size n. The teal segments show where this improves the stored bounds. In the CSV, these rows have method `hjsw` and source size 2p.
 
-The dashed line at 3/2 provides a reference. The challenge asks for ⌈3n/2⌉ points at the smallest n ≥ 2 where the catalogue falls short. The browser recalculates it whenever the catalogue loads. For asymptotic results, see [entry 98a in the catalogue of optimisation problems](https://teorth.github.io/optimizationproblems/constants/98a.html).
+The grey dashed lines mark 3/2 and 2. The challenge asks for ⌈3n/2⌉ points at the smallest n ≥ 2 where the catalogue falls short. The browser recalculates it whenever the catalogue loads.
+
+## Asymptotic bounds
+
+The plot links to [entry 98a in Terry Tao’s catalogue](https://teorth.github.io/optimizationproblems/constants/98a.html) and marks any bounds strictly between the two grey lines in purple. These bounds apply to C₉₈ = lim inf D(n)/n as n tends to infinity. They play no part in checking individual configurations or setting the challenge. Asterisks follow the source.
+
+GitHub Actions checks the [published summary table](https://github.com/teorth/optimizationproblems/blob/main/README.md) daily at 04:27 UTC. A change to either bound or its asterisk triggers a new [snapshot](docs/bounds.json) and site deployment. Otherwise the check date is refreshed weekly. The date on the plot is the date of the published snapshot. To refresh on demand, run **Verify and publish catalogue** from [Actions](https://github.com/ThomasPrellberg/ntil/actions/workflows/catalogue.yml) on main.
+
+If the table cannot be read unambiguously, the check fails and the last good snapshot stays in place. If the snapshot is missing or eight days old, the browser also tries the public table directly and caches a successful result locally. If that fails, the plot flags the last check date. The finite records load independently.
 
 ## Contributing
 
@@ -42,7 +50,7 @@ Run from the repository root with a C++17 compiler and Python 3.10 or later. The
 ```sh
 c++ -O3 -std=c++17 -pthread tools/verify.cpp -o verify
 python3 -m unittest discover -s tests
-node --test tests/hjsw.test.js
+node --test tests/*.test.js
 python3 tools/catalogue.py check
 python3 tools/catalogue.py build
 python3 -m http.server --directory docs --bind 127.0.0.1

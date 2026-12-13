@@ -6,11 +6,12 @@
 <meta name="referrer" content="no-referrer">
 <title>No three in line · Configuration catalogue</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script defer src="rle.js"></script>
 <script defer src="hjsw.js"></script>
 <script defer src="viewer.js"></script>
-<script defer src="app.js?v=2"></script>
+<script defer src="tao.js"></script>
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -38,7 +39,12 @@
 <div class="plot panel">
 <div class="panelhead"><h2>Density <i>D(n) / n</i></h2><select id="range" aria-label="Chart range"><option value="all">Full range · log scale</option><option value="small">1 – 200</option><option value="near">75 – 200</option><option value="large">200 and up · log scale</option></select></div>
 <div class="chart" id="chart"><canvas id="graph" tabindex="0" role="slider" aria-label="Grid size on the density plot. Use the arrow keys to change the selected size."></canvas><div class="tooltip" id="tip" hidden></div></div>
-<div class="legend"><span><b class="dot"></b>Direct</span><span><b class="stroke"></b>Crop or padding</span><span id="hjswKey"><b class="stroke hjsw"></b><button id="hjswInfo" class="link" aria-label="About the HJSW construction">HJSW</button></span><span id="guideKey"><b class="guide"></b>3/2</span><span><b class="dot accent"></b>Selected</span><span class="axis">Grid size <i>n</i></span></div>
+<div class="legend"><span><b class="dot"></b>Direct</span><span><b class="stroke"></b>Crop or padding</span><span id="hjswKey"><b class="stroke hjsw"></b><button id="hjswInfo" class="link" aria-label="About the HJSW construction">HJSW</button></span><span><b class="dot accent"></b>Selected</span><span class="axis">Grid size <i>n</i></span></div>
+<div class="legend references">
+ <span><b class="guide"></b><span id="guideKey">1.5 and 2.0</span></span>
+ <a id="boundsLink" href="https://teorth.github.io/optimizationproblems/constants/98a.html"><b id="boundGuide" class="guide" hidden></b>Asymptotic bounds <span id="limits"></span><svg><use href="#external"/></svg></a>
+ <span id="checked"></span>
+</div>
 <div class="challenge" id="challenge" hidden>
  <div><strong>First gap below 3/2</strong><p id="gapQuestion"></p></div>
  <a class="link" id="gapLink">View grid <svg><use href="#next"/></svg></a>
@@ -68,11 +74,12 @@
 <h2>About the catalogue</h2>
 <p>Let <i>D(n)</i> be the largest number of points on an <i>n</i> × <i>n</i> integer grid with no three collinear. At most two points can lie in each row. A configuration of <i>2n</i> points therefore settles that grid size.</p>
 <h3>Reading the plot</h3><p>The dots give the best direct configurations held here. The pale line adds the bounds obtained by taking any of the four corner squares of a larger example, or by placing a smaller example on a larger grid. A dip may simply mean that nobody has submitted a configuration for that size. The heights are lower bounds on <i>D(n) / n</i>. The first view starts at <i>n</i> = 2. The grid of side 1 has just one point.</p>
+<p>The grey dashed lines mark the historical benchmark 1.5 and the row bound 2.0. The purple dashes show where the bounds from <a href="https://teorth.github.io/optimizationproblems/constants/98a.html">Terry Tao’s catalogue</a> fall between them. These concern <i>C</i><sub>98</sub> = lim inf <i>D(n) / n</i> as <i>n</i> tends to infinity. Individual grid sizes can fall outside this interval. An asterisk marks a bound awaiting verification in that catalogue. <span id="checkInfo"></span></p>
 <p>Choose a point on the graph or enter a grid size up to 1,000,000. Select the board to enlarge it. Click, scroll or pinch to zoom, drag to pan and choose Fit to see the whole grid. On a keyboard use + and −, the arrow keys and Home. On large grids the marks overlap until you zoom in. Downloads always contain the full configuration.</p>
 <p>The rotation field records the smallest nontrivial rotation that preserves the displayed set.</p>
 <h3 id="hjswHeading">The HJSW construction</h3>
 <p>For each <i>n</i> ≥ 6, take the largest odd prime <i>p</i> with 2<i>p</i> ≤ <i>n</i>. Hall, Jackson, Sudbery and Wild (1975) give 3(<i>p</i> − 1) points in a square of side 2<i>p</i>. Wherever this improves the catalogue, the plot shows the result in teal. The browser generates the points from <i>xy</i> ≡ 1 (mod <i>p</i>) using <a href="https://arxiv.org/pdf/2508.07632#page=7">Construction 2.7 and Theorem 2.8</a> and leaves any extra rows and columns empty.</p>
-<p>The dashed line at 3/2 is a historical benchmark. The challenge picks the first size from <i>n</i> = 2 where the catalogue falls short of that density. See <a href="https://teorth.github.io/optimizationproblems/constants/98a.html">Terry Tao’s catalogue</a> for asymptotic bounds.</p>
+<p>The challenge picks the first size from <i>n</i> = 2 where the catalogue falls short of density 3/2.</p>
 <h3>Checking a configuration</h3><p>Each direct example passes an <a href="https://github.com/ThomasPrellberg/ntil/blob/main/tools/verify.cpp">exact integer check</a> of the coordinates and directions through each point. Cropping and padding preserve the property. This is a collection of verified examples, with no claim of completeness or priority.</p>
 <p>Sources include <a href="https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html">Achim Flammenkamp’s collection</a>, the <a href="https://oeis.org/A272651">OEIS</a> and <a href="https://rstation.ai/problems/no_three_in_line">rStation</a>. Follow each example’s source link for details. See also <a href="https://leapsinbounds.org/constants/">Leaps in Bounds</a>.</p>
 <h3>Run-length encoding</h3><p>The first line gives the square’s dimensions. Read each row from left to right. <code>b</code> means blank, <code>o</code> means occupied, <code>$</code> starts the next row and <code>!</code> ends the pattern. A number repeats the next symbol. Trailing blanks may be omitted. Coordinates start at (0, 0) in the upper left.</p>

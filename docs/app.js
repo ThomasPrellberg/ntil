@@ -6,6 +6,33 @@ const blue='#214bc9', orange='#dd6327', teal='#007968';
 const rotations={rot4:'90°',rot2:'180°',none:'None'};
 let records,lookup,boards,selected,points=[],code='',maxN,plot,hover=0;
 const cache=new Map();
+let bounds;
+function showBounds(data,stale){
+  if(data)bounds=data;
+  const label=b=>b.label+(b.starred?'*':'');
+  const link=$('boundsLink');
+  let status='Check unavailable';
+  if(bounds){
+    const {lower,upper,checked}=bounds;
+    $('limits').textContent=label(lower)+' ≤ C₉₈ ≤ '+label(upper);
+    const when=new Date(checked).toLocaleDateString('en-GB',{dateStyle:'medium',timeZone:'UTC'});
+    status=(stale?'Last checked ':'Checked ')+when;
+    if(selected)drawChart();
+  }
+  $('checked').textContent=status;
+  $('checked').classList.toggle('stale',stale);
+  $('checkInfo').textContent=status+'.';
+  link.title='Terry Tao’s catalogue · 98a · '+status+
+    (bounds&&(bounds.lower.starred||bounds.upper.starred)?' · * Awaiting verification':'');
+}
+
+// Also refresh a plot left open overnight, including on return to a suspended tab.
+let lastCheck=0;
+function refreshBounds(){
+  if(document.hidden||Date.now()-lastCheck<3600000)return;
+  lastCheck=Date.now();
+  TaoBounds.load(showBounds);
+}
 function record(n){
   let l=0,h=lookup.length;
   while(l+1<h){const m=(l+h)>>1;if(lookup[m][0]<=n)l=m;else h=m}
@@ -68,7 +95,8 @@ function drawChart(){
   const step=floor<.9?.5:floor<1.25?.25:.1;
   floor=Math.max(0,Math.floor((floor-.01)/step)*step);
   $('hjswKey').hidden=!hasHJSW;
-  $('guideKey').hidden=floor>1.5;
+  const guideText=floor>1.5?'2.0':'1.5 and 2.0';
+  if($('guideKey').textContent!==guideText)$('guideKey').textContent=guideText;
   const y=z=>bottom-(bottom-top)*(z-floor)/(2-floor);
   const axisFont='12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
   g.font=axisFont;g.textAlign='right';g.textBaseline='middle';g.lineWidth=1;
@@ -76,7 +104,8 @@ function drawChart(){
     const t=2-i*step;if(t<floor-.00001)break;
     const yy=Math.round(y(t))+.5;
     g.fillStyle='#586780';g.fillText(t.toFixed(step===.25?2:1),left-8,yy);
-    g.strokeStyle=i?'#e0e6f0':'#b5c3d9';g.beginPath();g.moveTo(left,yy);g.lineTo(right,yy);g.stroke();
+    if(!i||Math.abs(t-1.5)<.00001)continue;
+    g.strokeStyle='#e0e6f0';g.beginPath();g.moveTo(left,yy);g.lineTo(right,yy);g.stroke();
   }
   const ticks=log?[min,5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000,500000,max]:
     mode==='small'?[1,25,50,75,100,125,150,175,200]:[75,90,100,110,120,130,140,150,160,170,180,190,200];
@@ -91,10 +120,20 @@ function drawChart(){
   for(const [xx,lo,hi] of data){g.lineTo(xx,y(hi));if(lo!==hi)g.lineTo(xx,y(lo))}
   g.lineTo(right,bottom);g.lineTo(left,bottom);g.closePath();
   const grad=g.createLinearGradient(0,top,0,bottom);grad.addColorStop(0,'#e2edffda');grad.addColorStop(1,'#f1f6ff45');g.fillStyle=grad;g.fill();
-  if(floor<=1.5){
-    g.beginPath();g.moveTo(left,y(1.5));g.lineTo(right,y(1.5));
-    g.setLineDash([5,4]);g.strokeStyle='#79718f';g.lineWidth=1.35;g.stroke();g.setLineDash([]);
+  // Keep both fixed references even if the asymptotic upper bound improves.
+  const guides=new Set([1.5,2]);
+  if(bounds){guides.add(bounds.lower.value);guides.add(bounds.upper.value)}
+  let highlighted=false;
+  g.setLineDash([5,4]);g.lineWidth=1.35;
+  for(const height of guides){
+    if(height<floor)continue;
+    const fixed=height===1.5||height===2;
+    if(!fixed)highlighted=true;
+    g.strokeStyle=fixed?'#79718f':'#9a5194';
+    g.beginPath();g.moveTo(left,y(height));g.lineTo(right,y(height));g.stroke();
   }
+  $('boundGuide').hidden=!highlighted;
+  g.setLineDash([]);
   g.lineJoin='round';g.lineCap='round';
   for(const generated of [false,true]){
     if(generated&&!hasHJSW)continue;
@@ -316,6 +355,9 @@ async function init(){
   }catch(err){$('load').hidden=false;$('load').textContent='The catalogue could not load. Refresh the page to try again.';console.error(err)}
 }
 init();
+refreshBounds();
+document.addEventListener('visibilitychange',refreshBounds);
+setInterval(refreshBounds,3600000);
 
 let worker,issueText='';
 function reset(){

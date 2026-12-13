@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '27 4 * * *'
   issues:
     types: [opened, edited]
 
@@ -15,6 +17,33 @@ concurrency:
 permissions: {}
 
 jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.bounds.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Check both bounds in catalogue entry 98a
+        id: bounds
+        run: |
+          set -eu
+          node --test tests/tao.test.js
+          node tools/update-bounds.js
+          if ! git diff --quiet -- docs/bounds.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add docs/bounds.json
+            git commit -m 'Refresh asymptotic bounds from catalogue entry 98a'
+            git push origin HEAD:main
+            echo 'changed=yes' >> "$GITHUB_OUTPUT"
+          fi
+
   submit:
     if: github.event_name == 'issues' && startsWith(github.event.issue.title, '[NTIL]') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -60,9 +89,11 @@ jobs:
   # Push events created by GITHUB_TOKEN do not trigger another workflow.
   # Publish within this run, using a fresh checkout of the accepted commit.
   build:
-    needs: submit
+    needs: [submit, refresh]
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' &&
+      needs.refresh.result != 'failure' &&
+      (github.event_name != 'schedule' || needs.refresh.outputs.changed == 'yes') &&
       (github.event_name != 'issues' || needs.submit.outputs.accepted == 'yes')
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -77,7 +108,7 @@ jobs:
         run: |
           c++ -O3 -std=c++17 -pthread tools/verify.cpp -o verify
           python3 -m unittest discover -s tests
-          node --test tests/hjsw.test.js
+          node --test tests/*.test.js
           python3 tools/catalogue.py check
           python3 tools/catalogue.py build
           test -s docs/index.html

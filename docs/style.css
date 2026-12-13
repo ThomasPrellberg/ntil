@@ -47,6 +47,17 @@ dialog{color:var(--ink);padding:30px;max-width:min(560px,93vw);width:100%;max-he
 }
 .legend .hjsw{background:#007968}
 .legend .guide{width:17px;border-top:2px dashed #79718f}
+.plot .legend:not(.references){padding-bottom:0}
+.references{padding-top:7px;gap:6px 18px}
+#boundsLink{display:inline-flex;align-items:center;gap:6px;color:#864580;text-decoration:none}
+#boundsLink:hover{text-decoration:underline}
+#boundsLink svg{width:13px;height:13px}
+#boundGuide{border-color:#9a5194}
+#limits{font-weight:500;overflow-wrap:anywhere}
+#checked{margin-left:auto;font-size:11.5px}
+#checked.stale{color:#934712}
+@media(max-width:1150px){#checked:not(.stale){display:none}}
+@media(max-width:570px){.references{column-gap:10px}#boundsLink{gap:4px;flex-wrap:wrap}}
 #hjswInfo{font:inherit;color:#006e60;text-decoration:underline dotted;text-underline-offset:3px}
 .challenge{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--grid);background:#f7f9fe;padding:14px 23px 16px}
 .challenge strong{font-size:15px;font-weight:600;letter-spacing:-.2px}

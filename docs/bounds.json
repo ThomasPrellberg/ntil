@@ -1,0 +1,13 @@
+{
+  "checked": "2026-12-13",
+  "lower": {
+    "value": 1.5630813,
+    "label": "1.5630813",
+    "starred": true
+  },
+  "upper": {
+    "value": 2,
+    "label": "2",
+    "starred": false
+  }
+}
