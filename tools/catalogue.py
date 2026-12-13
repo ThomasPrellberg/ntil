@@ -1,6 +1,7 @@
 """Storage, exact checking and static export of the no-three-in-line catalogue."""
 from collections import defaultdict
 import json
+from math import isqrt
 from pathlib import Path
 import re
 import subprocess
@@ -136,8 +137,22 @@ def bounds(records):
     return result
 
 
+def hjsw_bound(n):
+    """Pad the Hall–Jackson–Sudbery–Wild construction on the largest fitting 2p grid."""
+    p = n // 2
+    if p % 2 == 0:
+        p -= 1
+    while p >= 3:
+        if all(p % d for d in range(3, isqrt(p) + 1, 2)):
+            return 3 * (p - 1)
+        p -= 2
+    return 0
+
+
 def bound(n):
-    return next((row[1] for row in reversed(bounds(sources())) if row[0]<=n),0)
+    # The browser generates HJSW configurations on demand, outside the static lookup.
+    stored = next((row[1] for row in reversed(bounds(sources())) if row[0]<=n),0)
+    return max(stored, hjsw_bound(n))
 
 
 def symmetry(n,p):

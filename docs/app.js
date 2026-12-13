@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('en-GB');
 const repo='https://github.com/ThomasPrellberg/ntil';
-const blue='#214bc9', orange='#dd6327';
+const blue='#214bc9', orange='#dd6327', teal='#007968';
 const rotations={rot4:'90°',rot2:'180°',none:'None'};
 let records,lookup,boards,selected,points=[],code='',maxN,plot,hover=0;
 const cache=new Map();
@@ -10,7 +10,22 @@ function record(n){
   let l=0,h=lookup.length;
   while(l+1<h){const m=(l+h)>>1;if(lookup[m][0]<=n)l=m;else h=m}
   const [,k,source,c,file=source]=lookup[l];
+  if(c===-1)return {n,k,source,hjsw:true,p:source/2,direct:false};
   return {n,k,source,c,file,direct:n===source,original:boards.get(file)};
+}
+function challenge(){
+  const n=HJSW.gap(lookup,1000000);
+  if(n===null)return;
+  const target=Math.ceil(3*n/2);
+  $('gapQuestion').textContent='Can you fit '+fmt(target)+' points on a '+fmt(n)+' × '+fmt(n)+' grid? We have '+fmt(record(n).k)+'.';
+  const link=$('gapLink');
+  link.href='#n='+n;
+  link.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();select(n);
+    if(innerWidth<=850)$('preview').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  $('challenge').hidden=false;
 }
 function scale(canvas){
   const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -35,22 +50,25 @@ function drawChart(){
   const x=n=>left+(right-left)*(f(n)-base)/span;
   const at=xx=>{const v=base+(xx-left)/(right-left)*span;return Math.max(min,Math.min(max,Math.round(log?Math.exp(v):v)))};
   const data=[];
-  let floor=2,idx=0;
+  let floor=2,idx=0,hasHJSW=false;
   while(idx<lookup.length-1&&lookup[idx+1][0]<=min)idx++;
   for(let n=min;n<=max;){
     const end=Math.min(max,(lookup[idx+1]?.[0]||max+1)-1);
-    const k=lookup[idx][1];
+    const k=lookup[idx][1],generated=lookup[idx][3]===-1;
+    if(generated)hasHJSW=true;
     const last=data.at(-1);
-    if(last&&Math.abs(x(end)-last[0])<.45){
+    if(last&&last[3]===generated&&Math.abs(x(end)-last[0])<.45){
       last[1]=Math.min(last[1],k/end);last[2]=Math.max(last[2],k/n);
     }else{
-      data.push([x(n),k/n,k/n]);
-      if(end!==n)data.push([x(end),k/end,k/end]);
+      data.push([x(n),k/n,k/n,generated]);
+      if(end!==n)data.push([x(end),k/end,k/end,generated]);
     }
     floor=Math.min(floor,k/end);n=end+1;idx++;
   }
-  const step=floor<.9?.5:floor<1.5?.25:.1;
+  const step=floor<.9?.5:floor<1.25?.25:.1;
   floor=Math.max(0,Math.floor((floor-.01)/step)*step);
+  $('hjswKey').hidden=!hasHJSW;
+  $('guideKey').hidden=floor>1.5;
   const y=z=>bottom-(bottom-top)*(z-floor)/(2-floor);
   const axisFont='12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
   g.font=axisFont;g.textAlign='right';g.textBaseline='middle';g.lineWidth=1;
@@ -71,9 +89,29 @@ function drawChart(){
   }
   g.beginPath();
   for(const [xx,lo,hi] of data){g.lineTo(xx,y(hi));if(lo!==hi)g.lineTo(xx,y(lo))}
-  g.strokeStyle='#8eacdd';g.lineWidth=1.65;g.lineJoin='round';g.stroke();
   g.lineTo(right,bottom);g.lineTo(left,bottom);g.closePath();
   const grad=g.createLinearGradient(0,top,0,bottom);grad.addColorStop(0,'#e2edffda');grad.addColorStop(1,'#f1f6ff45');g.fillStyle=grad;g.fill();
+  if(floor<=1.5){
+    g.beginPath();g.moveTo(left,y(1.5));g.lineTo(right,y(1.5));
+    g.setLineDash([5,4]);g.strokeStyle='#79718f';g.lineWidth=1.35;g.stroke();g.setLineDash([]);
+  }
+  g.lineJoin='round';g.lineCap='round';
+  for(const generated of [false,true]){
+    if(generated&&!hasHJSW)continue;
+    g.beginPath();
+    for(let i=0;i<data.length;i++){
+      const [xx,lo,hi,kind]=data[i];
+      if(kind!==generated)continue;
+      if(i===0)g.moveTo(xx,y(hi));
+      else{
+        const [prevX,prevLo,,prevKind]=data[i-1];
+        if(prevKind!==kind)g.moveTo(prevX,y(prevLo));
+        g.lineTo(xx,y(hi));
+      }
+      if(lo!==hi)g.lineTo(xx,y(lo));
+    }
+    g.strokeStyle=generated?teal:'#8eacdd';g.lineWidth=generated?2:1.65;g.stroke();
+  }
   const visible=records.filter(r=>r.n>=min&&r.n<=max&&record(r.n).direct);
   for(const r of visible){
     g.fillStyle=blue;g.beginPath();g.arc(x(r.n),y(r.k/r.n),w<450?2.55:3.35,0,Math.PI*2);g.fill();
@@ -106,7 +144,7 @@ $('graph').onpointermove=e=>{
   const n=onGraph(e);if(hover===n)return;
   hover=n;drawChart();
   const r=record(n),tip=$('tip');
-  tip.innerHTML='<b>'+fmt(n)+' × '+fmt(n)+'</b> · '+fmt(r.k)+' points<br>'+ (r.k/n).toFixed(5)+' · '+(r.direct?'Direct':r.source>n?'Cropped':'Padded');
+  tip.innerHTML='<b>'+fmt(n)+' × '+fmt(n)+'</b> · '+fmt(r.k)+' points<br>'+ (r.k/n).toFixed(5)+' · '+(r.hjsw?'HJSW · p = '+fmt(r.p):r.direct?'Direct':r.source>n?'Cropped':'Padded');
   tip.hidden=false;
   const xx=plot.x(n),yy=plot.y(r.k/n);
   tip.style.left=(xx>plot.w/2?Math.max(0,xx-tip.offsetWidth-12):Math.min(plot.w-tip.offsetWidth,xx+12))+'px';
@@ -125,39 +163,9 @@ $('range').onchange=()=>{
   if(selected.n<plot.min||selected.n>plot.max)select($('range').value==='large'?1000:100);
 };
 
-function drawBoard(canvas){
-  if(!selected)return;
-  const {g,w,h}=scale(canvas);
-  if(!w)return;
-  const n=selected.n,s=w/n;
-  g.fillStyle='#fbfcff';g.fillRect(0,0,w,h);
-  const gap=s>=3?1:Math.max(1,Math.round(n/20));
-  g.lineWidth=.65;
-  for(let i=gap;i<n;i+=gap){
-    g.strokeStyle=gap===1&&i%10!==0?'#e3e9f4':'#c7d4e9';
-    g.beginPath();g.moveTo(0,i*s);g.lineTo(w,i*s);g.moveTo(i*s,0);g.lineTo(i*s,h);g.stroke();
-  }
-  const rad=Math.min(13,Math.max(1.65,s*.44));
-  if(n>600){
-    // One colour per occupied display bin, with increasing opacity for overlap.
-    g.fillStyle='rgba(21,66,195,'+Math.min(.95,Math.max(.12,17/Math.sqrt(points.length||1)))+')';
-    const dot=Math.min(2.3,Math.max(1.2,w/390));
-    for(const [x,y] of points)g.fillRect((x+.5)*s-dot/2,(y+.5)*s-dot/2,dot,dot);
-  }else{
-    g.fillStyle='#163daf';
-    for(const [x,y] of points){g.beginPath();g.arc((x+.5)*s,(y+.5)*s,rad,0,Math.PI*2);g.fill()}
-  }
-}
-for(const canvas of [$('board'),$('bigBoard')]){
-  const label=canvas.nextElementSibling;
-  canvas.onpointermove=e=>{
-    const n=selected.n;
-    label.hidden=false;
-    label.textContent='('+Math.floor(n*e.offsetX/canvas.clientWidth)+', '+Math.floor(n*e.offsetY/canvas.clientHeight)+')';
-  };
-  canvas.onpointerleave=()=>label.hidden=true;
-}
+const showBoard=createBoardViewer(scale);
 function sourceName(r){
+  if(r.hjsw)return 'HJSW · p = '+fmt(r.p);
   return r.direct?r.original.credit:(r.source>r.n?'Crop of ':'Padded from ')+fmt(r.source);
 }
 function renderTable(){
@@ -204,6 +212,20 @@ $('back').onclick=()=>select(neighbour(-1));
 $('forward').onclick=()=>select(neighbour(1));
 function metadata(r){
   const meta=$('credit'),o=r.original;meta.replaceChildren();
+  if(r.hjsw){
+    const name=document.createElement('a');
+    name.href='https://arxiv.org/pdf/2508.07632#page=7';name.rel='noopener';name.target='_blank';
+    name.innerHTML='Hall, Jackson, Sudbery &amp; Wild (1975) <svg><use href="#external"/></svg>';
+    meta.append(name,document.createElement('br'),'Modular hyperbola · p = '+fmt(r.p)+' · 3(p − 1) points');
+    const other=boards.get(r.n);
+    if(other){
+      const link=document.createElement('a');link.className='origin';
+      link.href='boards/'+r.n+'.rle';link.download=r.n+'.rle';
+      link.textContent=fmt(other.k)+' points by '+other.credit+' · RLE';
+      meta.append(link);
+    }
+    return;
+  }
   const name=document.createElement(o.source?'a':'b');name.textContent=o.credit;
   if(o.source){
     name.href=o.source;name.rel='noopener';name.target='_blank';
@@ -213,9 +235,10 @@ function metadata(r){
   meta.append(document.createTextNode(o.method+(o.date?' · '+new Date(o.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'')));
   if(!r.direct){
     const a=document.createElement('a');a.className='origin';
-    a.href=o.archive?'boards/'+r.file+'.rle':'#n='+r.source;
+    const earlier=o.archive||!record(r.source).direct;
+    a.href=earlier?'boards/'+r.file+'.rle':'#n='+r.source;
     a.textContent=(r.source>r.n?'Cropped from ':'Padded from ')+fmt(r.source)+' × '+fmt(r.source);
-    if(o.archive){a.textContent+=' · earlier RLE';a.download=r.file+'.rle'}
+    if(earlier){a.textContent+=' · source RLE';a.download=r.file+'.rle'}
     meta.append(a);
   }
 }
@@ -234,9 +257,9 @@ async function select(n){
   $('back').disabled=!neighbour(-1);$('forward').disabled=!neighbour(1);
   const buttons=[$('copyBtn'),$('saveRLE'),$('saveXY'),$('expandBtn')];
   buttons.forEach(b=>b.disabled=true);
-  metadata(r);renderTable();hideTip();drawBoard($('board'));
+  metadata(r);renderTable();hideTip();showBoard(n,points);
   try{
-    if(!cache.has(r.file)){
+    if(!r.hjsw&&!cache.has(r.file)){
       const res=await fetch('boards/'+r.file+'.rle?k='+r.original.k);
       if(!res.ok)throw Error('Board unavailable');
       const text=await res.text(), result=RLE.parse(text);
@@ -244,13 +267,17 @@ async function select(n){
       cache.set(r.file,{text,coords:result.points});
     }
     if(r!==selected)return;
-    const {text,coords}=cache.get(r.file);
-    const dx=r.c&1?r.source-n:0,dy=r.c&2?r.source-n:0;
-    points=r.source<=n?coords:coords.filter(([x,y])=>x>=dx&&x<dx+n&&y>=dy&&y<dy+n).map(([x,y])=>[x-dx,y-dy]);
+    if(r.hjsw){
+      points=HJSW.points(r.p);
+    }else{
+      const {coords}=cache.get(r.file);
+      const dx=r.c&1?r.source-n:0,dy=r.c&2?r.source-n:0;
+      points=r.source<=n?coords:coords.filter(([x,y])=>x>=dx&&x<dx+n&&y>=dy&&y<dy+n).map(([x,y])=>[x-dx,y-dy]);
+    }
     if(points.length!==r.k)throw Error('Unexpected count');
-    code=r.direct?text:RLE.encode(n,points);
+    code=r.direct?cache.get(r.file).text:RLE.encode(n,points);
     $('sym').textContent=rotations[r.direct?r.original.sym:RLE.symmetry(n,points)];
-    $('code').value=code;drawBoard($('board'));buttons.forEach(b=>b.disabled=false);
+    $('code').value=code;showBoard(n,points);buttons.forEach(b=>b.disabled=false);
   }catch(err){
     if(selected===r)$('copyStatus').textContent='Could not load this configuration. Please refresh.';
     console.error(err);
@@ -269,10 +296,8 @@ $('copyBtn').onclick=async()=>{
   catch{$('inspect').open=true;$('code').select();$('copyStatus').textContent='The RLE is selected. Use your usual copy shortcut.'}
 };
 $('csv').onclick=()=>download('ntil-bounds.csv','n,k,k_over_n,source_n,method\n'+
-  Array.from({length:maxN},(_,i)=>{const r=record(i+1);return [r.n,r.k,(r.k/r.n).toFixed(10),r.source,r.direct?'direct':r.source>r.n?'crop':'padding'].join(',')}).join('\n')+'\n');
-$('expandBtn').onclick=()=>{$('bigDlg').showModal();drawBoard($('bigBoard'))};
-const ro=new ResizeObserver(()=>{if(selected){drawChart();drawBoard($('board'));if($('bigDlg').open)drawBoard($('bigBoard'))}});
-for(const id of ['chart','board','bigBoard'])ro.observe($(id));
+  Array.from({length:maxN},(_,i)=>{const r=record(i+1);return [r.n,r.k,(r.k/r.n).toFixed(10),r.source,r.hjsw?'hjsw':r.direct?'direct':r.source>r.n?'crop':'padding'].join(',')}).join('\n')+'\n');
+new ResizeObserver(()=>{if(selected)drawChart()}).observe($('chart'));
 window.onhashchange=()=>{if(records)select(hashN())};
 function hashN(){const n=Number(location.hash.slice(3));return /^#n=\d+$/.test(location.hash)&&n>=1&&n<=1e6?n:100}
 async function init(){
@@ -280,10 +305,12 @@ async function init(){
     const res=await fetch('catalogue.json');
     if(!res.ok)throw Error('Catalogue unavailable');
     const data=await res.json();
-    ({records,lookup}=data);
+    records=data.records;
+    lookup=HJSW.merge(data.lookup,1000000);
     boards=new Map(records.map(r=>[r.n,r]));
     for(const r of data.archive||[])boards.set(r.archive,r);
     maxN=records.at(-1).n;
+    challenge();
     $('layout').hidden=false;$('load').hidden=true;
     await select(hashN());
   }catch(err){$('load').hidden=false;$('load').textContent='The catalogue could not load. Refresh the page to try again.';console.error(err)}
@@ -301,6 +328,7 @@ function result(text,error=false){
 }
 function sample(){reset();$('entry').value='x = 3, y = 3\n2o$obo$b2o!';$('entrySize').value=''}
 $('about').onclick=()=>{$('infoDlg').showModal();$('infoDlg').scrollTop=0};
+$('hjswInfo').onclick=()=>{$('infoDlg').showModal();$('hjswHeading').scrollIntoView({block:'start'})};
 $('format').onclick=()=>{$('infoDlg').showModal();$('infoDlg').scrollTop=$('infoDlg').scrollHeight};
 $('helpRLE').onclick=$('format').onclick;
 $('submit').onclick=()=>{$('submitDlg').showModal();$('submitDlg').scrollTop=0};

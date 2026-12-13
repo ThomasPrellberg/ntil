@@ -8,6 +8,14 @@ The catalogue records the best verified examples contributed here. It makes no c
 
 When a larger configuration replaces an earlier one on the same grid, the earlier example can still give a better crop on a smaller grid. The catalogue keeps these bounds and links to the original RLE.
 
+Click the board to enlarge it. Click, scroll or pinch to zoom, drag to pan and choose **Fit** to reset the view. Keyboard controls are +, −, the arrow keys and Home. The viewer redraws from the original coordinates at each magnification. RLE and coordinate downloads always contain the full configuration.
+
+## The 3/2 benchmark
+
+For each n ≥ 6, let p be the largest odd prime with 2p ≤ n. [Hall, Jackson, Sudbery and Wild (1975)](https://doi.org/10.1016/0097-3165(75)90043-6) give 3(p − 1) points on a grid of side 2p. The browser constructs them on demand using xy ≡ 1 (mod p) and the twelve blocks in [Construction 2.7 and Theorem 2.8 of Kovács, Nagy and Szabó](https://arxiv.org/pdf/2508.07632#page=7). Empty rows and columns extend the configuration to size n. The teal segments show where this improves the stored bounds. In the CSV, these rows have method `hjsw` and source size 2p.
+
+The dashed line at 3/2 provides a reference. The challenge asks for ⌈3n/2⌉ points at the smallest n ≥ 2 where the catalogue falls short. The browser recalculates it whenever the catalogue loads. For asymptotic results, see [entry 98a in the catalogue of optimisation problems](https://teorth.github.io/optimizationproblems/constants/98a.html).
+
 ## Contributing
 
 Choose **Submit RLE** on the website. Paste a pattern or open a file. The first check runs locally. If the configuration improves the catalogue, the site prepares a GitHub issue. Review it and submit it to publish your example. Your GitHub handle and a link to the issue will be recorded. Please credit collaborators and give references in the issue text. For a correction or an attribution request, use an ordinary issue.
@@ -21,7 +29,7 @@ x = 3, y = 3
 
 The input uses [Conway RLE](https://conwaylife.com/wiki/Run_Length_Encoded). Read from left to right and from top to bottom. A blank cell is `b`, an occupied cell is `o`, `$` advances one row and `!` terminates the pattern. A decimal prefix repeats a symbol. Trailing blank cells may be omitted. In the coordinate export, each line gives x and y, both starting at zero in the upper left.
 
-The workflow checks new or edited issues from their original authors. A strict improvement must pass an independent integer check before the workflow commits the record and publishes the updated site. Use the [Actions log](https://github.com/ThomasPrellberg/ntil/actions) to check the result. Ties leave the catalogue unchanged. A failed check does not establish an upper bound.
+The workflow checks new or edited issues from their original authors. A submission must beat both the stored bounds and the HJSW construction. It must also pass an independent integer check before the workflow commits the record and publishes the updated site. Use the [Actions log](https://github.com/ThomasPrellberg/ntil/actions) to check the result. Ties leave the catalogue unchanged. A failed check does not establish an upper bound.
 
 GitHub issues have a size limit. For large submissions, attach a plain text RLE file to a regular issue for manual review, or make a pull request adding a record to [data/records.json](data/records.json). The site supports side lengths up to one million. The browser checker accepts up to 120,000 points. For larger examples use the command-line checker. Checking time is quadratic in the number of points.
 
@@ -29,11 +37,12 @@ GitHub issues have a size limit. For large submissions, attach a plain text RLE 
 
 The verifier scans the points through each pivot. It groups directions by their slopes modulo a prime greater than the grid side and resolves collisions by exact integer cross multiplication. It checks vertical triples separately. Each triple would be detected at its earliest pivot.
 
-Run from the repository root with a C++17 compiler and Python 3.10 or later.
+Run from the repository root with a C++17 compiler and Python 3.10 or later. The browser construction tests also use Node.js 20 or later.
 
 ```sh
 c++ -O3 -std=c++17 -pthread tools/verify.cpp -o verify
 python3 -m unittest discover -s tests
+node --test tests/hjsw.test.js
 python3 tools/catalogue.py check
 python3 tools/catalogue.py build
 python3 -m http.server --directory docs --bind 127.0.0.1

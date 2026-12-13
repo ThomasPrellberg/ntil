@@ -26,6 +26,18 @@ class TestCatalogue(unittest.TestCase):
         self.assertIn([2,3,4,1],b)
         self.assertEqual(b[-1],[4,4,4,0])
 
+    def test_hjsw_sizes(self):
+        for n, k in [(1,0),(5,0),(6,6),(9,6),(10,12),(18,18),(21,18),
+                     (22,30),(755,1116),(41962,62940),(64000,95970)]:
+            with self.subTest(n=n):
+                self.assertEqual(c.hjsw_bound(n),k)
+
+    def test_submission_bound_includes_hjsw(self):
+        with patch.object(c,'bounds',return_value=[[300,528,300,0],[755,1055,755,0]]):
+            self.assertEqual(c.bound(353),528)   # Existing padding wins
+            self.assertEqual(c.bound(358),534)   # HJSW improves the padding
+            self.assertEqual(c.bound(755),1116)  # HJSW improves a direct entry
+
     def test_improvement_preserves_earlier_crop(self):
         old=[(0,0),(1,0),(0,1),(1,1)]
         new=[(0,0),(3,0),(1,1),(0,3),(2,3)]

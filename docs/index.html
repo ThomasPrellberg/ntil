@@ -6,9 +6,11 @@
 <meta name="referrer" content="no-referrer">
 <title>No three in line · Configuration catalogue</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script defer src="rle.js"></script>
-<script defer src="app.js"></script>
+<script defer src="hjsw.js"></script>
+<script defer src="viewer.js"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -36,7 +38,11 @@
 <div class="plot panel">
 <div class="panelhead"><h2>Density <i>D(n) / n</i></h2><select id="range" aria-label="Chart range"><option value="all">Full range · log scale</option><option value="small">1 – 200</option><option value="near">75 – 200</option><option value="large">200 and up · log scale</option></select></div>
 <div class="chart" id="chart"><canvas id="graph" tabindex="0" role="slider" aria-label="Grid size on the density plot. Use the arrow keys to change the selected size."></canvas><div class="tooltip" id="tip" hidden></div></div>
-<div class="legend"><span><b class="dot"></b>Direct</span><span><b class="stroke"></b>Crop or padding</span><span><b class="dot accent"></b>Selected</span><span class="axis">Grid size <i>n</i></span></div>
+<div class="legend"><span><b class="dot"></b>Direct</span><span><b class="stroke"></b>Crop or padding</span><span id="hjswKey"><b class="stroke hjsw"></b><button id="hjswInfo" class="link" aria-label="About the HJSW construction">HJSW</button></span><span id="guideKey"><b class="guide"></b>3/2</span><span><b class="dot accent"></b>Selected</span><span class="axis">Grid size <i>n</i></span></div>
+<div class="challenge" id="challenge" hidden>
+ <div><strong>First gap below 3/2</strong><p id="gapQuestion"></p></div>
+ <a class="link" id="gapLink">View grid <svg><use href="#next"/></svg></a>
+</div>
 </div>
 <aside class="board panel" id="preview">
 <div class="panelhead"><div class="identity"><h2 id="boardTitle"></h2><span id="boardCount"></span></div><div class="controls"><button id="back" title="Previous configuration" aria-label="Previous configuration"><svg><use href="#prev"/></svg></button><button id="forward" title="Next configuration" aria-label="Next configuration"><svg><use href="#next"/></svg></button><button id="expandBtn" title="Enlarge board" aria-label="Enlarge board"><svg><use href="#expand"/></svg></button></div></div>
@@ -56,13 +62,17 @@
 <div class="caption"><span id="count"></span><button class="link" id="csv"><svg><use href="#down"/></svg>CSV</button></div>
 </section>
 </div>
-<footer><span>Thomas Prellberg</span><a href="https://github.com/ThomasPrellberg/ntil/blob/main/tools/verify.cpp">Exact verifier <svg><use href="#external"/></svg></a><button id="format" class="link">RLE format</button></footer>
+<footer><span>Thomas Prellberg</span><a href="https://teorth.github.io/optimizationproblems/constants/98a.html">Asymptotic bounds <svg><use href="#external"/></svg></a><a href="https://github.com/ThomasPrellberg/ntil/blob/main/tools/verify.cpp">Exact verifier <svg><use href="#external"/></svg></a><button id="format" class="link">RLE format</button></footer>
 </main>
 <dialog id="infoDlg"><button class="icon close" aria-label="Close"><svg><use href="#close"/></svg></button>
 <h2>About the catalogue</h2>
 <p>Let <i>D(n)</i> be the largest number of points on an <i>n</i> × <i>n</i> integer grid with no three collinear. At most two points can lie in each row. A configuration of <i>2n</i> points therefore settles that grid size.</p>
 <h3>Reading the plot</h3><p>The dots give the best direct configurations held here. The pale line adds the bounds obtained by taking any of the four corner squares of a larger example, or by placing a smaller example on a larger grid. A dip may simply mean that nobody has submitted a configuration for that size. The heights are lower bounds on <i>D(n) / n</i>. The first view starts at <i>n</i> = 2. The grid of side 1 has just one point.</p>
-<p>Choose a point on the graph or enter a grid size up to 1,000,000. You can inspect the resulting coordinates even for a derived bound. The rotation field records the smallest nontrivial rotation that preserves the displayed set.</p>
+<p>Choose a point on the graph or enter a grid size up to 1,000,000. Select the board to enlarge it. Click, scroll or pinch to zoom, drag to pan and choose Fit to see the whole grid. On a keyboard use + and −, the arrow keys and Home. On large grids the marks overlap until you zoom in. Downloads always contain the full configuration.</p>
+<p>The rotation field records the smallest nontrivial rotation that preserves the displayed set.</p>
+<h3 id="hjswHeading">The HJSW construction</h3>
+<p>For each <i>n</i> ≥ 6, take the largest odd prime <i>p</i> with 2<i>p</i> ≤ <i>n</i>. Hall, Jackson, Sudbery and Wild (1975) give 3(<i>p</i> − 1) points in a square of side 2<i>p</i>. Wherever this improves the catalogue, the plot shows the result in teal. The browser generates the points from <i>xy</i> ≡ 1 (mod <i>p</i>) using <a href="https://arxiv.org/pdf/2508.07632#page=7">Construction 2.7 and Theorem 2.8</a> and leaves any extra rows and columns empty.</p>
+<p>The dashed line at 3/2 is a historical benchmark. The challenge picks the first size from <i>n</i> = 2 where the catalogue falls short of that density. See <a href="https://teorth.github.io/optimizationproblems/constants/98a.html">Terry Tao’s catalogue</a> for asymptotic bounds.</p>
 <h3>Checking a configuration</h3><p>Each direct example passes an <a href="https://github.com/ThomasPrellberg/ntil/blob/main/tools/verify.cpp">exact integer check</a> of the coordinates and directions through each point. Cropping and padding preserve the property. This is a collection of verified examples, with no claim of completeness or priority.</p>
 <p>Sources include <a href="https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html">Achim Flammenkamp’s collection</a>, the <a href="https://oeis.org/A272651">OEIS</a> and <a href="https://rstation.ai/problems/no_three_in_line">rStation</a>. Follow each example’s source link for details. See also <a href="https://leapsinbounds.org/constants/">Leaps in Bounds</a>.</p>
 <h3>Run-length encoding</h3><p>The first line gives the square’s dimensions. Read each row from left to right. <code>b</code> means blank, <code>o</code> means occupied, <code>$</code> starts the next row and <code>!</code> ends the pattern. A number repeats the next symbol. Trailing blanks may be omitted. Coordinates start at (0, 0) in the upper left.</p>
@@ -79,7 +89,18 @@
 <div id="send" hidden><p id="submitNote"></p><div class="subhead"><button id="copyIssue">Copy submission</button><a class="primary" id="issue" target="_blank" rel="noopener">Open GitHub <svg><use href="#external"/></svg></a></div></div>
 <p class="fine">Only improvements are added. Submit through a public GitHub issue to receive credit under your GitHub username. The server repeats the geometry check before updating the catalogue. <a href="https://github.com/ThomasPrellberg/ntil#contributing">Large submissions</a></p>
 </dialog>
-<dialog id="bigDlg"><div class="panelhead"><h2 id="bigTitle"></h2><button class="icon close" aria-label="Close"><svg><use href="#close"/></svg></button></div><div class="drawing"><canvas id="bigBoard"></canvas><div class="coord" hidden></div></div>
+<dialog id="bigDlg" aria-labelledby="bigTitle">
+ <div class="panelhead"><h2 id="bigTitle"></h2><button class="icon close" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+ <div class="drawing"><canvas id="bigBoard" tabindex="0" aria-label="Configuration detail. Use plus and minus to zoom, arrow keys to pan and Home to reset."></canvas><div class="coord" hidden></div></div>
+ <div class="zoomBar">
+  <span class="zoomHelp">Scroll to zoom · Drag to pan</span>
+  <div class="controls">
+   <button id="zoomOut" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+   <output id="zoomValue" aria-label="Magnification">1×</output>
+   <button id="zoomIn" aria-label="Zoom in" title="Zoom in (+)"><svg><use href="#plus"/></svg></button>
+   <button id="fitBoard" title="Fit entire board (Home)">Fit</button>
+  </div>
+ </div>
 </dialog>
 </body>
 </html>

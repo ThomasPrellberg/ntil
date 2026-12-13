@@ -24,3 +24,40 @@ dialog{color:var(--ink);padding:30px;max-width:min(560px,93vw);width:100%;max-he
 
 .identity{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;row-gap:2px}.identity span{font-size:14px;color:var(--blue);font-weight:600}
 @media(max-width:410px){.identity{gap:6px}.identity span{font-size:12px}.board .controls{gap:3px}.board .controls button{width:28px}}
+
+.legend{flex-wrap:wrap;row-gap:6px}
+#board{cursor:zoom-in}
+#bigDlg{width:min(94vw,calc(98dvh - 84px));max-width:none;max-height:98dvh;padding:0 16px}
+#bigDlg .panelhead{padding:11px 0}
+#bigDlg .zoomBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:10px 0 12px;color:var(--muted);font-size:13px}
+#bigDlg .controls{margin-left:auto}
+#zoomValue{color:var(--ink);text-align:center;font-variant-numeric:tabular-nums;min-width:50px}
+#fitBoard{width:auto;padding-inline:12px}
+#bigBoard{cursor:zoom-in;touch-action:none;outline-offset:-3px}
+#bigBoard.zoomed{cursor:grab}
+#bigBoard.dragging{cursor:grabbing}
+#bigDlg .coord{font-size:12px;opacity:.95}
+@media(max-width:580px),(max-height:635px){
+  #bigDlg{padding:0 10px;width:min(96vw,calc(100dvh - 100px))}
+  #bigTitle{font-size:16px}
+  #bigDlg .panelhead{padding:8px 0}
+  #bigDlg .zoomBar{padding:8px 0}
+  .zoomHelp{display:none}
+  #bigDlg .controls{margin:auto}
+}
+.legend .hjsw{background:#007968}
+.legend .guide{width:17px;border-top:2px dashed #79718f}
+#hjswInfo{font:inherit;color:#006e60;text-decoration:underline dotted;text-underline-offset:3px}
+.challenge{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--grid);background:#f7f9fe;padding:14px 23px 16px}
+.challenge strong{font-size:15px;font-weight:600;letter-spacing:-.2px}
+.challenge p{margin-top:2px;font-size:14px;color:#465675}
+.challenge a{font-size:14px;font-weight:600;gap:2px;white-space:nowrap}
+#hjswHeading{scroll-margin-top:20px}
+@media(max-width:1080px){.challenge{padding-inline:16px}.legend .axis{display:none}}
+@media(max-width:530px){
+  .legend{column-gap:10px;row-gap:5px}.legend span{gap:4px}
+  .legend .stroke,.legend .guide{width:13px}
+  .challenge{padding:11px 13px 13px;gap:6px;align-items:baseline}
+  .challenge strong{font-size:14px}.challenge p,.challenge a{font-size:13px}
+  .challenge svg{width:14px;height:14px}
+}
