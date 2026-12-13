@@ -1,0 +1,54 @@
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+import submission
+
+
+class TestIssue(unittest.TestCase):
+    def setUp(self):
+        self.repo = 'example/ntil'
+        self.issue = {'title': '[NTIL] n = 2',
+                      'body': 'prose\r\n```rle\r\nx = 2, y = 2\r\n2o$2o!\r\n```',
+                      'number': 8, 'state': 'open', 'updated_at': '2026-12-13T01:02:03Z',
+                      'user': {'login': 'researcher', 'id': 17}}
+        self.event = {'action': 'opened', 'repository': {'full_name': self.repo},
+                      'sender': {'id': 17}, 'issue': self.issue}
+
+    def submit(self):
+        return submission.candidate(self.event, self.repo)
+
+    def test_published_fields(self):
+        with patch.object(submission, 'bound', return_value=3), patch.object(submission, 'verify') as check:
+            out = self.submit()
+            check.assert_called_once()
+        self.assertEqual((out['n'], out['k'], out['credit'], out['date']), (2, 4, '@researcher', '2026-12-13'))
+        self.assertEqual(out['source'], 'https://github.com/example/ntil/issues/8')
+        self.assertNotIn('prose', out['rle'])
+
+    def test_tie(self):
+        with patch.object(submission, 'bound', return_value=4), patch.object(submission, 'verify') as check:
+            self.assertIsNone(self.submit())
+            check.assert_not_called()
+
+    def test_failed_verification(self):
+        with patch.object(submission, 'bound', return_value=3), patch.object(submission, 'verify', return_value=False):
+            with self.assertRaises(ValueError):
+                self.submit()
+
+    def test_invalid_events(self):
+        for key, val in [('title', '[NTIL] n = 3'), ('body', self.issue['body'] * 2),
+                         ('pull_request', {}), ('state', 'closed'),
+                         ('body', 'x' * 65537), ('title', '[NTIL] n = 2; exit 0')]:
+            with self.subTest(key=key), patch.dict(self.issue, {key: val}):
+                with self.assertRaises(ValueError):
+                    self.submit()
+        self.event['sender']['id'] = 18
+        with self.assertRaises(ValueError):
+            self.submit()
+
+
+if __name__ == '__main__':
+    unittest.main()

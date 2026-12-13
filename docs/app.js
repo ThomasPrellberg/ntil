@@ -1,0 +1,353 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-GB');
+const repo='https://github.com/ThomasPrellberg/ntil';
+const blue='#214bc9', orange='#dd6327';
+const rotations={rot4:'90°',rot2:'180°',none:'None'};
+let records,lookup,boards,selected,points=[],code='',maxN,plot,hover=0;
+const cache=new Map();
+function record(n){
+  let l=0,h=lookup.length;
+  while(l+1<h){const m=(l+h)>>1;if(lookup[m][0]<=n)l=m;else h=m}
+  const [,k,source,c]=lookup[l];
+  return {n,k,source,c,direct:n===source,original:boards.get(source)};
+}
+function scale(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  const ratio=Math.min(3,window.devicePixelRatio||1);
+  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+  const g=canvas.getContext('2d');
+  g.scale(ratio,ratio);
+  return {w,h,g};
+}
+// From each interval of constant point count sample both ends. For dense
+// ranges keep the minimum and maximum in each half-pixel of the display.
+function drawChart(){
+  if(!records)return;
+  const {g,w,h}=scale($('graph'));
+  if(!w)return;
+  const mode=$('range').value;
+  const log=mode==='all'||mode==='large';
+  const min=mode==='near'?75:mode==='large'?200:mode==='small'?1:2;
+  const max=log?Math.max(maxN,selected?.n||0,201):200;
+  const left=36,right=w-22,top=13,bottom=h-27;
+  const f=x=>log?Math.log(x):x,base=f(min),span=f(max)-base;
+  const x=n=>left+(right-left)*(f(n)-base)/span;
+  const at=xx=>{const v=base+(xx-left)/(right-left)*span;return Math.max(min,Math.min(max,Math.round(log?Math.exp(v):v)))};
+  const data=[];
+  let floor=2,idx=0;
+  while(idx<lookup.length-1&&lookup[idx+1][0]<=min)idx++;
+  for(let n=min;n<=max;){
+    const end=Math.min(max,(lookup[idx+1]?.[0]||max+1)-1);
+    const k=lookup[idx][1];
+    const last=data.at(-1);
+    if(last&&Math.abs(x(end)-last[0])<.45){
+      last[1]=Math.min(last[1],k/end);last[2]=Math.max(last[2],k/n);
+    }else{
+      data.push([x(n),k/n,k/n]);
+      if(end!==n)data.push([x(end),k/end,k/end]);
+    }
+    floor=Math.min(floor,k/end);n=end+1;idx++;
+  }
+  const step=floor<.9?.5:floor<1.5?.25:.1;
+  floor=Math.max(0,Math.floor((floor-.01)/step)*step);
+  const y=z=>bottom-(bottom-top)*(z-floor)/(2-floor);
+  const axisFont='12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  g.font=axisFont;g.textAlign='right';g.textBaseline='middle';g.lineWidth=1;
+  for(let i=0;i<12;i++){
+    const t=2-i*step;if(t<floor-.00001)break;
+    const yy=Math.round(y(t))+.5;
+    g.fillStyle='#586780';g.fillText(t.toFixed(step===.25?2:1),left-8,yy);
+    g.strokeStyle=i?'#e0e6f0':'#b5c3d9';g.beginPath();g.moveTo(left,yy);g.lineTo(right,yy);g.stroke();
+  }
+  const ticks=log?[min,5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000,500000,max]:
+    mode==='small'?[1,25,50,75,100,125,150,175,200]:[75,90,100,110,120,130,140,150,160,170,180,190,200];
+  let lastTick=-99;
+  for(const t of ticks){
+    if(t<min||t>max||x(t)-lastTick<29||t!==max&&right-x(t)<36)continue;
+    const xx=Math.round(x(t))+.5;
+    g.fillStyle='#586780';g.textAlign='center';g.fillText(t>=1000&&!(t%1000)?t/1000+'k':fmt(t),xx,bottom+17);
+    g.strokeStyle='#eff2f7';g.beginPath();g.moveTo(xx,top+.5);g.lineTo(xx,bottom);g.stroke();lastTick=x(t);
+  }
+  g.beginPath();
+  for(const [xx,lo,hi] of data){g.lineTo(xx,y(hi));if(lo!==hi)g.lineTo(xx,y(lo))}
+  g.strokeStyle='#8eacdd';g.lineWidth=1.65;g.lineJoin='round';g.stroke();
+  g.lineTo(right,bottom);g.lineTo(left,bottom);g.closePath();
+  const grad=g.createLinearGradient(0,top,0,bottom);grad.addColorStop(0,'#e2edffda');grad.addColorStop(1,'#f1f6ff45');g.fillStyle=grad;g.fill();
+  const visible=records.filter(r=>r.n>=min&&r.n<=max&&record(r.n).direct);
+  for(const r of visible){
+    g.fillStyle=blue;g.beginPath();g.arc(x(r.n),y(r.k/r.n),w<450?2.55:3.35,0,Math.PI*2);g.fill();
+  }
+  for(const n of [selected?.n,hover]){
+    if(!n||n<min||n>max)continue;
+    const xx=x(n),yy=y(record(n).k/n);
+    const colour=n===selected.n?orange:'#263956';
+    g.strokeStyle=colour;g.lineWidth=1.15;g.setLineDash([3,3]);g.beginPath();g.moveTo(xx,yy+5);g.lineTo(xx,bottom);g.stroke();g.setLineDash([]);
+    g.beginPath();g.arc(xx,yy,5.6,0,Math.PI*2);g.fillStyle=colour;g.fill();g.strokeStyle='white';g.lineWidth=1.65;g.stroke();
+  }
+  const canvas=$('graph');
+  canvas.setAttribute('aria-valuemin',min);canvas.setAttribute('aria-valuemax',max);
+  canvas.setAttribute('aria-valuenow',selected.n);
+  canvas.setAttribute('aria-valuetext','Grid '+selected.n+', '+selected.k+' points');
+  plot={x,y,at,min,max,w,h,visible};
+}
+function onGraph(event){
+  const rect=$('graph').getBoundingClientRect(),cx=event.clientX-rect.left,cy=event.clientY-rect.top;
+  let size=plot.at(cx),d=9;
+  for(const r of plot.visible){
+    const dist=Math.hypot(plot.x(r.n)-cx,plot.y(r.k/r.n)-cy);
+    if(dist<d){size=r.n;d=dist}
+  }
+  return size;
+}
+function hideTip(){hover=0;$('tip').hidden=true;drawChart()}
+$('graph').onpointermove=e=>{
+  if(!plot||e.pointerType==='touch')return;
+  const n=onGraph(e);if(hover===n)return;
+  hover=n;drawChart();
+  const r=record(n),tip=$('tip');
+  tip.innerHTML='<b>'+fmt(n)+' × '+fmt(n)+'</b> · '+fmt(r.k)+' points<br>'+ (r.k/n).toFixed(5)+' · '+(r.direct?'Direct':r.source>n?'Cropped':'Padded');
+  tip.hidden=false;
+  const xx=plot.x(n),yy=plot.y(r.k/n);
+  tip.style.left=(xx>plot.w/2?Math.max(0,xx-tip.offsetWidth-12):Math.min(plot.w-tip.offsetWidth,xx+12))+'px';
+  tip.style.top=Math.min(yy,plot.h-tip.offsetHeight)+'px';
+};
+$('graph').onpointerleave=hideTip;
+$('graph').onclick=e=>{if(plot){const n=onGraph(e);hideTip();select(n)}};
+$('graph').onkeydown=e=>{
+  if(!plot)return;
+  const n=selected.n,delta=e.shiftKey?10:1;
+  const target={ArrowLeft:n-delta,ArrowRight:n+delta,ArrowUp:n+delta,ArrowDown:n-delta,Home:plot.min,End:plot.max}[e.key];
+  if(target!==undefined){e.preventDefault();select(Math.min(plot.max,Math.max(plot.min,target)))}
+};
+$('range').onchange=()=>{
+  hideTip();
+  if(selected.n<plot.min||selected.n>plot.max)select($('range').value==='large'?1000:100);
+};
+
+function drawBoard(canvas){
+  if(!selected)return;
+  const {g,w,h}=scale(canvas);
+  if(!w)return;
+  const n=selected.n,s=w/n;
+  g.fillStyle='#fbfcff';g.fillRect(0,0,w,h);
+  const gap=s>=3?1:Math.max(1,Math.round(n/20));
+  g.lineWidth=.65;
+  for(let i=gap;i<n;i+=gap){
+    g.strokeStyle=gap===1&&i%10!==0?'#e3e9f4':'#c7d4e9';
+    g.beginPath();g.moveTo(0,i*s);g.lineTo(w,i*s);g.moveTo(i*s,0);g.lineTo(i*s,h);g.stroke();
+  }
+  const rad=Math.min(13,Math.max(1.65,s*.44));
+  if(n>600){
+    // One colour per occupied display bin, with increasing opacity for overlap.
+    g.fillStyle='rgba(21,66,195,'+Math.min(.95,Math.max(.12,17/Math.sqrt(points.length||1)))+')';
+    const dot=Math.min(2.3,Math.max(1.2,w/390));
+    for(const [x,y] of points)g.fillRect((x+.5)*s-dot/2,(y+.5)*s-dot/2,dot,dot);
+  }else{
+    g.fillStyle='#163daf';
+    for(const [x,y] of points){g.beginPath();g.arc((x+.5)*s,(y+.5)*s,rad,0,Math.PI*2);g.fill()}
+  }
+}
+for(const canvas of [$('board'),$('bigBoard')]){
+  const label=canvas.nextElementSibling;
+  canvas.onpointermove=e=>{
+    const n=selected.n;
+    label.hidden=false;
+    label.textContent='('+Math.floor(n*e.offsetX/canvas.clientWidth)+', '+Math.floor(n*e.offsetY/canvas.clientHeight)+')';
+  };
+  canvas.onpointerleave=()=>label.hidden=true;
+}
+function sourceName(r){
+  return r.direct?r.original.credit:(r.source>r.n?'Crop of ':'Padded from ')+fmt(r.source);
+}
+function renderTable(){
+  const list=records.map(r=>r.n);
+  if(!boards.has(selected.n))list.push(selected.n);
+  list.sort((a,b)=>a-b);
+  const body=$('rows'),wrap=$('tablewrap');
+  body.replaceChildren();
+  for(const n of list){
+    const r=record(n);
+    const row=body.insertRow();
+    row.dataset.n=n;
+    const b=document.createElement('button');
+    b.textContent=fmt(n);b.setAttribute('aria-label','Show grid '+n);
+    row.insertCell().append(b);
+    row.insertCell().textContent=fmt(r.k);
+    row.insertCell().textContent=(r.k/n).toFixed(4);
+    row.insertCell().textContent=sourceName(r);
+    if(n===selected.n){row.className='active';b.setAttribute('aria-current','true')}
+  }
+  $('count').textContent=fmt(records.length)+' source grids · enter any size above';
+  const active=body.querySelector('.active');
+  const offset=active.getBoundingClientRect().top-wrap.getBoundingClientRect().top;
+  if(offset<45||offset+active.offsetHeight>wrap.clientHeight){
+    wrap.scrollTop+=offset-44-active.offsetHeight*2;
+  }
+}
+$('rows').onclick=e=>{
+  const row=e.target.closest('[data-n]');
+  if(row){select(+row.dataset.n);if(innerWidth<=850)$('preview').scrollIntoView({behavior:'smooth',block:'start'})}
+};
+$('lookup').onsubmit=e=>{
+  e.preventDefault();const input=$('jump'),v=input.value.replace(/[ ,]/g,'');
+  if(!/^\d+$/.test(v)||+v<1||+v>1e6){input.setCustomValidity('Enter an integer from 1 to 1,000,000.');input.reportValidity();return}
+  select(+v);input.value='';
+  if(innerWidth<=850)$('preview').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('jump').oninput=()=> $('jump').setCustomValidity('');
+function neighbour(delta){
+  const list=delta<0?records.slice().reverse():records;
+  return list.find(r=>(r.n-selected.n)*delta>0)?.n;
+}
+$('back').onclick=()=>select(neighbour(-1));
+$('forward').onclick=()=>select(neighbour(1));
+function metadata(r){
+  const meta=$('credit'),o=r.original;meta.replaceChildren();
+  const name=document.createElement(o.source?'a':'b');name.textContent=o.credit;
+  if(o.source){
+    name.href=o.source;name.rel='noopener';name.target='_blank';
+    name.insertAdjacentHTML('beforeend',' <svg><use href="#external"/></svg>');
+  }
+  meta.append(name,document.createElement('br'));
+  meta.append(document.createTextNode(o.method+(o.date?' · '+new Date(o.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'')));
+  if(!r.direct){
+    const a=document.createElement('a');a.className='origin';a.href='#n='+r.source;
+    a.textContent=(r.source>r.n?'Cropped from ':'Padded from ')+fmt(r.source)+' × '+fmt(r.source);
+    meta.append(a);
+  }
+}
+async function select(n){
+  if(!n)return;
+  const r=selected=record(n);
+  if(location.hash!=='#n='+n)history.replaceState(null,'','#n='+n);
+  if(n===1)$('range').value='small';
+  else if(plot&&(n<plot.min||n>plot.max))$('range').value='all';
+  points=[];code='';$('code').value='';$('copyStatus').textContent='';
+  $('boardTitle').textContent=fmt(n)+' × '+fmt(n);
+  $('boardCount').textContent=fmt(r.k)+(r.k===1?' point':' points');
+  $('bigTitle').textContent=$('boardTitle').textContent+' · '+fmt(r.k)+' points';
+  $('k').textContent=fmt(r.k);$('density').textContent=(r.k/n).toFixed(5);
+  $('sym').textContent='…';$('board').setAttribute('aria-label',$('bigTitle').textContent);
+  $('back').disabled=!neighbour(-1);$('forward').disabled=!neighbour(1);
+  const buttons=[$('copyBtn'),$('saveRLE'),$('saveXY'),$('expandBtn')];
+  buttons.forEach(b=>b.disabled=true);
+  metadata(r);renderTable();hideTip();drawBoard($('board'));
+  try{
+    if(!cache.has(r.source)){
+      const res=await fetch('boards/'+r.source+'.rle');
+      if(!res.ok)throw Error('Board unavailable');
+      const text=await res.text(), result=RLE.parse(text);
+      if(result.n!==r.source||result.points.length!==r.original.k)throw Error('Outdated board');
+      cache.set(r.source,{text,coords:result.points});
+    }
+    if(r!==selected)return;
+    const {text,coords}=cache.get(r.source);
+    const dx=r.c&1?r.source-n:0,dy=r.c&2?r.source-n:0;
+    points=r.source<=n?coords:coords.filter(([x,y])=>x>=dx&&x<dx+n&&y>=dy&&y<dy+n).map(([x,y])=>[x-dx,y-dy]);
+    if(points.length!==r.k)throw Error('Unexpected count');
+    code=r.direct?text:RLE.encode(n,points);
+    $('sym').textContent=rotations[r.direct?r.original.sym:RLE.symmetry(n,points)];
+    $('code').value=code;drawBoard($('board'));buttons.forEach(b=>b.disabled=false);
+  }catch(err){
+    if(selected===r)$('copyStatus').textContent='Could not load this configuration. Please refresh.';
+    console.error(err);
+  }
+}
+function download(filename,text){
+  const blob=new Blob([text],{type:filename.endsWith('csv')?'text/csv;charset=utf-8':'text/plain;charset=utf-8'});
+  const href=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=href;link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(href),10000);
+}
+function base(){return 'ntil-'+selected.n+'-'+selected.k}
+$('saveRLE').onclick=()=>download(base()+'.rle',code);
+$('saveXY').onclick=()=>download(base()+'.txt',points.map(p=>p.join(' ')).join('\n')+'\n');
+$('copyBtn').onclick=async()=>{
+  try{await navigator.clipboard.writeText(code);$('copyStatus').textContent='RLE copied.'}
+  catch{$('inspect').open=true;$('code').select();$('copyStatus').textContent='The RLE is selected. Use your usual copy shortcut.'}
+};
+$('csv').onclick=()=>download('ntil-bounds.csv','n,k,k_over_n,source_n,method\n'+
+  Array.from({length:maxN},(_,i)=>{const r=record(i+1);return [r.n,r.k,(r.k/r.n).toFixed(10),r.source,r.direct?'direct':r.source>r.n?'crop':'padding'].join(',')}).join('\n')+'\n');
+$('expandBtn').onclick=()=>{$('bigDlg').showModal();drawBoard($('bigBoard'))};
+const ro=new ResizeObserver(()=>{if(selected){drawChart();drawBoard($('board'));if($('bigDlg').open)drawBoard($('bigBoard'))}});
+for(const id of ['chart','board','bigBoard'])ro.observe($(id));
+window.onhashchange=()=>{if(records)select(hashN())};
+function hashN(){const n=Number(location.hash.slice(3));return /^#n=\d+$/.test(location.hash)&&n>=1&&n<=1e6?n:100}
+async function init(){
+  try{
+    const res=await fetch('catalogue.json');
+    if(!res.ok)throw Error('Catalogue unavailable');
+    ({records,lookup}=await res.json());
+    boards=new Map(records.map(r=>[r.n,r]));
+    maxN=records.at(-1).n;
+    $('layout').hidden=false;$('load').hidden=true;
+    await select(hashN());
+  }catch(err){$('load').hidden=false;$('load').textContent='The catalogue could not load. Refresh the page to try again.';console.error(err)}
+}
+init();
+
+let worker,issueText='';
+function reset(){
+  if(worker)worker.terminate();
+  worker=null;$('send').hidden=true;$('verdict').hidden=true;$('check').textContent='Check RLE';
+  $('copyIssue').textContent='Copy submission';$('issue').removeAttribute('href');issueText='';
+}
+function result(text,error=false){
+  const v=$('verdict');v.hidden=false;v.textContent=text;v.classList.toggle('invalid',error);
+}
+function sample(){reset();$('entry').value='x = 3, y = 3\n2o$obo$b2o!';$('entrySize').value=''}
+$('about').onclick=()=>{$('infoDlg').showModal();$('infoDlg').scrollTop=0};
+$('format').onclick=()=>{$('infoDlg').showModal();$('infoDlg').scrollTop=$('infoDlg').scrollHeight};
+$('helpRLE').onclick=$('format').onclick;
+$('submit').onclick=()=>{$('submitDlg').showModal();$('submitDlg').scrollTop=0};
+$('example').onclick=sample;
+$('tryRLE').onclick=()=>{$('infoDlg').close();sample();if(!$('submitDlg').open)$('submitDlg').showModal()};
+for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close();
+for(const d of document.querySelectorAll('dialog'))d.onclick=e=>{
+  const r=d.getBoundingClientRect();
+  if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close();
+};
+$('submitDlg').onclose=reset;
+$('entry').oninput=$('entrySize').oninput=reset;
+$('openFile').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  reset();e.target.value='';
+  if(f.size>8000000){result('Use the command-line verifier for files over 8 MB.',true);return}
+  $('entry').value=await f.text();
+};
+$('copyIssue').onclick=async()=>{
+  try{await navigator.clipboard.writeText(issueText);$('copyIssue').textContent='Copied'}
+  catch{$('entry').value=issueText;$('entry').select();$('copyIssue').textContent='Selected'}
+};
+$('check').onclick=()=>{
+  if(worker){reset();return}
+  reset();
+  if(!records){result('Wait for the catalogue to load, then try again.',true);return}
+  const text=$('entry').value;
+  if(text.length>8000000){result('Use the command-line verifier for files over 8 MB.',true);return}
+  worker=new Worker('check-worker.js');$('check').textContent='Cancel';
+  worker.onerror=()=>{reset();result('Could not start the verifier. Try refreshing the page.',true)};
+  worker.onmessage=({data})=>{
+    if(data.progress!==undefined){result('Checking directions… '+Math.round(100*data.progress)+'%');return}
+    reset();
+    if(!data.ok){result(data.error,true);return}
+    const {n,k,rle}=data,r=record(n);
+    const lead='Valid · '+fmt(k)+' points on '+fmt(n)+' × '+fmt(n)+'. ';
+    if(k<=r.k){
+      result(lead+(k===r.k?'This matches the catalogue bound.':'The catalogue already has '+fmt(r.k)+' points at this size.'));return;
+    }
+    result(lead+'This improves the catalogue by '+fmt(k-r.k)+' points.');
+    issueText='```rle\n'+rle+'```';
+    const url=new URL(repo+'/issues/new');url.searchParams.set('title','[NTIL] n = '+n);
+    url.searchParams.set('body',issueText);
+    if(issueText.length>65000){
+      result(lead+'This improvement is too large for a GitHub issue. Follow the large submission instructions below.');return;
+    }
+    const useCopy=url.href.length>1950;
+    if(useCopy)url.searchParams.delete('body');
+    $('submitNote').textContent=useCopy?'Copy the submission, open GitHub and paste it into the issue body. Keep the title as supplied.':'The issue title and RLE will be filled in. Review and submit the issue on GitHub.';
+    $('issue').href=url.href;$('send').hidden=false;
+  };
+  worker.postMessage({text,n:Number($('entrySize').value)});
+};

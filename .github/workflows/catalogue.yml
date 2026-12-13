@@ -1,0 +1,102 @@
+name: Verify and publish catalogue
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  issues:
+    types: [opened, edited]
+
+# Queue improvements so that each is compared with the latest accepted data.
+concurrency:
+  group: ntil-catalogue
+  queue: max
+
+permissions: {}
+
+jobs:
+  submit:
+    if: github.event_name == 'issues' && startsWith(github.event.issue.title, '[NTIL]') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      accepted: ${{ steps.update.outputs.accepted }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Verify issue and record a strict improvement
+        id: update
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            # Only the event file is read. Issue text never enters the shell.
+            c++ -O3 -std=c++17 -pthread tools/verify.cpp -o verify
+            python3 tools/submission.py
+            if git diff --quiet -- data/records.json; then
+              exit 0
+            fi
+            python3 tools/catalogue.py build
+            git add data/records.json
+            git add -A -- docs/
+            git commit -m "Record verified improvement from issue #$ISSUE"
+            if git push origin HEAD:main; then
+              echo 'accepted=yes' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            # A maintainer may have pushed during verification. Recheck on
+            # the new base. A non-fast-forward push can never erase a record.
+            git fetch origin main
+            git switch --detach FETCH_HEAD
+          done
+          exit 1
+        env:
+          ISSUE: ${{ github.event.issue.number }}
+
+  # Push events created by GITHUB_TOKEN do not trigger another workflow.
+  # Publish within this run, using a fresh checkout of the accepted commit.
+  build:
+    needs: submit
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'issues' || needs.submit.outputs.accepted == 'yes')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify all records and generate the website
+        run: |
+          c++ -O3 -std=c++17 -pthread tools/verify.cpp -o verify
+          python3 -m unittest discover -s tests
+          python3 tools/catalogue.py check
+          python3 tools/catalogue.py build
+          test -s docs/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@v4
