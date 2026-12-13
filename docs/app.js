@@ -9,8 +9,8 @@ const cache=new Map();
 function record(n){
   let l=0,h=lookup.length;
   while(l+1<h){const m=(l+h)>>1;if(lookup[m][0]<=n)l=m;else h=m}
-  const [,k,source,c]=lookup[l];
-  return {n,k,source,c,direct:n===source,original:boards.get(source)};
+  const [,k,source,c,file=source]=lookup[l];
+  return {n,k,source,c,file,direct:n===source,original:boards.get(file)};
 }
 function scale(canvas){
   const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -212,8 +212,10 @@ function metadata(r){
   meta.append(name,document.createElement('br'));
   meta.append(document.createTextNode(o.method+(o.date?' · '+new Date(o.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'')));
   if(!r.direct){
-    const a=document.createElement('a');a.className='origin';a.href='#n='+r.source;
+    const a=document.createElement('a');a.className='origin';
+    a.href=o.archive?'boards/'+r.file+'.rle':'#n='+r.source;
     a.textContent=(r.source>r.n?'Cropped from ':'Padded from ')+fmt(r.source)+' × '+fmt(r.source);
+    if(o.archive){a.textContent+=' · earlier RLE';a.download=r.file+'.rle'}
     meta.append(a);
   }
 }
@@ -234,15 +236,15 @@ async function select(n){
   buttons.forEach(b=>b.disabled=true);
   metadata(r);renderTable();hideTip();drawBoard($('board'));
   try{
-    if(!cache.has(r.source)){
-      const res=await fetch('boards/'+r.source+'.rle');
+    if(!cache.has(r.file)){
+      const res=await fetch('boards/'+r.file+'.rle?k='+r.original.k);
       if(!res.ok)throw Error('Board unavailable');
       const text=await res.text(), result=RLE.parse(text);
       if(result.n!==r.source||result.points.length!==r.original.k)throw Error('Outdated board');
-      cache.set(r.source,{text,coords:result.points});
+      cache.set(r.file,{text,coords:result.points});
     }
     if(r!==selected)return;
-    const {text,coords}=cache.get(r.source);
+    const {text,coords}=cache.get(r.file);
     const dx=r.c&1?r.source-n:0,dy=r.c&2?r.source-n:0;
     points=r.source<=n?coords:coords.filter(([x,y])=>x>=dx&&x<dx+n&&y>=dy&&y<dy+n).map(([x,y])=>[x-dx,y-dy]);
     if(points.length!==r.k)throw Error('Unexpected count');
@@ -277,8 +279,10 @@ async function init(){
   try{
     const res=await fetch('catalogue.json');
     if(!res.ok)throw Error('Catalogue unavailable');
-    ({records,lookup}=await res.json());
+    const data=await res.json();
+    ({records,lookup}=data);
     boards=new Map(records.map(r=>[r.n,r]));
+    for(const r of data.archive||[])boards.set(r.archive,r);
     maxN=records.at(-1).n;
     $('layout').hidden=false;$('load').hidden=true;
     await select(hashN());

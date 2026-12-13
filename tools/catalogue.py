@@ -94,12 +94,16 @@ def read():
     return json.loads(PATH.read_text(encoding='utf-8'))
 
 
-def latest():
-    best = {}
-    for r in read():
-        if r['n'] not in best or best[r['n']]['k'] < r['k']:
-            best[r['n']] = r
-    return sorted(best.values(),key=lambda r:r['n'])
+def sources():
+    # Improving a grid need not improve its corner crops. Give superseded
+    # configurations stable filenames so every earlier crop stays reproducible.
+    records = sorted(read(), key=lambda r: (r['n'], -r['k']))
+    seen = set()
+    for r in records:
+        if r['n'] in seen:
+            r = dict(r, archive=f"{r['n']}-{r['k']}")
+        seen.add(r['n'])
+        yield r
 
 
 def bounds(records):
@@ -109,6 +113,7 @@ def bounds(records):
     changes = {}
     for r in records:
         n,p = parse_rle(r['rle'])
+        extra = (r['archive'],) if 'archive' in r else ()
         for corner in range(4):
             hist = defaultdict(int)
             for x,y in p:
@@ -118,21 +123,21 @@ def bounds(records):
                 total += hist[size]
                 if size==n: continue
                 if total>changes.get(size,(0,))[0]:
-                    changes[size]=(total,n,corner)
+                    changes[size]=(total,n,corner,*extra)
         if r['k'] >= changes.get(n,(0,))[0]:
             changes[n]=(r['k'],n,0)
     result = []
     score = 0
     for size in sorted(changes):
-        k,n,c = changes[size]
+        k,n,c,*extra = changes[size]
         if k > score or (k==score and n==size):
-            result.append([size,k,n,c])
+            result.append([size,k,n,c,*extra])
             score=k
     return result
 
 
 def bound(n):
-    return next((k for size,k,_,_ in reversed(bounds(latest())) if size<=n),0)
+    return next((row[1] for row in reversed(bounds(sources())) if row[0]<=n),0)
 
 
 def symmetry(n,p):
@@ -152,20 +157,24 @@ def check():
         verify(n,p)
 
 
-def build():
-    records = latest()
-    docs=Path('docs')
+def build(docs=Path('docs')):
+    records = list(sources())
     directory=docs/'boards'
     directory.mkdir(parents=True,exist_ok=True)
     output=[]
+    archive=[]
     for r in records:
         n,p=parse_rle(r['rle'])
         if n!=r['n'] or len(p)!=r['k']: raise ValueError('Size or count mismatch')
-        (directory/f'{n}.rle').write_text(r['rle'],encoding='ascii')
-        output.append(dict({k:v for k,v in r.items() if k!='rle'},sym=symmetry(n,p)))
+        filename=r.get('archive',n)
+        (directory/f'{filename}.rle').write_text(r['rle'],encoding='ascii')
+        target=archive if 'archive' in r else output
+        target.append(dict({k:v for k,v in r.items() if k!='rle'},sym=symmetry(n,p)))
     lookup=bounds(records)
     print(f'{len(output)} source configurations, {len(lookup)} changes in the lower bound')
-    (docs/'catalogue.json').write_text(json.dumps(dict(records=output,lookup=lookup),
+    data=dict(records=output,lookup=lookup)
+    if archive: data['archive']=archive
+    (docs/'catalogue.json').write_text(json.dumps(data,
                                      ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
 
 

@@ -1,6 +1,8 @@
 import sys
 from pathlib import Path
 import unittest
+from unittest.mock import patch
+import tempfile
 import json
 import subprocess
 
@@ -23,6 +25,22 @@ class TestCatalogue(unittest.TestCase):
         b=c.bounds([dict(n=4,k=4,rle=c.encode_rle(4,pts))])
         self.assertIn([2,3,4,1],b)
         self.assertEqual(b[-1],[4,4,4,0])
+
+    def test_improvement_preserves_earlier_crop(self):
+        old=[(0,0),(1,0),(0,1),(1,1)]
+        new=[(0,0),(3,0),(1,1),(0,3),(2,3)]
+        records=[dict(n=4,k=len(p),rle=c.encode_rle(4,p)) for p in (old,new)]
+        with patch.object(c,'read',return_value=records):
+            self.assertEqual(c.bound(2),4)
+            self.assertEqual(c.bound(4),5)
+            with tempfile.TemporaryDirectory() as tmp:
+                docs=Path(tmp)/'docs'
+                c.build(docs)
+                data=json.loads((docs/'catalogue.json').read_text())
+                self.assertIn([2,4,4,0,'4-4'], data['lookup'])
+                self.assertEqual(data['archive'][0]['archive'],'4-4')
+                self.assertEqual((docs/'boards/4-4.rle').read_text(),records[0]['rle'])
+                self.assertEqual((docs/'boards/4.rle').read_text(),records[1]['rle'])
 
     @unittest.skipUnless(Path('verify').is_file(),'Build verifier first')
     def test_integer_check(self):

@@ -6,6 +6,8 @@ Let D(n) denote the largest number of points in an n × n integer grid with no t
 
 The catalogue records the best verified examples contributed here. It makes no claim of completeness, priority or optimality beyond the elementary upper bound. Choose a grid size on the plot or type it into the table. The blue dots show direct examples. For other sizes, the site uses empty padding and the four corner crops of the stored examples. A dip in the plot may simply indicate a missing example. The CSV export includes the origin of each bound.
 
+When a larger configuration replaces an earlier one on the same grid, the earlier example can still give a better crop on a smaller grid. The catalogue keeps these bounds and links to the original RLE.
+
 ## Contributing
 
 Choose **Submit RLE** on the website. Paste a pattern or open a file. The first check runs locally. If the configuration improves the catalogue, the site prepares a GitHub issue. Review it and submit it to publish your example. Your GitHub handle and a link to the issue will be recorded. Please credit collaborators and give references in the issue text. For a correction or an attribution request, use an ordinary issue.
