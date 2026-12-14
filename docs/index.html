@@ -6,12 +6,12 @@
 <meta name="referrer" content="no-referrer">
 <title>No three in line · Configuration catalogue</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="rle.js"></script>
 <script defer src="hjsw.js"></script>
 <script defer src="viewer.js"></script>
 <script defer src="tao.js"></script>
-<script defer src="app.js?v=3"></script>
+<script defer src="app.js?v=4"></script>
 </head>
 <body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -50,6 +50,7 @@
  <a class="link" id="gapLink">View grid <svg><use href="#next"/></svg></a>
 </div>
 </div>
+<div class="sidebar">
 <aside class="board panel" id="preview">
 <div class="panelhead"><div class="identity"><h2 id="boardTitle"></h2><span id="boardCount"></span></div><div class="controls"><button id="back" title="Previous configuration" aria-label="Previous configuration"><svg><use href="#prev"/></svg></button><button id="forward" title="Next configuration" aria-label="Next configuration"><svg><use href="#next"/></svg></button><button id="expandBtn" title="Enlarge board" aria-label="Enlarge board"><svg><use href="#expand"/></svg></button></div></div>
 <div class="drawing"><canvas id="board" aria-label="Point configuration"></canvas><div class="coord" hidden></div></div>
@@ -59,6 +60,11 @@
 <div id="copyStatus" role="status"></div>
 <details id="inspect"><summary>View RLE</summary><textarea id="code" rows="5" spellcheck="false" readonly aria-label="RLE for selected configuration"></textarea></details>
 </aside>
+<section class="latest panel" id="latest" aria-labelledby="latestTitle" hidden>
+<div class="panelhead"><h2 id="latestTitle">Latest updates</h2><small>UK time</small></div>
+<ol id="updates"></ol>
+</section>
+</div>
 <section class="catalogue panel" aria-labelledby="tableTitle">
 <div class="panelhead"><h2 id="tableTitle">Configurations</h2>
 <form id="lookup" role="search"><label for="jump"><i>n</i> =</label><input type="text" inputmode="numeric" maxlength="9" required placeholder="Grid size" aria-label="Grid size" id="jump"><button aria-label="Go to size" title="Go to size"><svg><use href="#next"/></svg></button></form></div>

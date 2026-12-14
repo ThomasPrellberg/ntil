@@ -33,6 +33,55 @@ function refreshBounds(){
   lastCheck=Date.now();
   TaoBounds.load(showBounds);
 }
+function updateRow(item){
+  const li=document.createElement('li'), body=document.createElement('div');
+  const detail=document.createElement('small');
+  const link=document.createElement(item.type==='hjsw'?'button':'a');
+  if(item.type==='bounds'){
+    link.href=$('boundsLink').href;
+    link.innerHTML='Asymptotic bounds <svg><use href="#external"/></svg>';
+    detail.textContent=item.limits.join(' ≤ C₉₈ ≤ ');
+  }else if(item.type==='hjsw'){
+    link.className='link';
+    link.textContent='HJSW construction';
+    link.onclick=()=>$('hjswInfo').click();
+    detail.textContent='Added to the density plot';
+  }else{
+    const size=fmt(item.n)+' × '+fmt(item.n);
+    if(item.type==='launch'){
+      link.textContent='Catalogue launched';
+      detail.textContent=fmt(item.count)+' grids up to '+size;
+    }else{
+      link.textContent=fmt(item.k)+' points on '+size;
+      detail.textContent=item.credit;
+    }
+    link.href='#n='+item.n;
+    link.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      select(item.n);
+      $('preview').scrollIntoView({block:'start'});
+    };
+  }
+  const stamp=document.createElement('time'),clock=document.createElement('span');
+  stamp.dateTime=item.time;
+  const when=new Date(item.time),timeZone='Europe/London';
+  stamp.textContent=when.toLocaleDateString('en-GB',{dateStyle:'medium',timeZone});
+  clock.textContent=when.toLocaleTimeString('en-GB',{timeStyle:'short',timeZone});
+  stamp.append(clock);
+  body.append(link,detail);
+  li.append(body,stamp);
+  return li;
+}
+async function latestUpdates(){
+  try{
+    const res=await fetch('updates.json',{cache:'no-cache'});
+    if(!res.ok)return;
+    const items=await res.json();
+    $('updates').replaceChildren(...items.slice(0,3).map(updateRow));
+    $('latest').hidden=!items.length;
+  }catch(err){console.warn('Recent updates unavailable',err)}
+}
 function record(n){
   let l=0,h=lookup.length;
   while(l+1<h){const m=(l+h)>>1;if(lookup[m][0]<=n)l=m;else h=m}
@@ -350,6 +399,7 @@ async function init(){
     for(const r of data.archive||[])boards.set(r.archive,r);
     maxN=records.at(-1).n;
     challenge();
+    latestUpdates();
     $('layout').hidden=false;$('load').hidden=true;
     await select(hashN());
   }catch(err){$('load').hidden=false;$('load').textContent='The catalogue could not load. Refresh the page to try again.';console.error(err)}

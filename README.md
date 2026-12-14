@@ -10,6 +10,8 @@ When a larger configuration replaces an earlier one on the same grid, the earlie
 
 Click the board to enlarge it. Click, scroll or pinch to zoom, drag to pan and choose **Fit** to reset the view. Keyboard controls are +, −, the arrow keys and Home. The viewer redraws from the original coordinates at each magnification. RLE and coordinate downloads always contain the full configuration.
 
+**Latest updates** shows the last three catalogue additions or changes to the asymptotic bounds. Each timestamp gives the time of the commit on main in UK time. A routine check with unchanged bounds leaves the list alone. The website generates the list from Git history at deployment.
+
 ## The 3/2 benchmark
 
 For each n ≥ 6, let p be the largest odd prime with 2p ≤ n. [Hall, Jackson, Sudbery and Wild (1975)](https://doi.org/10.1016/0097-3165(75)90043-6) give 3(p − 1) points on a grid of side 2p. The browser constructs them on demand using xy ≡ 1 (mod p) and the twelve blocks in [Construction 2.7 and Theorem 2.8 of Kovács, Nagy and Szabó](https://arxiv.org/pdf/2508.07632#page=7). Empty rows and columns extend the configuration to size n. The teal segments show where this improves the stored bounds. In the CSV, these rows have method `hjsw` and source size 2p.
@@ -53,6 +55,7 @@ python3 -m unittest discover -s tests
 node --test tests/*.test.js
 python3 tools/catalogue.py check
 python3 tools/catalogue.py build
+python3 tools/updates.py
 python3 -m http.server --directory docs --bind 127.0.0.1
 ```
 

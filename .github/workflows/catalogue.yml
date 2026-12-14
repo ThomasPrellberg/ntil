@@ -103,6 +103,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
+          fetch-depth: 0
           persist-credentials: false
       - name: Verify all records and generate the website
         run: |
@@ -111,6 +112,7 @@ jobs:
           node --test tests/*.test.js
           python3 tools/catalogue.py check
           python3 tools/catalogue.py build
+          python3 tools/updates.py
           test -s docs/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
