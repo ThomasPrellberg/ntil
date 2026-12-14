@@ -684,6 +684,15 @@
     "rle": "x = 78, y = 78\n33bo17bo$30bo23bo$16bo48bo$38bo9bo$26bo16bo$34b2o$54bo9bo$39bo9bo$20bo\n11bo$49bo9bo$15bo34bo$19bo26bo$2bo13bo$6bo49bo$25bo31bo$47bo19bo$65bo\n9bo$33bo14bo$9bo22bo$22bo43bo$14bo54bo$13bo8bo$56bobo$bo4bo$37bo4bo$\n31bo31bo$o72bo$10bo26bo$7bobo$3bo13bo$15bo60bo$11bo40bo$59bo9bo$60bo\n16bo$4bo67bo$24bo47bo$36bo4bo$50bo2bo$7bo66bo$3bo66bo$24bo2bo$36bo4bo$\n5bo47bo$5bo67bo$o16bo$8bo9bo$25bo40bo$bo60bo$60bo13bo$68bobo$40bo26bo$\n4bo72bo$14bo31bo$35bo4bo$71bo4bo$19bobo$55bo8bo$8bo54bo$11bo43bo$45bo\n22bo$29bo14bo$2bo9bo$10bo19bo$20bo31bo$21bo49bo$61bo13bo$31bo26bo$27bo\n34bo$18bo9bo$45bo11bo$28bo9bo$13bo9bo$42b2o$34bo16bo$29bo9bo$12bo48bo$\n23bo23bo$26bo17bo!\n"
   },
   {
+    "n": 80,
+    "credit": "Harrison Green",
+    "source": "",
+    "method": "GPU-accelerated SAT search",
+    "date": "2026-12-14",
+    "k": 160,
+    "rle": "x = 80, y = 80\n28bo19bo$40bo26bo$24bo23bo$34bo2bo$30bo25bo$42bo4bo$58bo3bo$44bo19bo$\n41bo13bo$29bo34bo$25bo3bo$41bo25bo$bo9bo$30bo25bo$18bo44bo$7bobo$14bo\n4bo$6bo19bo$53bo11bo$59bo3bo$19bo23bo$6bo28bo$36bo10bo$4bo8bo$8bo68bo$\n28bo40bo$18bo43bo$40bo4bo$54bo24bo$69b2o$66bo8bo$obo$5bo16bo$33bo12bo$\n27bo48bo$7bo50bo$20bo36bo$5bo70bo$8bo2bo$bo25bo$52bo25bo$68bo2bo$3bo\n70bo$22bo36bo$21bo50bo$3bo48bo$33bo12bo$57bo16bo$77bobo$4bo8bo$9b2o$o\n24bo$34bo4bo$17bo43bo$10bo40bo$2bo68bo$66bo8bo$32bo10bo$44bo28bo$36bo\n23bo$16bo3bo$14bo11bo$53bo19bo$60bo4bo$70bobo$16bo44bo$23bo25bo$68bo9b\no$12bo25bo$50bo3bo$15bo34bo$24bo13bo$15bo19bo$17bo3bo$32bo4bo$23bo25bo\n$42bo2bo$31bo23bo$12bo26bo$31bo19bo!\n"
+  },
+  {
     "n": 88,
     "credit": "kiro_conic (rStation)",
     "source": "https://rstation.ai/r/no_three_in_line/posts/27?after=V8i_3r-FAPVW5deG#comment-WyKah0AZesA-3pNm",
