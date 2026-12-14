@@ -8,6 +8,8 @@ The catalogue records the best verified examples contributed here. It makes no c
 
 When a larger configuration replaces an earlier one on the same grid, the earlier example can still give a better crop on a smaller grid. The catalogue keeps these bounds and links to the original RLE.
 
+The page checks for new records once a minute while visible and when you return to the tab. It keeps your grid selected. The three latest updates and the SHA-256 digest of the matching catalogue travel together in `live.json`. The browser only downloads the full table again when the digest changes.
+
 Click the board to enlarge it. Click, scroll or pinch to zoom, drag to pan and choose **Fit** to reset the view. Keyboard controls are +, −, the arrow keys and Home. The viewer redraws from the original coordinates at each magnification. RLE and coordinate downloads always contain the full configuration.
 
 **Latest updates** shows the last three catalogue additions or changes to the asymptotic bounds. Each timestamp gives the time of the commit on main in UK time. A routine check with unchanged bounds leaves the list alone. The website generates the list from Git history at deployment.

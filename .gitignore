@@ -1,5 +1,6 @@
 /verify
 /docs/updates.json
+/docs/live.json
 __pycache__/
 .DS_Store
 *.pyc

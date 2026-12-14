@@ -1,4 +1,7 @@
 import sys
+import json
+from hashlib import sha256
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -9,6 +12,17 @@ import updates as u
 
 
 class TestUpdates(unittest.TestCase):
+    def test_publish_matches_exact_catalogue_and_legacy_feed(self):
+        with TemporaryDirectory() as directory:
+            docs = Path(directory)
+            latest = [dict(type='grid', n=80, k=160)]
+            for data in (b'{"records":[]}\n', b'{"records":[{"n":80}]}\n'):
+                (docs / 'catalogue.json').write_bytes(data)
+                u.publish(latest, docs)
+                self.assertEqual(json.loads((docs / 'updates.json').read_text()), latest)
+                self.assertEqual(json.loads((docs / 'live.json').read_text()),
+                                 dict(revision=sha256(data).hexdigest(), updates=latest))
+
     def test_history(self):
         log = ('abc123\t2026-12-14T10:05:00Z\n\nM\tdata/records.json\n'
                'def456\t2026-12-13T10:00:00Z\n\nA\tdocs/bounds.json\n')

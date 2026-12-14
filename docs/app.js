@@ -73,15 +73,6 @@ function updateRow(item){
   li.append(body,stamp);
   return li;
 }
-async function latestUpdates(){
-  try{
-    const res=await fetch('updates.json',{cache:'no-cache'});
-    if(!res.ok)return;
-    const items=await res.json();
-    $('updates').replaceChildren(...items.slice(0,3).map(updateRow));
-    $('latest').hidden=!items.length;
-  }catch(err){console.warn('Recent updates unavailable',err)}
-}
 function record(n){
   let l=0,h=lookup.length;
   while(l+1<h){const m=(l+h)>>1;if(lookup[m][0]<=n)l=m;else h=m}
@@ -91,7 +82,7 @@ function record(n){
 }
 function challenge(){
   const n=HJSW.gap(lookup,1000000);
-  if(n===null)return;
+  if(n===null){$('challenge').hidden=true;return}
   const target=Math.ceil(3*n/2);
   $('gapQuestion').textContent='Can you fit '+fmt(target)+' points on a '+fmt(n)+' × '+fmt(n)+' grid? We have '+fmt(record(n).k)+'.';
   const link=$('gapLink');
@@ -348,9 +339,12 @@ async function select(n){
   metadata(r);renderTable();hideTip();showBoard(n,points);
   try{
     if(!r.hjsw&&!cache.has(r.file)){
-      const res=await fetch('boards/'+r.file+'.rle?k='+r.original.k);
+      const version=revision;
+      const res=await fetch('boards/'+r.file+'.rle?k='+r.original.k+'&v='+version,
+                            {signal:AbortSignal.timeout?.(30000)});
       if(!res.ok)throw Error('Board unavailable');
       const text=await res.text(), result=RLE.parse(text);
+      if(version!==revision)return;
       if(result.n!==r.source||result.points.length!==r.original.k)throw Error('Outdated board');
       cache.set(r.file,{text,coords:result.points});
     }
@@ -367,7 +361,10 @@ async function select(n){
     $('sym').textContent=rotations[r.direct?r.original.sym:RLE.symmetry(n,points)];
     $('code').value=code;showBoard(n,points);buttons.forEach(b=>b.disabled=false);
   }catch(err){
-    if(selected===r)$('copyStatus').textContent='Could not load this configuration. Please refresh.';
+    if(selected===r){
+      r.failed=true;
+      $('copyStatus').textContent='Could not load this configuration. Retrying shortly.';
+    }
     console.error(err);
   }
 }
@@ -388,23 +385,62 @@ $('csv').onclick=()=>download('ntil-bounds.csv','n,k,k_over_n,source_n,method\n'
 new ResizeObserver(()=>{if(selected)drawChart()}).observe($('chart'));
 window.onhashchange=()=>{if(records)select(hashN())};
 function hashN(){const n=Number(location.hash.slice(3));return /^#n=\d+$/.test(location.hash)&&n>=1&&n<=1e6?n:100}
-async function init(){
-  try{
-    const res=await fetch('catalogue.json');
-    if(!res.ok)throw Error('Catalogue unavailable');
-    const data=await res.json();
-    records=data.records;
-    lookup=HJSW.merge(data.lookup,1000000);
-    boards=new Map(records.map(r=>[r.n,r]));
-    for(const r of data.archive||[])boards.set(r.archive,r);
-    maxN=records.at(-1).n;
-    challenge();
-    latestUpdates();
-    $('layout').hidden=false;$('load').hidden=true;
-    await select(hashN());
-  }catch(err){$('load').hidden=false;$('load').textContent='The catalogue could not load. Refresh the page to try again.';console.error(err)}
+// One small, uncached request keeps open tabs current. Only a new catalogue
+// digest requires a full download. Never combine two different deployments.
+let revision='',feed='',refreshing=false,lastRefresh=0;
+async function loadCatalogue(version){
+  const query=version?'v='+version:'t='+Date.now();
+  const res=await fetch('catalogue.json?'+query,{cache:'no-cache',signal:AbortSignal.timeout?.(30000)});
+  if(!res.ok)throw Error('Catalogue unavailable');
+  const bytes=await res.arrayBuffer();
+  if(version && globalThis.crypto?.subtle){
+    const digest=await crypto.subtle.digest('SHA-256',bytes);
+    const hex=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+    if(hex!==version)throw Error('Catalogue deployment still in progress');
+  }
+  const data=JSON.parse(new TextDecoder().decode(bytes));
+  const merged=HJSW.merge(data.lookup,1000000);
+  const sources=new Map(data.records.map(r=>[r.n,r]));
+  for(const r of data.archive||[])sources.set(r.archive,r);
+  const largest=data.records.at(-1).n;
+  revision=version;
+  cache.clear();
+  records=data.records;lookup=merged;boards=sources;maxN=largest;
+  challenge();
+  $('layout').hidden=false;$('load').hidden=true;
+  await select(hashN());
 }
-init();
+async function refreshCatalogue(){
+  if(refreshing || (records && (document.hidden || Date.now()-lastRefresh<5000)))return;
+  refreshing=true;lastRefresh=Date.now();
+  try{
+    const res=await fetch('live.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout?.(10000)});
+    if(!res.ok)throw Error('Update check unavailable');
+    const {revision:version,updates}=await res.json();
+    if(!/^[a-f0-9]{64}$/.test(version)||!Array.isArray(updates))throw Error('Invalid update data');
+    if(version!==revision)await loadCatalogue(version);
+    else if(selected?.failed)await select(selected.n);
+    const next=JSON.stringify(updates);
+    if(next!==feed){
+      $('updates').replaceChildren(...updates.slice(0,3).map(updateRow));
+      $('latest').hidden=!updates.length;
+      feed=next;
+    }
+  }catch(err){
+    console.warn('Could not refresh the catalogue',err);
+    // Also allow a plain checkout to work before tools/updates.py has run.
+    if(!records){
+      try{await loadCatalogue('')}
+      catch(error){$('load').textContent='The catalogue could not load. Retrying shortly.';console.error(error)}
+    }
+  }finally{refreshing=false}
+}
+refreshCatalogue();
+document.addEventListener('visibilitychange',refreshCatalogue);
+window.addEventListener('pageshow',refreshCatalogue);
+window.addEventListener('focus',refreshCatalogue);
+window.addEventListener('online',refreshCatalogue);
+setInterval(refreshCatalogue,60000);
 refreshBounds();
 document.addEventListener('visibilitychange',refreshBounds);
 setInterval(refreshBounds,3600000);

@@ -1,4 +1,5 @@
-"""Generate the last three catalogue updates from the history of main."""
+"""Publish the last three updates alongside the matching catalogue digest."""
+from hashlib import sha256
 import json
 from itertools import islice
 from pathlib import Path
@@ -65,6 +66,13 @@ def events(changes):
                     yield dict(time=when, type='grid', n=n, k=row['k'], credit=row['credit'])
 
 
+def publish(latest, docs=Path('docs')):
+    revision = sha256((docs / 'catalogue.json').read_bytes()).hexdigest()
+    # Keep the array available to older pages and existing feed readers.
+    (docs / 'updates.json').write_text(json.dumps(latest, indent=2) + '\n', encoding='utf-8')
+    payload = dict(revision=revision, updates=latest)
+    (docs / 'live.json').write_text(json.dumps(payload) + '\n', encoding='utf-8')
+
+
 if __name__ == '__main__':
-    latest = list(islice(events(history()), 3))
-    Path('docs/updates.json').write_text(json.dumps(latest, indent=2) + '\n', encoding='utf-8')
+    publish(list(islice(events(history()), 3)))
