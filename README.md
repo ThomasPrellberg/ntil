@@ -22,9 +22,9 @@ The grey dashed lines mark 3/2 and 2. The challenge asks for ⌈3n/2⌉ points a
 
 The plot links to [entry 98a in Terry Tao’s catalogue](https://teorth.github.io/optimizationproblems/constants/98a.html) and marks any bounds strictly between the two grey lines in purple. These bounds apply to C₉₈ = lim inf D(n)/n as n tends to infinity. They play no part in checking individual configurations or setting the challenge. Asterisks follow the source.
 
-GitHub Actions checks the [published summary table](https://github.com/teorth/optimizationproblems/blob/main/README.md) daily at 04:27 UTC. A change to either bound or its asterisk triggers a new [snapshot](docs/bounds.json) and site deployment. Otherwise the check date is refreshed weekly. The date on the plot is the date of the published snapshot. To refresh on demand, run **Verify and publish catalogue** from [Actions](https://github.com/ThomasPrellberg/ntil/actions/workflows/catalogue.yml) on main.
+GitHub Actions is scheduled to check the [published summary table](https://github.com/teorth/optimizationproblems/blob/main/README.md) every six hours at 04:27, 10:27, 16:27 and 22:27 UTC. A change to either bound or its asterisk triggers a new [snapshot](docs/bounds.json) and site deployment. Otherwise the published timestamp is refreshed weekly. To refresh on demand, run **Verify and publish catalogue** from [Actions](https://github.com/ThomasPrellberg/ntil/actions/workflows/catalogue.yml) on main.
 
-If the table cannot be read unambiguously, the check fails and the last good snapshot stays in place. If the snapshot is missing or eight days old, the browser also tries the public table directly and caches a successful result locally. If that fails, the plot flags the last check date. The finite records load independently.
+The browser uses the newest of the published snapshot and its own cached result. If neither is available or the newest is at least 24 hours old, it checks the public table directly and stores a successful result locally. The plot shows the date of the result in use. If a check fails or the table is ambiguous, the plot keeps the last good values and flags their date. The finite records load independently.
 
 ## Contributing
 

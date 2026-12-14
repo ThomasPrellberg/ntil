@@ -70,19 +70,20 @@ test('publication tracks asterisk-only and numerical changes, and never overwrit
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const file = path.join(dir, 'bounds.json');
   const read = () => validate(JSON.parse(fs.readFileSync(file, 'utf8')));
-  const run = (source, day) => update(file, source, new Date('2026-12-' + day));
+  const run = (source, day) => update(file, source, new Date('2026-12-' + day + 'T16:27:00Z'));
   const old = table('3/2 (1.5630813*)');
   assert.equal(run(old, 13), true);
   assert.equal(run(old, 19), false);
-  assert.equal(read().checked, '2026-12-13');
+  assert.equal(read().checked, '2026-12-13T16:27:00.000Z');
+  assert.equal(update(file, old, new Date('2026-12-20T10:27:00Z')), false);
   assert.equal(run(old, 20), true);
-  assert.equal(read().checked, '2026-12-20');
+  assert.equal(read().checked, '2026-12-20T16:27:00.000Z');
   assert.equal(run(table('1.5630813'), 21), true);
   assert.equal(read().lower.starred, false);
   assert.equal(run(table('1.56400215'), 22), true);
   assert.equal(run(table('1.56400215', '1.99*'), 23), true);
   assert.throws(() => run('Unexpected table', 24));
-  assert.deepEqual(read(), { checked: '2026-12-23', lower: bound('1.56400215'), upper: bound('1.99', true) });
+  assert.deepEqual(read(), { checked: '2026-12-23T16:27:00.000Z', lower: bound('1.56400215'), upper: bound('1.99', true) });
 });
 
 test('a fresh site snapshot needs no remote requests and has consistent labels', async () => {
@@ -95,10 +96,10 @@ test('a fresh site snapshot needs no remote requests and has consistent labels',
   assert.deepEqual(shown, [[snapshot, false]]);
 });
 
-test('an overdue snapshot falls back to the published table and survives outages', async () => {
-  const cached = { checked: '2026-12-13', ...parse(table('1.5630813*')) };
+test('the fallback uses 24 elapsed hours for both sources and survives outages', async () => {
+  const cached = { checked: '2026-12-13T22:27:00.000Z', ...parse(table('1.5630813*')) };
   const source = table('1.56400215');
-  const updated = { checked: '2026-12-21', ...parse(source) };
+  const updated = { checked: '2026-12-14T22:27:00.000Z', ...parse(source) };
   const cache = new Map();
   const storage = {getItem: k => cache.get(k), setItem: (k, v) => cache.set(k, v)};
   async function simulate(day, remote) {
@@ -112,8 +113,21 @@ test('an overdue snapshot falls back to the published table and survives outages
     await load((...args) => shown.push(args), request, Date.parse(day), storage);
     return shown;
   }
-  assert.deepEqual(await simulate('2026-12-21', 'invalid'), [[cached, false], [cached, true]]);
-  assert.deepEqual(await simulate('2026-12-21', source), [[cached, false], [updated, false]]);
-  assert.deepEqual(await simulate('2026-12-21'), [[updated, false]]);
-  assert.deepEqual(await simulate('2026-12-22'), [[updated, false], [updated, true]]);
+  assert.deepEqual(await simulate('2026-12-14T22:26:59.999Z'), [[cached, false]]);
+  assert.deepEqual(await simulate(updated.checked, 'invalid'), [[cached, false], [cached, true]]);
+  assert.deepEqual(await simulate(updated.checked, source), [[cached, false], [updated, false]]);
+  assert.deepEqual(await simulate('2026-12-15T22:26:59.999Z'), [[updated, false]]);
+  assert.deepEqual(await simulate('2026-12-15T22:27:00Z'), [[updated, false], [updated, true]]);
+});
+
+test('a newer same-day publication wins and a future browser timestamp is ignored', async () => {
+  const published = { checked: '2026-12-14T10:27:00.000Z', ...parse(table('1.56400215')) };
+  const request = async () => ({ok:true, json:async () => published});
+  for (const checked of ['2026-12-14', '2026-12-14T04:27:00.000Z', '2026-12-15T16:27:00.000Z']) {
+    const stored = validate({ checked, ...parse(table('1.5630813*')) });
+    const shown = [];
+    await load((...args) => shown.push(args), request, Date.parse('2026-12-14T11:00:00Z'),
+      { getItem: () => JSON.stringify(stored) });
+    assert.deepEqual(shown, [[published, false]]);
+  }
 });

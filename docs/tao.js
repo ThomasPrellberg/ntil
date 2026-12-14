@@ -74,12 +74,14 @@ const TaoBounds = (() => {
   }
 
   const url = 'https://raw.githubusercontent.com/teorth/optimizationproblems/main/README.md';
-  const day = 86400000;
-  const date = now => new Date(now).toISOString().slice(0, 10);
+  const fallbackAge = 24 * 60 * 60 * 1000;
 
   // Recheck stored data, including the agreement between labels and plot heights.
   function validate(data) {
-    check(data && typeof data.checked === 'string' && date(data.checked) === data.checked);
+    check(data && typeof data.checked === 'string' && Number.isFinite(Date.parse(data.checked)));
+    const stamp = new Date(data.checked).toISOString();
+    // Older snapshots and browser caches used only the UTC calendar date.
+    check(data.checked === stamp || data.checked === stamp.slice(0, 10));
     const pair = ['lower', 'upper'].map((key, i) => {
       const { label, value, starred } = data[key];
       const parsed = candidate(label, i === 0);
@@ -93,7 +95,7 @@ const TaoBounds = (() => {
   // The site normally needs just its own small snapshot. If publishing stops,
   // read the public table directly and keep the last good result on failure.
   async function load(show, request = fetch, now = Date.now(), storage) {
-    let saved, fromBrowser = false;
+    let saved;
     const key = 'ntil-98a';
     try {
       const res = await request('bounds.json', { cache: 'no-cache', signal: AbortSignal.timeout?.(10000) });
@@ -103,19 +105,17 @@ const TaoBounds = (() => {
       if (!storage) storage = window.localStorage;
       const raw = storage.getItem(key);
       const local = raw && validate(JSON.parse(raw));
-      if (local && local.checked <= date(now) && (!saved || local.checked > saved.checked)) {
-        saved = local;
-        fromBrowser = true;
-      }
+      const localTime = local && Date.parse(local.checked);
+      if (local && localTime <= now && (!saved || localTime > Date.parse(saved.checked))) saved = local;
     } catch {}
     if (saved) show(saved, false);
-    if (saved && now - Date.parse(saved.checked) < (fromBrowser ? 1 : 8) * day) return;
+    if (saved && now - Date.parse(saved.checked) < fallbackAge) return;
     let fresh;
     try {
       const res = await request(url, { cache: 'no-cache', credentials: 'omit',
         referrerPolicy: 'no-referrer', signal: AbortSignal.timeout?.(12000) });
       if (!res.ok) throw Error('Catalogue unavailable');
-      fresh = { checked: date(now), ...parse(await res.text()) };
+      fresh = { checked: new Date(now).toISOString(), ...parse(await res.text()) };
     } catch {
       show(saved, true);
       return;

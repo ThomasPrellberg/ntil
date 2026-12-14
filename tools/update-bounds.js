@@ -8,11 +8,11 @@ const { parse, url, validate } = require('../docs/tao.js');
 
 function update(file, markdown, now = new Date(), manual = false) {
   const bounds = parse(markdown);
-  const checked = now.toISOString().slice(0, 10);
+  const checked = now.toISOString();
   if (!manual && fs.existsSync(file)) {
     const { checked: last, ...old } = validate(JSON.parse(fs.readFileSync(file, 'utf8')));
-    // Publish a new check date weekly even when the numbers haven't moved.
-    if (isDeepStrictEqual(old, bounds) && Date.parse(checked) - Date.parse(last) < 7 * 86400000)
+    // Publish a new check time weekly even when the numbers haven't moved.
+    if (isDeepStrictEqual(old, bounds) && now.getTime() - Date.parse(last) < 7 * 86400000)
       return false;
   }
   const snapshot = validate({ checked, ...bounds });
