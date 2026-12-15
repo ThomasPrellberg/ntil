@@ -747,6 +747,15 @@
     "rle": "x = 112, y = 112\n26bo25bo$38bo48bo$78bobo$67bo22bo$25bo8bo$34bo3bo$22bo46bo$49bo$43bo\n14bo$18bo59bo$11bo55bo$53bo47bo$63bo34bo$12bo24bo$19bo59bo$40bo47bo$\n74bo6bo$49bo42bo$66bo35bo$17bo79bo$20bo70bo$3bo79bo$84bo20bo$15bo50bo$\nbo$52bo54bo$54bo56bo$22bo24bo$21bo14bo$31bo7bo$16bo$2bo79bo$14bo$2bo6b\no$106b2o$41bo$83bo$16bo81bo$106bo3bo$42bo39bo$65bo30bo$61bo14bo$6bo65b\no$103bo$3bo6bo$18bo4bo$40bo9bo$60bo23bo$12bo47bo$94bo9bo$41bo23bo$47b\n2o$86bo24bo$8bo91bo$85bo3$26bo$11bo91bo$o24bo$63b2o$46bo23bo$7bo9bo$\n51bo47bo$27bo23bo$61bo9bo$88bo4bo$101bo6bo$8bo$39bo65bo$35bo14bo$15bo\n30bo$29bo39bo$bo3bo$13bo81bo$28bo$70bo$4b2o$102bo6bo$97bo$29bo79bo$95b\no$72bo7bo$75bo14bo$64bo24bo$o56bo$4bo54bo$110bo$45bo50bo$6bo20bo$28bo\n79bo$20bo70bo$14bo79bo$9bo35bo$19bo42bo$30bo6bo$23bo47bo$32bo59bo$74bo\n24bo$13bo34bo$10bo47bo$44bo55bo$33bo59bo$53bo14bo$62bo$42bo46bo$73bo3b\no$77bo8bo$21bo22bo$31bobo$24bo48bo$59bo25bo!\n"
   },
   {
+    "n": 117,
+    "k": 210,
+    "credit": "@FanTuani",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/1",
+    "method": "Community submission",
+    "date": "2026-12-15",
+    "rle": "x = 117, y = 117\n39bo45bo$43bo16bo$75bo18bo$58bo15bo$8bo8bo$38bo61bo$80bo4bo$20bo58bo$\n30bo79bo$47bo45bo$55bo$43bo55bo$24bobo$32bo66bo$5bo64bo$11bobo$60bo34b\no$33bo76bo$82bo4bo$16bo99bo$2bo104bo$9bo21bo$33bo34bo$bo64bo$73bo28bo$\n69bo16bo$42bo59bo$18bo$80bo$o5bo$41bo64bo$52bo40bo$18bo82bo$92bo4bo$6b\no21bo$7bo53bo$63bo$42bo$68bo40bo$2bo111bo$3bo41bo$24bo59bo$77bo10bo$4b\no98bo$14bo$25bo48bo$22bo15bo$105bo9bo$23bo41bo$48bobo$57bo7bo$36bo$83b\no$35bo$bo14bo$19bo84bo$3bo$50bo13bo$111bo$10bo$98bo14bo$79bo36bo$31bo$\no77bo$49bo7bo$64bobo$49bo41bo$9bo$76bo15bo$40bo48bo$100bo$11bo$26bo10b\no$30bo59bo$69bo41bo$112bo$5bo40bo$72bo$51bo$53bo$86bo21bo$17bo4bo$13bo\n82bo$21bo40bo$8bo64bo$108bo5bo$34bo54bo$96bo$12bo59bo$45bo69bo$12bo28b\no$48bo64bo$46bo34bo$83bo21bo$7bo104bo$98bo$27bo4bo$81bo$19bo34bo$101bo\nbo$44bo64bo$15bo66bo$88bobo$15bo55bo$59bo$21bo45bo$4bo79bo$35bo58bo$\n29bo4bo$14bo32bo$97bo8bo$40bo15bo$20bo18bo$23bo30bo$29bo45bo$67bo39bo$\n53bo41bo!\n"
+  },
+  {
     "n": 120,
     "credit": "kiro_conic (rStation)",
     "method": "Quarter-turn plateau search",
