@@ -79,6 +79,11 @@ dialog{color:var(--ink);padding:30px;max-width:min(560px,93vw);width:100%;max-he
 .challenge p{margin-top:2px;font-size:14px;color:#465675}
 .challenge a{font-size:14px;font-weight:600;gap:2px;white-space:nowrap}
 #hjswHeading{scroll-margin-top:20px}
+.attribution{margin:15px 0;font-size:14px}
+.attribution label{font-weight:600}
+.attribution span{font-weight:400;color:var(--muted)}
+.attribution input{display:block;width:100%;margin:5px 0;padding:9px 12px;border:1px solid var(--border);border-radius:7px}
+td:last-child{overflow-wrap:anywhere}
 @media(max-width:1080px){.challenge{padding-inline:16px}.legend .axis{display:none}}
 @media(max-width:530px){
   .legend{column-gap:10px;row-gap:5px}.legend span{gap:4px}

@@ -11,6 +11,17 @@ from catalogue import parse_rle, encode_rle, bound, verify, write_records
 RECORDS = Path('data/records.json')
 
 
+def display_credit(preamble, user):
+    """Only a labelled plain-text line before the RLE can override the handle."""
+    lines = re.findall(r'^[ \t]*Credit to:([^\n]*)$', preamble, re.I | re.M)
+    if len(lines) > 1:
+        raise ValueError('Multiple credit lines')
+    name = lines[0].strip() if lines else ''
+    if len(name) > 160 or re.search(r'[\x00-\x1f\x7f-\x9f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]', name):
+        raise ValueError('Invalid credit line')
+    return name or '@' + user
+
+
 def candidate(event, repo):
     issue = event['issue']
     if (event.get('action') not in ('opened', 'edited')
@@ -24,7 +35,7 @@ def candidate(event, repo):
     body = (issue.get('body') or '').replace('\r\n', '\n')
     if len(body.encode('utf-8')) > 65536:
         raise ValueError('Issue too long')
-    # One fenced block, no user-supplied attribution or links.
+    # One fenced block. The source URL always comes from the issue itself.
     parts = body.split('```')
     if len(parts) != 3 or not parts[1].startswith('rle\n'):
         raise ValueError('Expected one fenced rle block')
@@ -37,11 +48,12 @@ def candidate(event, repo):
             or type(number) is not int or number <= 0):
         raise ValueError('Invalid submission metadata')
     submitted = date.fromisoformat(issue['updated_at'][:10]).isoformat()
+    credit = display_credit(parts[0], user)
     if len(points) <= bound(n):
         return None
     if verify(n, points) is False:
         raise ValueError('Verification failed')
-    return dict(n=n, k=len(points), credit='@'+user,
+    return dict(n=n, k=len(points), credit=credit,
                 source=f'https://github.com/{repo}/issues/{number}',
                 method='Community submission', date=submitted,
                 rle=encode_rle(n, points))
@@ -55,7 +67,7 @@ def main():
         record = candidate(event, os.environ['GITHUB_REPOSITORY'])
     except (ValueError, TypeError, KeyError, subprocess.CalledProcessError):
         # Never echo arbitrary input to workflow commands or the step summary.
-        raise SystemExit('Invalid event or certificate. Check the issue title, RLE and geometry.')
+        raise SystemExit('Invalid submission. Check the issue title, credit line, RLE and geometry.')
     if record is None:
         print('No improvement over the existing bound. No changes.')
         return

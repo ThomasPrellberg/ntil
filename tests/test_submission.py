@@ -28,6 +28,28 @@ class TestIssue(unittest.TestCase):
         self.assertEqual(out['source'], 'https://github.com/example/ntil/issues/8')
         self.assertNotIn('prose', out['rle'])
 
+    def test_custom_credit_preserves_issue_source(self):
+        self.issue['body'] = 'Credit to:   王明 & Zoë Li  \r\n\r\n' + self.issue['body']
+        with patch.object(submission, 'bound', return_value=3), patch.object(submission, 'verify') as check:
+            out = self.submit()
+            check.assert_called_once()
+        self.assertEqual(out['credit'], '王明 & Zoë Li')
+        self.assertEqual(out['source'], 'https://github.com/example/ntil/issues/8')
+        self.assertNotIn('Credit to', out['rle'])
+
+    def test_blank_credit_falls_back_to_submitter(self):
+        body = self.issue['body'].replace('x = 2', '#C Credit to: RLE comment\r\nx = 2')
+        self.issue['body'] = 'Credit to:    \r\n' + body
+        with patch.object(submission, 'bound', return_value=3), patch.object(submission, 'verify'):
+            self.assertEqual(self.submit()['credit'], '@researcher')
+
+    def test_reject_ambiguous_or_invalid_credit(self):
+        with patch.object(submission, 'bound', return_value=3), patch.object(submission, 'verify'):
+            for credit in ('A\nCredit to: B', 'x' * 161, 'A\u202eB'):
+                body = 'Credit to: ' + credit + '\n' + self.issue['body']
+                with self.subTest(credit=credit), patch.dict(self.issue, body=body), self.assertRaises(ValueError):
+                    self.submit()
+
     def test_tie(self):
         with patch.object(submission, 'bound', return_value=4), patch.object(submission, 'verify') as check:
             self.assertIsNone(self.submit())

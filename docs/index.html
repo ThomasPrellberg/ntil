@@ -6,12 +6,12 @@
 <meta name="referrer" content="no-referrer">
 <title>No three in line · Configuration catalogue</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script defer src="rle.js"></script>
 <script defer src="hjsw.js"></script>
 <script defer src="viewer.js"></script>
 <script defer src="tao.js?v=2"></script>
-<script defer src="app.js?v=5"></script>
+<script defer src="app.js?v=6"></script>
 </head>
 <body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -94,13 +94,18 @@
 </dialog>
 <dialog id="submitDlg"><button class="icon close" aria-label="Close"><svg><use href="#close"/></svg></button>
 <h2>Check a configuration</h2>
-<p>Paste a square grid in <button class="link" id="helpRLE">RLE format</button> or open a file. The check runs in your browser.</p>
+<p>Check your <button class="link" id="helpRLE">RLE</button> in this browser. Submitting a GitHub issue makes the credit and coordinates public.</p>
 <div class="subhead"><label>Grid size <i>n</i> <input type="number" min="1" max="1000000" id="entrySize" placeholder="From header"></label><button id="openFile"><svg><use href="#down"/></svg>Open file</button><input type="file" accept=".rle,.txt,text/plain" id="file" hidden></div>
-<textarea id="entry" rows="7" autocapitalize="off" spellcheck="false" placeholder="x = 3, y = 3&#10;2o$obo$b2o!" aria-label="RLE input"></textarea>
+<textarea id="entry" rows="5" autocapitalize="off" spellcheck="false" placeholder="x = 3, y = 3&#10;2o$obo$b2o!" aria-label="RLE input"></textarea>
+<div class="attribution">
+  <label for="creditTo">Credit to <span>(optional)</span></label>
+  <input id="creditTo" type="text" dir="auto" autocomplete="off" spellcheck="false" placeholder="Names or team name" aria-describedby="creditHelp">
+  <small id="creditHelp">Leave blank to use your GitHub username.</small>
+</div>
 <div class="subhead"><button class="link" id="example">Load example</button><button id="check" class="primary">Check RLE</button></div>
 <div id="verdict" role="status" hidden></div>
-<div id="send" hidden><p id="submitNote"></p><div class="subhead"><button id="copyIssue">Copy submission</button><a class="primary" id="issue" target="_blank" rel="noopener">Open GitHub <svg><use href="#external"/></svg></a></div></div>
-<p class="fine">Only improvements are added. Submit through a public GitHub issue to receive credit under your GitHub username. The server repeats the geometry check before updating the catalogue. <a href="https://github.com/ThomasPrellberg/ntil#contributing">Large submissions</a></p>
+<div id="send" hidden><p id="submitNote"></p><textarea id="manualCopy" rows="4" readonly hidden aria-label="Submission text to copy"></textarea><div class="subhead"><button id="copyIssue">Copy submission</button><a class="primary" id="issue" target="_blank" rel="noopener">Open GitHub <svg><use href="#external"/></svg></a></div></div>
+<p class="fine">Only verified improvements are added. <a href="https://github.com/ThomasPrellberg/ntil#contributing">Large submissions</a></p>
 </dialog>
 <dialog id="bigDlg" aria-labelledby="bigTitle">
  <div class="panelhead"><h2 id="bigTitle"></h2><button class="icon close" aria-label="Close"><svg><use href="#close"/></svg></button></div>

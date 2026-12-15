@@ -445,11 +445,16 @@ refreshBounds();
 document.addEventListener('visibilitychange',refreshBounds);
 setInterval(refreshBounds,3600000);
 
-let worker,issueText='';
+let worker,checkedEntry,issueText='';
+function clearIssue(){
+  $('send').hidden=true;$('issue').removeAttribute('href');
+  $('copyIssue').textContent='Copy submission';issueText='';
+  $('manualCopy').hidden=true;$('manualCopy').value='';
+}
 function reset(){
   if(worker)worker.terminate();
-  worker=null;$('send').hidden=true;$('verdict').hidden=true;$('check').textContent='Check RLE';
-  $('copyIssue').textContent='Copy submission';$('issue').removeAttribute('href');issueText='';
+  worker=null;checkedEntry=null;clearIssue();
+  $('verdict').hidden=true;$('check').textContent='Check RLE';
 }
 function result(text,error=false){
   const v=$('verdict');v.hidden=false;v.textContent=text;v.classList.toggle('invalid',error);
@@ -477,9 +482,44 @@ $('file').onchange=async e=>{
   $('entry').value=await f.text();
 };
 $('copyIssue').onclick=async()=>{
-  try{await navigator.clipboard.writeText(issueText);$('copyIssue').textContent='Copied'}
-  catch{$('entry').value=issueText;$('entry').select();$('copyIssue').textContent='Selected'}
+  const text=issueText;
+  try{
+    await navigator.clipboard.writeText(text);
+    if(text===issueText)$('copyIssue').textContent='Copied';
+  }catch{
+    if(text!==issueText)return;
+    const box=$('manualCopy');box.value=text;box.hidden=false;box.select();
+    $('copyIssue').textContent='Selected';
+  }
 };
+// Editing attribution never needs another geometry check. Regenerate both
+// the prefilled URL and the clipboard text from the same verified RLE.
+function prepareIssue(){
+  if(!checkedEntry)return;
+  clearIssue();
+  const {n,k,rle}=checkedEntry,r=record(n);
+  const lead='Valid · '+fmt(k)+' points on '+fmt(n)+' × '+fmt(n)+'. ';
+  if(k<=r.k){
+    result(lead+(k===r.k?'This matches the catalogue bound.':'The catalogue already has '+fmt(r.k)+' points at this size.'));return;
+  }
+  const credit=$('creditTo').value.trim();
+  if([...credit].length>160||/[\x00-\x1f\x7f-\x9f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]|\x60{3}/.test(credit)){
+    result('Please use a single line of plain text for the credit, up to 160 characters.',true);return;
+  }
+  const body=(credit?'Credit to: '+credit+'\n\n':'')+'```rle\n'+rle+'```';
+  if(new TextEncoder().encode(body).length>65000){
+    result(lead+'This improvement is too large for a GitHub issue. Follow the large submission instructions below.');return;
+  }
+  result(lead+'This improves the catalogue by '+fmt(k-r.k)+' points.');
+  issueText=body;
+  const url=new URL(repo+'/issues/new');url.searchParams.set('title','[NTIL] n = '+n);
+  url.searchParams.set('body',body);
+  const useCopy=url.href.length>1950;
+  if(useCopy)url.searchParams.delete('body');
+  $('submitNote').textContent=useCopy?'Copy the submission, open GitHub and paste it into the issue body. Keep the title as supplied.':'Review the prefilled issue on GitHub before submitting it.';
+  $('issue').href=url.href;$('send').hidden=false;
+}
+$('creditTo').oninput=prepareIssue;
 $('check').onclick=()=>{
   if(worker){reset();return}
   reset();
@@ -492,22 +532,8 @@ $('check').onclick=()=>{
     if(data.progress!==undefined){result('Checking directions… '+Math.round(100*data.progress)+'%');return}
     reset();
     if(!data.ok){result(data.error,true);return}
-    const {n,k,rle}=data,r=record(n);
-    const lead='Valid · '+fmt(k)+' points on '+fmt(n)+' × '+fmt(n)+'. ';
-    if(k<=r.k){
-      result(lead+(k===r.k?'This matches the catalogue bound.':'The catalogue already has '+fmt(r.k)+' points at this size.'));return;
-    }
-    result(lead+'This improves the catalogue by '+fmt(k-r.k)+' points.');
-    issueText='```rle\n'+rle+'```';
-    const url=new URL(repo+'/issues/new');url.searchParams.set('title','[NTIL] n = '+n);
-    url.searchParams.set('body',issueText);
-    if(issueText.length>65000){
-      result(lead+'This improvement is too large for a GitHub issue. Follow the large submission instructions below.');return;
-    }
-    const useCopy=url.href.length>1950;
-    if(useCopy)url.searchParams.delete('body');
-    $('submitNote').textContent=useCopy?'Copy the submission, open GitHub and paste it into the issue body. Keep the title as supplied.':'The issue title and RLE will be filled in. Review and submit the issue on GitHub.';
-    $('issue').href=url.href;$('send').hidden=false;
+    checkedEntry=data;
+    prepareIssue();
   };
   worker.postMessage({text,n:Number($('entrySize').value)});
 };

@@ -30,14 +30,22 @@ The browser uses the newest of the published snapshot and its own cached result.
 
 ## Contributing
 
-Choose **Submit RLE** on the website. Paste a pattern or open a file. The first check runs locally. If the configuration improves the catalogue, the site prepares a GitHub issue. Review it and submit it to publish your example. Your GitHub handle and a link to the issue will be recorded. Please credit collaborators and give references in the issue text. For a correction or an attribution request, use an ordinary issue.
+Choose **Submit RLE** on the website. Paste a pattern or open a file. Checking runs locally. If the configuration improves the catalogue, the site prepares a GitHub issue for you to review.
 
-The automated route expects an issue titled `[NTIL] n = 100`, with 100 replaced by your grid size. Include exactly one fenced block labelled `rle`. This small example illustrates the syntax.
+Use **Credit to** for one or more names or a team name. Leave it blank to display the submitter’s GitHub handle. The credit links to the original issue. Submitting the issue makes the coordinates, credit and submitter’s account public. Agree on credit and publication with contributors beforehand.
+
+To submit directly on GitHub, title the issue `[NTIL] n = 100` with your grid size in place of 100. Include exactly one fenced block labelled `rle`. The optional `Credit to:` line goes before the block and accepts up to 160 characters of plain text. For example,
+
+````text
+Credit to: Example team
 
 ```rle
 x = 3, y = 3
 2o$obo$b2o!
 ```
+````
+
+Add references in the issue text. For corrections to published credit, open a separate issue.
 
 The input uses [Conway RLE](https://conwaylife.com/wiki/Run_Length_Encoded). Read from left to right and from top to bottom. A blank cell is `b`, an occupied cell is `o`, `$` advances one row and `!` terminates the pattern. A decimal prefix repeats a symbol. Trailing blank cells may be omitted. In the coordinate export, each line gives x and y, both starting at zero in the upper left.
 
