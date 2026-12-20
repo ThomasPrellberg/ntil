@@ -756,6 +756,15 @@
     "rle": "x = 112, y = 112\n26bo25bo$38bo48bo$78bobo$67bo22bo$25bo8bo$34bo3bo$22bo46bo$49bo$43bo\n14bo$18bo59bo$11bo55bo$53bo47bo$63bo34bo$12bo24bo$19bo59bo$40bo47bo$\n74bo6bo$49bo42bo$66bo35bo$17bo79bo$20bo70bo$3bo79bo$84bo20bo$15bo50bo$\nbo$52bo54bo$54bo56bo$22bo24bo$21bo14bo$31bo7bo$16bo$2bo79bo$14bo$2bo6b\no$106b2o$41bo$83bo$16bo81bo$106bo3bo$42bo39bo$65bo30bo$61bo14bo$6bo65b\no$103bo$3bo6bo$18bo4bo$40bo9bo$60bo23bo$12bo47bo$94bo9bo$41bo23bo$47b\n2o$86bo24bo$8bo91bo$85bo3$26bo$11bo91bo$o24bo$63b2o$46bo23bo$7bo9bo$\n51bo47bo$27bo23bo$61bo9bo$88bo4bo$101bo6bo$8bo$39bo65bo$35bo14bo$15bo\n30bo$29bo39bo$bo3bo$13bo81bo$28bo$70bo$4b2o$102bo6bo$97bo$29bo79bo$95b\no$72bo7bo$75bo14bo$64bo24bo$o56bo$4bo54bo$110bo$45bo50bo$6bo20bo$28bo\n79bo$20bo70bo$14bo79bo$9bo35bo$19bo42bo$30bo6bo$23bo47bo$32bo59bo$74bo\n24bo$13bo34bo$10bo47bo$44bo55bo$33bo59bo$53bo14bo$62bo$42bo46bo$73bo3b\no$77bo8bo$21bo22bo$31bobo$24bo48bo$59bo25bo!\n"
   },
   {
+    "n": 112,
+    "k": 210,
+    "credit": "Xuanyi Liu, Shixu Liu, Xiaochen Liao and Jingsong Zhou, with Dewei Li (Chongqing, China)",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/26",
+    "method": "Community submission",
+    "date": "2026-12-20",
+    "rle": "x = 112, y = 112\n24bo18bo$34bo39bo$55bo15bo$60bo21bo$39bo31bo$11bo68bo$34bo29bo$63bo2bo\n$28bo9bo$80bo2bo$64bo21bo$55bo50bo$42bo46bo$59bo33bo$27bo14bo$15bo78bo\n$23bo13bo$15bo$13bo7bo$61bo16bo$68bo6bo$29bo63bo$12bo13bo$41bo53bo$53b\no57bo$10bo56bo$76bo12bo$97bo$9bo93bo$3bo86bo$32bo$5bo3bo$57bo23bo$19bo\n21bo$105bo4bo$26bo32bo$20bo25bo$bo93bo$103bo$57bo49bo$2bobo$78bo9bo$\n97bobo$20bo90bo$25bo24bo$7bo$62bo12bo$6bo3bo$7bo$46bo11bo$19bo47bo$3bo\n$13bo21bo$49bo37bo$32bo6bo$100bo8bo$2bo8bo$72bo6bo$24bo37bo$76bo21bo$\n108bo$44bo47bo$53bo11bo$104bo$101bo3bo$36bo12bo$104bo$61bo24bo$o90bo$\n12bobo$23bo9bo$107bobo$4bo49bo$8bo$16bo93bo$65bo25bo$52bo32bo$bo4bo$\n70bo21bo$30bo23bo$102bo3bo$79bo$21bo86bo$8bo93bo$14bo$22bo12bo$44bo56b\no$o57bo$16bo53bo$85bo13bo$18bo63bo$36bo6bo$33bo16bo$90bo7bo$96bo$74bo\n13bo$17bo78bo$69bo14bo$18bo33bo$22bo46bo$5bo50bo$25bo21bo$28bo2bo$73bo\n9bo$45bo2bo$47bo29bo$31bo68bo$40bo31bo$29bo21bo$40bo15bo$37bo39bo$68bo\n18bo!\n"
+  },
+  {
     "n": 117,
     "k": 210,
     "credit": "@FanTuani",
