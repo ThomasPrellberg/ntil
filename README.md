@@ -51,7 +51,11 @@ The input uses [Conway RLE](https://conwaylife.com/wiki/Run_Length_Encoded). Rea
 
 The workflow checks new or edited issues from their original authors. A submission must beat both the stored bounds and the HJSW construction. It must also pass an independent integer check before the workflow commits the record and publishes the updated site. Use the [Actions log](https://github.com/ThomasPrellberg/ntil/actions) to check the result. Ties leave the catalogue unchanged. A failed check does not establish an upper bound.
 
-GitHub issues have a size limit. For large submissions, attach a plain text RLE file to a regular issue for manual review, or make a pull request adding a record to [data/records.json](data/records.json). The site supports side lengths up to one million. The browser checker accepts up to 120,000 points. For larger examples use the command-line checker. Checking time is quadratic in the number of points.
+GitHub issues have a size limit. The website offers **Download RLE for attachment** when a verified configuration is too large to paste. Download the file, open the prepared issue, attach the downloaded `.rle.txt` file to its body using GitHub's attachment control, and submit. Keep the title `[NTIL] n = N`. The same automatic checks and publication apply; no maintainer upload is needed.
+
+For a direct large submission, use that title, put the optional `Credit to:` line in the issue body, and attach exactly one plain-text `.txt` RLE file (no fenced RLE block). Files must be hosted as GitHub issue attachments, not arbitrary links. A line such as `File SHA-256 <64 hex digits>` is optional and, if supplied, must match the exact bytes. Keep names simple (letters, digits, dots, underscores or hyphens).
+
+The site supports side lengths up to one million. Automatic submissions accept up to 8 MB and 120,000 points, matching the browser's intended checking limits. For larger examples, use the command-line checker and make a pull request adding a record to [data/records.json](data/records.json). Checking time is quadratic in the number of points.
 
 ## Verification
 

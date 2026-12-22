@@ -92,3 +92,5 @@ td:last-child{overflow-wrap:anywhere}
   .challenge strong{font-size:14px}.challenge p,.challenge a{font-size:13px}
   .challenge svg{width:14px;height:14px}
 }
+
+#send .subhead{flex-wrap:wrap}

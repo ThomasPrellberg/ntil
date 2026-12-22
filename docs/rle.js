@@ -93,5 +93,21 @@ globalThis.RLE = (() => {
     return 'none';
   }
 
-  return Object.freeze({ parse, encode, symmetry });
+  // GitHub issue text is limited; valid large configurations use a .txt
+  // attachment in the same submission issue instead of requiring a maintainer.
+  function submission(n, k, rle, credit) {
+    const preamble = credit ? 'Credit to: ' + credit + '\n\n' : '';
+    const inline = preamble + '```rle\n' + rle + '```';
+    if (new TextEncoder().encode(inline).length <= 65000) {
+      return { body: inline, filename: null };
+    }
+    const filename = 'ntil-' + n + '-' + k + '.rle.txt';
+    return {
+      body: preamble + 'Configuration: ' + k + ' points on a ' + n + ' × ' + n + ' grid.\n\n' +
+        'Attach the downloaded ' + filename + ' below before submitting.\n',
+      filename
+    };
+  }
+
+  return Object.freeze({ parse, encode, symmetry, submission });
 })();
