@@ -819,13 +819,40 @@
     "rle": "x = 104, y = 104\n20bo4bo$32bo35bo$25bo39bo$21b2o$49bo22bo$43bo28bo$68bo16bo$24bo35bo$\n39bo5bo$20bo30bo$90b2o$51bo25bo$10bo36bo$10bo68bo$17bo41bo$44bo17bo$\n30bo50bo$89bo$6bo48bo$38bo23bo$94bo8bo$74bo25bo$16bo83bo$47bo23bo$13bo\n82bo$101bobo$11bo30bo$28bo19bo$70bo5bo$21bo$69bo17bo$4b2o$23bo78bo$28b\no$30bo5bo$bo4bo$40bo28bo$53bo3bo$2bo81bo$95bo$67bo$15bo3bo$77bo$7bo90b\no$14bo73bo$95bo$37bo$80bo10bo$18bo57bo$99bo$37bo$92bobo$9bobo$66bo$4bo\n$27bo57bo$12bo10bo$66bo$8bo$15bo73bo$5bo90bo$26bo$84bo3bo$36bo$8bo$19b\no81bo$46bo3bo$34bo28bo$97bo4bo$67bo5bo$75bo$bo78bo$98b2o$16bo17bo$82bo\n$27bo5bo$55bo19bo$61bo30bo$obo$7bo82bo$32bo23bo$3bo83bo$3bo25bo$o8bo$\n41bo23bo$48bo48bo$14bo$22bo50bo$41bo17bo$44bo41bo$24bo68bo$56bo36bo$\n26bo25bo$12b2o$52bo30bo$58bo5bo$43bo35bo$18bo16bo$31bo28bo$31bo22bo$\n81b2o$38bo39bo$35bo35bo$78bo4bo!\n"
   },
   {
+    "n": 106,
+    "k": 193,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 106, y = 106\n31bo70bo$35bo10bo$15bo66bo$o69bo$46bo16bo$59bo8bo$27bo64bo$41bo44bo$\n53bo22bo$71bo26bo$45bo5bo$22bo63bo$17bo47bo$6bo$81bo7bo$48bo$14bo16bo$\n81bo$22bo74bo$2bo8bo$63bo$38bo2bo$87bo6bo$20bo6bo$14bo2bo$61bo17bo$25b\no$82bo21bo$68bo21bo$8bo49bo$2bo33bo$89bo$47bo19bo$49bo55bo$9bo90bo$54b\no49bo$60bo14bo$5bo22bo$32bo51bo$49bo16bo$12bo16bo$84bo13bo$4bo15bo$79b\no19bo2$36bo58bo$7bo93bo$18bo54bo$90bo$57bo14bo$3bo2$8bo76bo$97bo$10bo$\n30bo71bo$33bo14bo$15bo40bo$32bo54bo$9bo33bo$10bo58bo$80bo$6bo96bo$85bo\n15bo$7bo13bo$76bo16bo$39bo26bo$21bo51bo$77bo22bo$30bo14bo$bo93bo$92bo\n3bo$o55bo$58bo$16bo9bo$55bo13bo$40bo62bo$4bo32bo$bo21bo$74bo5bo$26bo\n17bo$88bo2bo$78bo$11bo6bo$64bo2bo$23bo18bo$33bo60bo$47bo35bo$12bo11bo$\n74bo16bo$57bo20bo$16bo7bo$34bo64bo$40bo47bo$19bo63bo$54bo5bo$34bo24bo$\n29bo22bo$19bo44bo$13bo48bo$37bo$42bo34bo$50bo54bo$39bo3bo$70bo$3bo68bo\n!\n"
+  },
+  {
+    "n": 107,
+    "k": 195,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 107, y = 107\n54bo47bo$27bo3bo$82bo4bo$o23bo$28bo34bo$15bo52bo$40bo2bo$41bo44bo$55bo\n3bo$46bo24bo$43bobo$22bo63bo$17bo47bo$6bo64bo$63bo25bo$48bo$14bo16bo$\n81bo11bo$22bo35bo$7bo$82bo$38bo2bo$94bo$20bo6bo$14bo2bo$61bo17bo$25bo$\n90bo13bo$68bo$8bo$36bo13bo$79bo9bo$47bo$49bo2bo$9bo95bo$3b2o$60bo14bo$\n28bo75bo$32bo51bo$39bo26bo$12bo16bo$84bo13bo$20bo$99bo$2bo22bo$95bo10b\no$5bo90bo$18bo54bo$90bo14bo$57bo14bo$3bo71bo$35bo59bo$8bo$97bo$10bo59b\no$30bo71bo$33bo14bo$15bo40bo$32bo73bo$13bo86bo$69bo$80bo$6bo96bo$85bo\n15bo$7bo43bo$93bo$39bo26bo$21bo51bo$77bo22bo$30bo14bo$bo49bo$5bo90bo$\n56bo44bo$38bo19bo$16bo59bo$55bo47bo$53bo43bo$4bo32bo$bo21bo$74bo5bo$\n26bo17bo$91bo$o84bo$11bo6bo$64bo2bo$23bo18bo$94bo3bo$47bo35bo$11b2o$\n74bo16bo$57bo$16bo7bo$99bo$40bo47bo$19bo63bo$54bo5bo$34bo24bo$29bo22bo\n$19bo44bo$10bo2bo$37bo8bo$42bo34bo$35bo14bo$65bo15bo$70bo16bo$69bo2bo$\n2bo!\n"
+  },
+  {
     "n": 108,
     "k": 197,
-    "credit": "https://github.com/alexzah-droid/no-3-inline-problem/blob/main/records/n108_k196_c4.rle",
+    "credit": "Aleksandr Zakharov",
     "source": "https://github.com/ThomasPrellberg/ntil/issues/31",
     "method": "Community submission",
     "date": "2026-12-22",
     "rle": "x = 108, y = 108\n29bo49bo$16bo39bo$45bo21bo$40bo25bo$44bo34bo$84bo14bo$87bo8bo$59bobo$\n5bo32bo$26bo50bo$22bo19bo$6bo12bo$29bo23bo$32bo14bo$15bo5bo$21bo71bo$\n76bo29bo$37bo45bo$43bo22bo$63bo32bo$6bo64bo$92b2o$57bo39bo$5bo20bo$17b\no55bo$33bo26bo$84bo13bo$58bo$o3bo$95bo11bo$9bo40bo$16bo25bo$94bo$82bo$\n24bo$56bo14bo$20bo14bo$90bo$64bo2$2bo101bo$3bo14bo$76bo20bo$38bo50bo$\n19bo83bo$49bo55bo$7bo51bo$2bo91bo$7bo38bo$27bo34bo$22bo54bo$bo33bo$25b\no$95bo$12bo$82bo$72bo33bo$30bo54bo$45bo34bo$61bo38bo$13bo$48bo51bo$58b\no40bo$4bo83bo$18bo50bo$10bo20bo$89bo14bo$3bo101bo2$8bo34bo$17bo$72bo\n14bo$36bo14bo$83bo$25bo$13bo$65bo25bo$57bo40bo$o11bo$103bo3bo$15bo33bo\n$9bo13bo$47bo26bo$34bo55bo$81bo20bo$10bo39bo$14bo59bo$36bo64bo$11bo32b\no$41bo22bo$24bo45bo$bo29bo$14bo71bo$86bo5bo$60bo14bo$54bo23bo$88bo12bo\n$65bo19bo$30bo50bo$69bo32bo$46bobo$11bo8bo$8bo14bo$28bo34bo$41bo25bo$\n40bo21bo$51bo39bo$28bo49bo!\n"
+  },
+  {
+    "n": 109,
+    "k": 199,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 109, y = 109\n24bo18bo$34bo39bo$55bo15bo$60bo21bo$44bo26bo$11bo68bo$34bo29bo$63bo2bo\n$28bo9bo$80bo2bo$86bo7bo$55bo$42bo46bo$59bo33bo$27bo14bo$15bo78bo$23bo\n13bo$10bo4bo$13bo7bo$61bo16bo$68bo6bo$29bo63bo$12bo13bo$41bo53bo$53bo$\n6bo60bo$76bo12bo$97bo$103bo$3bo86bo$32bo$5bo3bo$57bo23bo$19bo21bo$104b\n2o$26bo32bo$20bo25bo$bo93bo$103bo$57bo49bo$2bobo$78bo9bo$97bobo$20bo$\n25bo24bo$7bo$62bo12bo$6bo3bo$7bo76bo$46bo11bo$19bo47bo$3bo$13bo21bo$\n49bo37bo$32bo6bo$100bo5bo$2bo8bo$72bo6bo$24bo37bo$76bo21bo$108bo$44bo\n47bo$53bo11bo$104bo$o104bo$36bo12bo2$61bo24bo$9bo81bo$12bo$23bo9bo$\n107bo$4bo49bo$8bo$16bo$65bo25bo$52bo32bo$bo12bo$70bo21bo$30bo23bo$102b\no3bo$79bo$21bo86bo$8bo93bo$14bo48bo$22bo12bo$101bo$o57bo$16bo53bo$85bo\n13bo$18bo63bo$36bo6bo$33bo16bo$90bo7bo$96bo4bo$74bo13bo$17bo78bo$69bo\n14bo$18bo33bo$22bo46bo$5bo50bo$25bo21bo$28bo2bo$73bo9bo$48bo28bo$47bo\n29bo$31bo68bo$40bo31bo$29bo21bo!\n"
   },
   {
     "n": 112,
@@ -1008,6 +1035,15 @@
     "rle": "x = 131, y = 131\n29bo32bo$49bo6bo$44bo34bo$76bo34bo$82bo14bo$84bo5bo$56bo7bo$27bo68bo$\n39bo4bo$19bo43bo2$69bo15bo$36b2o$51bo35bo$24bo45bo$57bo45bo$89bo19bo$\n18bo87bo$3bo108bo$70bo49bo$16bo54bo$25bo16bo$82bo15bo$17bo6bo$106bo8bo\n$38bo69bo$15bo41bo$86bo35bo$41bo29bo$32bo96bo$77bo5bo$22bo29bo$4bo30bo\n$7bo61bo$48bo2bo$55bo41bo$91bo25bo$65bo51bo$36bo67bo$5bo115bo$16bo28bo\n$80bo20bo$13bo94bo$8bo18bo$121bo5bo$5bo$30bo30bo$4bo17bo$95bo$41bo86bo\n$2bo59bo$95bo20bo$30bo67bo$3bo2$66bo27bo$123bo4bo$103bo10bo$20bo7bo$\n14bo4bo$11bo21bo$83bo$79bo49bo$55bo64bo$37bo85bo$6bo85bo$9bo64bo$o49bo\n$46bo$96bo21bo$110bo4bo$101bo7bo$15bo10bo$bo4bo$35bo27bo2$126bo$31bo\n67bo$13bo20bo$67bo59bo$bo86bo$34bo$107bo17bo$68bo30bo$40bo83bo$2bo115b\no$102bo$21bo94bo$28bo20bo$84bo28bo$8bo115bo$25bo67bo$12bo51bo$12bo25bo\n$74bo$78bo2bo$60bo61bo$29bo64bo$77bo29bo$46bo5bo$o$58bo29bo$7bo35bo$\n72bo41bo$21bo69bo$14bo8bo$105bo6bo$31bo15bo$87bo16bo$58bo54bo$9bo49bo$\n17bo108bo$23bo87bo$20bo19bo$26bo45bo$59bo45bo$42bo35bo$92b2o$60bo2$66b\no43bo$43bo46bo$33bo68bo$65bo7bo$39bo5bo$32bo14bo$18bo34bo$50bo34bo$73b\no6bo$67bo32bo$89bo!\n"
   },
   {
+    "n": 133,
+    "k": 243,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 133, y = 133\n32bo8bo$30bo32bo$50bo6bo$45bo34bo$77bo34bo$83bo14bo$85bo5bo$57bo7bo$\n28bo68bo$40bo46bo$20bo43bo2$70bo$37b2o$52bo35bo$25bo45bo$58bo45bo$90bo\n19bo$19bo87bo$4bo108bo$71bo49bo$17bo54bo$26bo16bo$83bo15bo$18bo6bo$\n107bo8bo$39bo69bo$16bo41bo$87bo35bo$42bo29bo$33bo96bo$78bo5bo$23bo29bo\n$36bo64bo$8bo61bo$49bo82bo$56bo$92bo25bo$66bo51bo$37bo67bo$6bo115bo$\n46bo84bo$81bo20bo$14bo94bo$9bo18bo$12bo115bo$6bo$31bo30bo$5bo17bo$96bo\n$42bo86bo$3bo59bo$96bo20bo$31bo67bo$4bo2$67bo27bo$124bo4bo$104bo10bo$\n21bo7bo$15bo4bo$12bo21bo$84bo$80bo$56bo64bo$38bo85bo$7bo85bo$10bo64bo$\nbo49bo$47bo$97bo21bo$111bo4bo$102bo7bo$16bo10bo$2bo4bo$36bo27bo2$127bo\n$32bo67bo$14bo20bo$68bo59bo$2bo86bo$35bo$108bo$69bo30bo$41bo83bo$3bo\n115bo$103bo28bo$22bo94bo$29bo20bo$85bo28bo$9bo115bo$26bo67bo$13bo51bo$\n13bo25bo$33bo41bo$79bo2bo$61bo61bo$30bo95bo$78bo29bo$47bo5bo$bo96bo$\n59bo29bo$8bo35bo$73bo41bo$22bo69bo$15bo8bo$106bo6bo$17bo30bo$105bo$59b\no54bo$10bo49bo$18bo108bo$24bo87bo$21bo$27bo45bo$60bo45bo$43bo35bo$93b\n2o$45bo15bo2$67bo43bo$86bo4bo$34bo68bo$66bo7bo$40bo5bo$48bo$19bo34bo$\n51bo34bo$74bo6bo$68bo32bo$90bo31bo$44bo!\n"
+  },
+  {
     "n": 136,
     "credit": "kiro_conic (rStation)",
     "method": "Quarter-turn plateau search",
@@ -1015,6 +1051,15 @@
     "source": "https://rstation.ai/problems/no_three_in_line/papers/22",
     "k": 248,
     "rle": "x = 136, y = 136\n38bo7bo$19bo66bo$55bo$77bo32bo$82bo12bo$62bo46bo$78bo20bo$63bo23bo$60b\no5bo$44bo55bo$62bo48bo$21bo34bo$60bo47bo$34bo4bo$37bo47bo$55bo21bo$19b\no4bo$107bo2bo$27bo84bo$119bo14bo$51bo57bo$87bo36bo$96bo6bo$18bo64bo$\n10bo108bo$3bo13bo$5bo14bo$12bo104bo$17bo47bo$44bo38bo$36bo10bo$64bo37b\no$22bo53bo$31bo29bo$98bo23bo$9bo$6bo98bo$34bo86bo$135bo$22bo99bo$4bo$\n76bo2$63bo$106bo19bo$45bo44bo$85bo49bo$69bo35bo$7bo13bo$bo59bo$14bo31b\no$115bo$23bo5bo$4bo49bo$82bo$120bo12bo$67bo56bo$6bo64bo$3bo11bo$32bo8b\no$123bo3bo$86bo15bo$125bo4bo$92bo35bo$57bo46bo$107bo$47bo79bo$79bo$56b\no$8bo79bo$28bo$31bo46bo$7bo35bo$5bo4bo$33bo15bo$8bo3bo$94bo8bo$120bo\n11bo$64bo64bo$11bo56bo$2bo12bo$53bo$81bo49bo$106bo5bo$20bo$89bo31bo$\n74bo59bo$114bo13bo$30bo35bo$o49bo$45bo44bo$9bo19bo$72bo2$59bo$131bo$\n13bo99bo$o$14bo86bo$30bo98bo$126bo$13bo23bo$74bo29bo$59bo53bo$33bo37bo\n$88bo10bo$52bo38bo$70bo47bo$18bo104bo$115bo14bo$118bo13bo$16bo108bo$\n52bo64bo$32bo6bo$11bo36bo$26bo57bo$bo14bo$23bo84bo$25bo2bo$111bo4bo$\n58bo21bo$50bo47bo$96bo4bo$27bo47bo$79bo34bo$24bo48bo$35bo55bo$69bo5bo$\n48bo23bo$36bo20bo$26bo46bo$40bo12bo$25bo32bo$80bo$49bo66bo$89bo7bo!\n"
+  },
+  {
+    "n": 139,
+    "k": 249,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 139, y = 139\n34bo59bo$39bo7bo$20bo66bo$56bo18bo$78bo32bo$83bo12bo$63bo46bo$11bo67bo\n$64bo23bo$67bo14bo$45bo55bo$63bo48bo$22bo$61bo47bo$35bo4bo$38bo47bo$\n56bo21bo$20bo4bo$108bo2bo$28bo84bo$93bo26bo$52bo57bo$88bo36bo$97bo6bo$\n19bo64bo$120bo$4bo13bo$2bo$13bo104bo$18bo47bo$45bo38bo$37bo10bo$65bo\n37bo$23bo53bo$32bo104bo$99bo23bo$10bo$7bo98bo$35bo86bo$132bo3bo$23bo\n99bo$5bo$77bo2$64bo$107bo19bo$46bo44bo$86bo49bo$70bo35bo$8bo13bo$2bo\n59bo$15bo31bo$116bo$30bo$5bo49bo$9bo73bo$121bo12bo$68bo56bo$7bo64bo$4b\no11bo$33bo8bo$6bo117bo$87bo15bo$126bo4bo$93bo35bo$58bo2$48bo79bo$80bo$\n57bo$9bo79bo$29bo$32bo46bo$8bo35bo$6bo4bo$50bo83bo$13bo94bo$95bo8bo$\n121bo11bo$65bo64bo$69bo$3bo12bo$54bo73bo$82bo49bo$107bo5bo$21bo79bo$\n90bo31bo$135bo$115bo13bo$31bo35bo$bo49bo$46bo44bo$10bo19bo$73bo43bo2$\n60bo$3bo$14bo99bo$bo$15bo86bo$31bo98bo$127bo$14bo23bo$75bo29bo$60bo53b\no$34bo37bo$89bo10bo$53bo38bo$71bo47bo$19bo104bo$131bo3bo$119bo13bo$17b\no$53bo64bo$33bo6bo$12bo36bo$27bo57bo$17bo26bo$24bo84bo$29bo108bo$112bo\n4bo$59bo21bo$51bo47bo$97bo4bo$28bo47bo$80bo34bo$25bo48bo$36bo55bo$70bo\n5bo$12bo60bo$37bo20bo$27bo46bo$41bo12bo$26bo32bo$81bo$21bo28bo$90bo7bo\n$61bo$126bo!\n"
   },
   {
     "n": 140,
@@ -1028,11 +1073,29 @@
   {
     "n": 142,
     "k": 253,
-    "credit": "Alexander Zakharov",
+    "credit": "Aleksandr Zakharov",
     "source": "https://github.com/ThomasPrellberg/ntil/issues/32",
     "method": "Community submission",
     "date": "2026-12-22",
     "rle": "x = 142, y = 142\n57bo8bo$72bo23bo$47bo16bo$38bo69bo$84bo26bo$23bo23bo$38bo4bo$35bo75bo$\n46bo15bo$108bo6bo$75bobo$60bo45bo$12bo116bo$21bo29bo$26bo45bo$81bo18bo\n$29bo67bo$68bo24bo$58bo6bo$113bo5bo$27bo$40bo87bo$19bo78bo$25bo110bo$\n39bo13bo$118bo2bo$9bo117bo$68bo52bo$34bo$40bo84bo$4bo99bo$49bo83bo$74b\no17bo$3bo$50bo62bo$11bobo2$30bo39bo$131bo3bo$79bo37bo$49bo70bo$31bo55b\no$74bo10bo$4bo17bo$16bobo$bo91bo$5bo46bo$136bo2bo$17bobo$32bo77bo$107b\no$65bo62bo$2bo92bo$80bo36bo$32bo8bo2$42bo91bo$141bo$123bo$63bo$15bo\n114bo$70bo$39bo$126bo$10bo128bo$26bo63bo$10bo130bo$42bo$114bo9bo$bo12b\no$80bo23bo$37bo23bo$127bo$17bo9bo$99bo9bo$o$51bo$131bo$15bo43bo$8bo93b\no$71bo16bo$11bo114bo$30bo47bo$18bo$135bobo$99bo2$100bo$24bo$46bo86bo$\n13bo62bo$34bo$59bo49bo$122bobo$2bo2bo$8bo80bo$33bo106bo$123bobo$6bo$\n56bo10bo$54bo55bo$21bo$24bo37bo$3bo2bo$71bo68bo2$7bo122bo$28bo62bo$\n132bo5bo$67bo37bo$76bo15bo$37bo99bo$101bo$52bo54bo$20bo52bo$14bo117bo$\n20bo2bo$88bo13bo$116bo21bo$43bo78bo$o100bo$114bobo$22bo25bo$44bo38bo$\n48bo24bo$44bo67bo$78bo26bo$115bo18bo$90bo29bo$12bo116bo$35bo19bo$64bob\no$25bo10bo$79bo15bo$29bo76bo$36bo66bo$94bo23bo$7bo49bo$33bo69bo$77bo\n16bo$45bo23bo$75bo8bo!\n"
+  },
+  {
+    "n": 142,
+    "k": 256,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 142, y = 142\n57bo8bo$72bo10bo$47bo16bo$25bo93bo$84bo26bo$23bo62bo$38bo4bo$12bo25bo$\n46bo15bo$115bo12bo$75bobo$60bo45bo$102bo26bo$21bo29bo$26bo45bo$3bo32bo\n$29bo67bo$68bo34bo$58bo38bo$113bo5bo$27bo$41bo86bo$19bo78bo$25bo110bo$\n39bo13bo$118bo$o8bo$68bo52bo$19bo14bo$9bo30bo$4bo99bo$49bo50bo$74bo17b\no$36bo94bo$50bo36bo$11bo109bo$93bo32bo$30bo39bo$129bo5bo$79bo37bo$49bo\n70bo$31bo55bo$74bo10bo$22bo95bo2$bo$52bo80bo$136bo2bo$17bo$32bo77bo$\n134bo2$2bo92bo$80bo36bo$32bo8bo$63bo21bo$42bo91bo$141bo$123bo$48bo14bo\n$93bo36bo$70bo$39bo$82bo57bo$10bo100bo$26bo$10bo130bo$7bo34bo$114bo$\n14bo$104bo$37bo23bo$127bo$17bo9bo$99bo9bo$82bo$bo49bo$131bo6bo$15bo43b\no$8bo$71bo60bo$108bo17bo$30bo47bo$18bo2bo$135bo$140bo$127bo11bo$109bo\n14bo$24bo55bo$11bo34bo$13bo62bo$34bo73bo$5bo$o3bo$2bo2bo$8bo80bo$125bo\n$123bobo$6bo$56bo10bo$54bo55bo$13bo89bo$62bo$3bo2bo$40bo30bo$35bo53bo$\n100bo29bo$91bo$120bo11bo$67bo37bo$76b2o$37bo99bo$16bo84bo$52bo3bo$20bo\n52bo$14bo$20bo2bo$88bo13bo$116bo21bo$43bo78bo$101bo22bo$114bobo$28bo\n93bo$44bo38bo$48bo24bo$44bo67bo$78bo26bo$24bo44bo$15bo74bo$16bobo$35bo\n19bo$64bobo$31bo18bo$79bo53bo$29bo76bo$33bo64bo$94bo12bo$7bo49bo$12bo\n20bo$91bo2bo$45bo23bo$61bo13bo!\n"
+  },
+  {
+    "n": 143,
+    "k": 257,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 143, y = 143\n15bo41bo$32bo50bo$47bo16bo$25bo93bo$81bo2bo$23bo62bo$38bo4bo$12bo25bo$\n46bo15bo$115bo12bo$75bo$106bo31bo$60bo41bo$21bo29bo$26bo45bo$3bo109bo$\n97bo9bo$5bo97bo$58bo38bo$113bo5bo$27bo$41bo86bo$19bo78bo$25bo110bo$39b\no13bo$118bo$o8bo$68bo52bo$19bo14bo$40bo100bo$4bo99bo$49bo50bo$74bo17bo\n$36bo94bo$50bo36bo$11bo109bo$93bo32bo$30bo39bo$129bo$79bo37bo$49bo70bo\n$31bo55bo$74bo10bo$22bo95bo$o8bo$bo$52bo80bo$136bo2bo$17bo50bo$32bo77b\no$134bo2$2bo92bo$80bo36bo$41bo$63bo21bo$42bo91bo2$123bo$48bo14bo$93bo\n36bo$70bo69bo$39bo93bo$82bo$10bo100bo$26bo$10bo130bo$7bo34bo$53bo60bo$\n14bo$104bo37bo$37bo23bo$127bo$17bo9bo$99bo9bo$82bo$bo49bo$138bo$15bo\n43bo$8bo$71bo59bo$126bo$30bo47bo$18bo2bo$135bo$99bo40bo$127bo11bo$109b\no14bo$24bo55bo$11bo34bo$13bo62bo$34bo73bo$86bo$4bo107bo$2bo2bo$8bo128b\no$125bo$123bobo$6bo$56bo10bo$54bo55bo$13bo89bo$3bo58bo$6bo$40bo$35bo\n53bo$100bo29bo$91bo$132bo2bo$54bo12bo$76b2o$37bo99bo$29bo71bo$52bo3bo$\n20bo52bo$14bo117bo$20bo2bo$88bo40bo$116bo$43bo78bo$101bo22bo$114bobo$\n28bo93bo$44bo38bo$48bo24bo$44bo67bo$78bo26bo$24bo44bo$90bo29bo$16bobo$\n35bo19bo$64bobo$50bo$79bo22bo$29bo17bo$33bo64bo$94bo12bo$7bo49bo$12bo\n20bo$91bo2bo$45bo23bo$61bo13bo$36bo78bo!\n"
   },
   {
     "n": 144,
@@ -1053,6 +1116,15 @@
     "rle": "x = 148, y = 148\n93bo37bo$38bo47bo$49bo55bo$21bo57bo$39bo24bo$45bo64bo$114bo4bo$60bo44b\no$33bo10bo$92bo14bo$85bo34bo$15bo59bo$53bo12bo$77bo55bo$13bo53bo$31bo\n104bo$o97bo$45bo27bo$20bo3bo$78bo28bo$78bo50bo$46bo97bo$41bo49bo$112bo\n2bo$120bo8bo$96bo$71bo43bo$10bo13bo$6bo73bo$43bo44bo$85bo$60bo71bo$23b\no2bo$6bo132bo$58bo51bo$23bo49bo$97bo$5bo28bo$100bo45bo$77bo65bo$9bo9bo\n$99bo25bo$2bo4bo$118bo$139bo$130bo11bo$126bo$38bo51bo$41bo$16bo128bo$\n36bo15bo$25bo$82bo14bo$76bo58bo$o$9bo$22bo41bo$47bo31bo$63bo49bo$29bo$\n116bo23bo$bo63bo$10bo19bo$89bo$91bo51bo$52bo33bo$135bo$28bo104bo$3bo\n53bo$19b2o$13bo25bo$53bo67bo$11bo$112bo17bo$17bo17bo$136bo$26bo67bo$\n108bo25bo$127b2o$90bo53bo$14bo104bo$12bo$61bo33bo$4bo51bo$58bo$117bo\n19bo$82bo63bo$7bo23bo$118bo$34bo49bo$68bo31bo$83bo41bo$138bo$147bo$12b\no58bo$50bo14bo$122bo$95bo15bo$2bo128bo$106bo$57bo51bo$21bo$5bo11bo$8bo\n$29bo$140bo4bo$22bo25bo$128bo9bo$4bo65bo$bo45bo$113bo28bo$50bo$74bo49b\no$37bo51bo$8bo132bo$121bo2bo$15bo71bo$62bo$59bo44bo$67bo73bo$123bo13bo\n$32bo43bo$51bo$18bo8bo$32bo2bo$56bo49bo$3bo97bo$18bo50bo$40bo28bo$123b\no3bo$74bo27bo$49bo97bo$11bo104bo$80bo53bo$14bo55bo$81bo12bo$72bo59bo$\n27bo34bo$40bo14bo$103bo10bo$42bo44bo$28bo4bo$37bo64bo$83bo24bo$68bo57b\no$42bo55bo$61bo47bo$16bo37bo!\n"
   },
   {
+    "n": 150,
+    "k": 269,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 150, y = 150\n79bo5bo$94bo5bo$39bo20bo$50bo55bo$22bo57bo$40bo80bo$46bo64bo$115bo4bo$\n61bo44bo$34bo10bo$93bo14bo$86bo10bo$16bo$54bo12bo$78bo55bo$14bo53bo$\n32bo90bo$99bo$46bo27bo$21bo3bo$79bo28bo$121bo8bo$47bo97bo$42bo49bo$\n113bo2bo$130bo$97bo$72bo43bo$5bo131bo$7bo73bo$44bo44bo$55bo30bo$61bo\n71bo$24bo2bo$7bo132bo$59bo51bo$24bo49bo$98bo$6bo28bo$101bo45bo$78bo65b\no$10bo9bo$100bo25bo$3bo4bo$119bo$140bo$131bo11bo$89bo37bo$39bo$bo40bo$\n17bo128bo$37bo15bo$11bo14bo$83bo14bo$77bo58bo$bo45bo$10bo$23bo41bo$48b\no31bo$64bo49bo$30bo106bo$117bo23bo$2bo63bo$11bo19bo$90bo$92bo51bo$53bo\n33bo$136bo$29bo104bo$4bo53bo$20b2o$14bo25bo$54bo67bo2$113bo$18bo17bo2$\n27bo67bo$109bo25bo$128b2o$91bo53bo$15bo104bo$13bo$62bo33bo$57bo$59bo\n89bo$118bo19bo$83bo63bo$8bo23bo$119bo26bo$35bo49bo$101bo$84bo41bo$139b\no$31bo116bo$13bo58bo$51bo14bo$84bo38bo$96bo15bo$3bo128bo$107bo$58bo51b\no$22bo126bo$6bo11bo$9bo$30bo$141bo$23bo25bo$129bo9bo$5bo65bo$2bo45bo$\n114bo28bo$51bo$75bo49bo$38bo51bo$9bo132bo$122bo2bo$16bo71bo$94bo$60bo\n44bo$68bo73bo$12bo125bo$33bo43bo$52bo$19bo8bo$33bo2bo$57bo49bo$102bo$\n19bo50bo$41bo28bo$124bo3bo$75bo$50bo97bo$12bo104bo$81bo53bo$15bo55bo$\n82bo12bo$73bo$28bo34bo$41bo14bo$104bo10bo$43bo44bo$29bo4bo$38bo64bo$\n109bo22bo$69bo57bo$43bo55bo$62bo47bo$49bo5bo$17bo!\n"
+  },
+  {
     "n": 152,
     "credit": "kiro_conic (rStation)",
     "source": "https://rstation.ai/problems/no_three_in_line/papers/22/v4",
@@ -1060,6 +1132,15 @@
     "date": "2026-10-09",
     "k": 272,
     "rle": "x = 152, y = 152\n34bo46bo$60bo25bo$89bo11bo$3bo144bo$51bo17bo$34bo59bo$41b2o$69bo42bo$\n118bo13bo$10bo$103bo38bo$94bo14bo$24bo73bo$61bo24bo$55bo12bo$79bo27bo$\n22bo12bo$68bo57bo$28bo17bo$8bo66bo$25bo15bo$87bo34bo$80bo54bo$61bo50bo\n$43bo95bo$17bo113bo$111bo9bo$74bo23bo$73bo59bo$21bo23bo$26bo91bo$48bo\n64bo$87bo$8bo21bo$146bo4bo$44bo90bo$60bo2$31bo67bo$7bo15bo$26bo75bo$\n131bo13bo$11bo133bo$101bo25bo$15bo100bo$122bo$71bo61bo2$10bo109bo$40bo\n51bo$2bo40bo$74bo72bo$38bo15bo$12bo14bo$84bo14bo$66bo70bo$58bo$5bo5bo$\n81bo13bo$49bo$115bo34bo$128bo9bo$2bo$67bo$21bo10bo$bo11bo$96bo$54bo33b\no$134bo2bo$144bo2bo$o57bo$22bo82bo$15bo$123bo$100bo23bo$132bo$19bo$27b\no23bo$28bo$136bo$46bo82bo$93bo57bo$4bo2bo$14bo2bo$63bo33bo$55bo$138bo\n11bo$119bo10bo$84bo$149bo$13bo9bo$bo34bo$102bo$56bo13bo$140bo5bo$93bo$\n14bo70bo$52bo14bo$124bo14bo$97bo15bo$4bo72bo$108bo40bo$59bo51bo$31bo\n109bo2$18bo61bo$29bo$35bo100bo$24bo25bo$6bo133bo$6bo13bo$49bo75bo$128b\no15bo$52bo67bo2$91bo$16bo90bo$o4bo$121bo21bo$64bo$38bo64bo$33bo91bo$\n106bo23bo$18bo59bo$53bo23bo$30bo9bo$20bo113bo$12bo95bo$39bo50bo$16bo\n54bo$29bo34bo$110bo15bo$76bo66bo$105bo17bo$25bo57bo$116bo12bo$44bo27bo\n$83bo12bo$65bo24bo$53bo73bo$42bo14bo$9bo38bo$141bo$19bo13bo$39bo42bo$\n109b2o$57bo59bo$82bo17bo$3bo144bo$50bo11bo$65bo25bo$70bo46bo!\n"
+  },
+  {
+    "n": 154,
+    "k": 274,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 154, y = 154\n20bo117bo$75bo3bo$66bobo$81bobo$79bo$51bo13bo$67bo31bo$28bo124bo$54bo\n14bo$28bo122bo$23bo23bo$32bo8bo$100bo14bo$53bo68bo$64bo17bo$o47bo$124b\no5bo$76bo21bo$67bo42bo$81bo32bo$44bo93bo$16bo90bo$88bo29bo$39bo3bo$30b\no114bo$19bo38bo$29bo71bo$111bo23bo$134bo11bo$127bo$66bo19bo$12bo$50bo$\n41bo29bo$37bo$22bo79bo$59bo77bo$114bo4bo$7bo4bo$37bo92bo$47bo11bo$120b\no21bo$126bo15bo$18bo114bo$108bo35bo$bo148bo$21bo26bo$73bo69bo2$46bo46b\no$22bo98bo$35bo112bo$61b2o$80bo59bo$6bo146bo$17bo126bo$13bo71bo2$7bo\n120bo$113bo3bo$49bo93bo$78bo24bo$101bo$68bo53bo$95bo28bo$15bo$123bo27b\no$24bo110bo$56bo$21bo2$14bo105bo$3bo6bo$8bo$4bo$61bo66bo$18bo41bo2$25b\no66bo$149bo2bo$45bo99bo$150bo$33bo56bo$9bo127bo$98bo42bo$89bo7bo$123bo\n$2bo27bo$b2o$14bo14bo$31bo$52bo9bo$52bo22bo$104bo$36bo3bo$25bo$136bo2b\no$113bo33bo$3bo132bo$o146bo$13bo35bo$77bo13bo$5bo3bo$131bo$60bo26bo$6b\no$10bo29bo$132bo$24bo$44bo103bo$95bo31bo$11bo106bo$33bo105bo$94bo11bo$\n23bo$15bo130bo$34bo$4bo89bo$112bo18bo$116bo24bo$112bo$11bo91bo$90bo49b\no$87bo61bo$26bo62bo$19bo22bo$51bo22bo$16bo135bo$64bo13bo$5bo123bo$38bo\n57bo$35bo14bo$26bo19bo$110bo$72bo52bo$55bo30bo$27bo49bo$42bo73bo$92bo\n40bo$55bo51bo$31bo68bo$34bo$111bo9bo$76bo38bo$71bo60bo$63bo9bo$38bo$\n54bo79bo$63bo38bo$8bo99bo$27bo44bo$88bo40bo$74bo22bo$43bo55bo!\n"
   },
   {
     "n": 156,
@@ -1071,6 +1152,15 @@
     "rle": "x = 156, y = 156\n65bo14bo$47bo16bo$2bo150bo$37bo39bo$44bo98bo$58bo64bo$71bo22bo$67bo28b\no$17bo95bo$87bo25bo$30bo99bo$36bo35bo$4bo84bo$29bo80bo$119bo8bo$21bo\n102bo$59bo48bo$81bo65bo$46bo$114bo16bo$48bo$61bo78bo$70bo9bo$89bo3bo$\n19bo$10bo52bo$92bo16bo$14bo29bo$34bo8bo$76bo65bo$49bo95bo$15bo57bo$5bo\n76bo2$120bo6bo$34bo4bo$14bo129bo$104bo47bo$62bo21bo$87bo32bo2$19bo34bo\n$8b2o$127bo$128bo22bo$13bo89bo$26bo110bo$16bo137bo$50bo84bo$81bo43bo$\n86bo20bo$37bo65bo$45bo5bo$76bo$56bo57bo2$85bo15bo$67bo$150bo$7bo131bo$\n83bo$6bo127bo$23bo93bo$26bo103bo$154bo$69bo85bo$12bo10bo$98bo49bo$9bo\n29bo$50bo39bo$56bo76bo$38bo110bo$60bo83bo$32bo91bo$17bo31bo$o21bo$102b\no23bo$152bo$3bo$29bo23bo$133bo21bo$106bo31bo$31bo91bo$11bo83bo$6bo110b\no$22bo76bo$65bo39bo$116bo29bo$7bo49bo$132bo10bo$o85bo$bo$25bo103bo$38b\no93bo$21bo127bo$72bo$16bo131bo$5bo$88bo$54bo15bo2$41bo57bo$79bo$104bo\n5bo$52bo65bo$48bo20bo$30bo43bo$20bo84bo$bo137bo$18bo110bo$52bo89bo$4bo\n22bo$28bo$146b2o$101bo34bo2$35bo32bo$71bo21bo$3bo47bo$11bo129bo$116bo\n4bo$28bo6bo2$73bo76bo$82bo57bo$10bo95bo$13bo65bo$112bo8bo$111bo29bo$\n46bo16bo$92bo52bo$136bo$62bo3bo$75bo9bo$15bo78bo$107bo$24bo16bo$109bo$\n8bo65bo$47bo48bo$31bo102bo$27bo8bo$45bo80bo$66bo84bo$83bo35bo$25bo99bo\n$42bo25bo$42bo95bo$59bo28bo$61bo22bo$32bo64bo$12bo98bo$78bo39bo$2bo\n150bo$91bo16bo$75bo14bo!\n"
   },
   {
+    "n": 158,
+    "k": 281,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 158, y = 158\n127bo9bo$81bo4bo$48bo16bo$3bo37bo$28bo9bo$45bo98bo$59bo64bo$54bo6bo$\n19bo77bo$18bo95bo$88bo25bo$111bo19bo$37bo35bo$85bo4bo$15bo120bo$120bo\n8bo$22bo102bo$60bo48bo$82bo65bo$47bo$31bo83bo$49bo62bo$62bo78bo$68bo2b\no$90bo3bo$20bo122bo$40bo23bo$93bo16bo$2bo42bo$35bo8bo$o76bo$146bo$16bo\n$23bo59bo2$121bo6bo$35bo4bo$15bo129bo$105bo47bo$32bo52bo$88bo$152bobo$\n20bo$9b2o$128bo25bo$129bo$11bo2bo$27bo110bo$155bo$51bo84bo$26bo99bo$\n87bo20bo$104bo$46bo5bo$77bo$57bo57bo$11bo$102bo$68bo$10bo140bo$8bo131b\no$84bo$135bo15bo$24bo93bo$27bo103bo$155bo$70bo85bo$132bo$99bo49bo2$51b\no39bo$57bo76bo$13bo136bo$61bo83bo$33bo91bo$18bo$bo$103bo5bo$49bo103bo$\n4bo$30bo23bo$134bo21bo$107bo31bo$32bo91bo$12bo83bo$7bo110bo$23bo$66bo$\n117bo29bo$8bo49bo$133bo10bo$bo85bo$2bo$46bo83bo$133bo18bo$22bo127bo$7b\no65bo$149bo$6bo$89bo67bo$55bo15bo2$42bo57bo$5bo74bo$4bo100bo$53bo65bo$\n39bo30bo$31bo43bo$21bo84bo$140bo$19bo110bo$53bo89bo$5bo22bo$17bo11bo$\n147b2o$102bo34bo$3bo$36bo32bo$72bo21bo$52bo$12bo129bo$117bo$29bo6bo$\n96bo9bo$24bo49bo$83bo57bo$107bo$80bo76bo$113bo8bo$112bo29bo$16bo30bo$\n93bo52bo$14bo26bo$63bo3bo$76bo9bo$95bo25bo$39bo68bo$25bo16bo$55bo54bo$\no8bo$48bo48bo$56bo78bo$25bo11bo$127bo$6bo88bo$38bo81bo$26bo99bo$43bo\n25bo$43bo95bo$89bo48bo$34bo27bo$50bo47bo$50bo65bo$79bo39bo$113bo2bo$\n66bo25bo$76bo14bo$17bo93bo!\n"
+  },
+  {
     "n": 160,
     "credit": "kiro_conic (rStation)",
     "method": "Quarter-turn plateau search",
@@ -1078,6 +1168,15 @@
     "source": "https://rstation.ai/problems/no_three_in_line/papers/22",
     "k": 288,
     "rle": "x = 160, y = 160\n72bo31bo$67bo52bo$111bo26bo$59bo22bo$6bo42bo$46bo9bo$96bo58bo$95bo5bo$\n66bo45bo$43bo25bo$85bo34bo$25bo63bo$37bo64bo$52bo43bo$45bo75bo$20bo2bo\n$127bo4bo$34bo44bo$42bo96bo$87bo43bo$18bo125bo$2bo68bo$49bo$109bo34bo$\n36bo39bo$118bo29bo$30bo77bo$16bo78bo$19bo15bo$67bo54bo$85bo47bo$50bo\n40bo$16bo58bo$55bo56bo$142bo$44bo86bo$76bo58bo$29bo117bo$14bo26bo$bo8b\no$71bo17bo$25bo95bo$111bo29bo$150bo$124bo$94bo50bo$79bo74bo$8bo24bo$2b\no39bo$137bo17bo$23bo104bo$26bo35bo$146bo$86bo6bo$57bo$o125bo$154bo$12b\no92bo$7bo67bo$65bo90bo$81bo2$108bo$6bo6bo$7bo19bo$45bo54bo$53bo97bo$\n130bo27bo$31bo$150bo$11bo28bo$119bo18bo$19bo139bo$53bo$10bo19bo$101bo\n25bo$123bo11bo$3bo$60bo$113bo28bo$17bo28bo$99bo$156bo$24bo11bo$32bo25b\no$129bo19bo$106bo$o139bo$21bo18bo$119bo28bo$9bo$128bo$bo27bo$8bo97bo$\n59bo54bo$132bo19bo$146bo6bo$51bo2$78bo$3bo90bo$84bo67bo$54bo92bo$5bo$\n33bo125bo$102bo$66bo6bo$13bo$97bo35bo$31bo104bo$4bo17bo$117bo39bo$126b\no24bo$5bo74bo$14bo50bo$35bo$9bo$18bo29bo$38bo95bo$70bo17bo$149bo8bo$\n118bo26bo$12bo117bo$24bo58bo$28bo86bo$17bo$47bo56bo$84bo58bo$68bo40bo$\n26bo47bo$37bo54bo$124bo15bo$64bo78bo$51bo77bo$11bo29bo$83bo39bo$15bo\n34bo$110bo$88bo68bo$15bo125bo$28bo43bo$20bo96bo$80bo44bo$27bo4bo$136bo\n2bo$38bo75bo$63bo43bo$57bo64bo$70bo63bo$39bo34bo$90bo25bo$47bo45bo$58b\no5bo$4bo58bo$103bo9bo$110bo42bo$77bo22bo$21bo26bo$39bo52bo$55bo31bo!\n"
+  },
+  {
+    "n": 161,
+    "k": 289,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 161, y = 161\n72bo31bo$67bo52bo$111bo26bo$59bo22bo$6bo42bo$46bo9bo$96bo58bo$95bo5bo$\n66bo45bo$43bo25bo$85bo34bo$25bo$37bo64bo$96bo$45bo75bo$20bo2bo$127bo4b\no$34bo44bo$42bo96bo$87bo43bo$18bo125bo$2bo68bo$49bo11bo$109bo34bo$36bo\n39bo$118bo29bo$30bo77bo$16bo78bo$19bo15bo$67bo54bo$85bo47bo$50bo40bo$\n16bo58bo$55bo56bo$142bo$44bo86bo$76bo58bo$29bo117bo$14bo26bo$bo8bo$71b\no17bo$25bo95bo$111bo29bo2$124bo$94bo50bo$79bo74bo$8bo24bo$2bo39bo$137b\no17bo$23bo104bo$26bo35bo$146bo$86bo6bo$57bo$o125bo$154bo$21bo83bo$7bo\n67bo$65bo90bo$81bo2$108bo$6bo6bo$7bo19bo$45bo54bo$53bo97bo$130bo27bo$\n31bo$150bo$11bo28bo$119bo18bo$19bo139bo$53bo106bo$10bo19bo$101bo25bo$\n123bo11bo$3bo99bo$60bo$113bo28bo$17bo28bo$99bo$12bo143bo$24bo11bo$32bo\n25bo$129bo19bo$106bo$o139bo$5bo34bo$119bo28bo$9bo$128bo$bo27bo$8bo97bo\n$59bo54bo$132bo19bo$146bo6bo$51bo$22bo$78bo$3bo11bo$84bo67bo$54bo92bo$\n5bo76bo$33bo125bo$102bo$66bo6bo2$97bo35bo$31bo104bo$4bo17bo$117bo39bo$\n126bo24bo$80bo$14bo50bo$35bo$9bo$18bo29bo$38bo95bo$70bo17bo$149bo8bo$\n118bo26bo$12bo117bo$24bo58bo$28bo86bo$17bo$47bo56bo$84bo58bo$68bo40bo$\n26bo47bo$37bo54bo$124bo15bo$64bo78bo$51bo77bo$11bo29bo$83bo39bo2$110bo\n$150bo6bo$15bo125bo$28bo43bo$20bo96bo$80bo44bo$27bo4bo$136bo2bo$38bo\n75bo$63bo43bo$57bo64bo$70bo63bo$39bo67bo$90bo25bo$47bo45bo$58bo5bo$4bo\n58bo$88bo14bo$110bo42bo$77bo22bo$21bo26bo$39bo52bo$55bo31bo$74bo50bo!\n"
   },
   {
     "n": 164,
@@ -1089,6 +1188,15 @@
     "rle": "x = 164, y = 164\n41bo30bo$108bo29bo$81bo28bo$43bo4bo$39bo62bo$84bo8bo$127bo13bo$64bo39b\no$21bo61bo$34bo98bo$59bo11bo$35bo$32bo7bo$24bo110bo$31bo81bo$56bo41bo$\n97bo43bo$49bo29bo$76bo36bo$85bo44bo$63bo46bo$95bo59bo$6bo9bo$24bo76bo$\n140bo9bo$bo76bo$38bo75bo$52bo44bo$13bo103bo$94bo17bo$9bo116bo$149bo$\n47bo103bo$19bo67bo$67bo86bo$72bo79bo$6bo60bo$30bo8bo$89bo47bo$126bo32b\no$118bo32bo$163bo$51bo$160bo$48bo12bo$40bo6bo$28bo59bo$118bo12bo$119bo\n40bo$26bo119bo$14bo3bo$29bo91bo$65bo70bo$2bo17bo$75bo$bo105bo$55bo92bo\n$64bo$77bo11bo$7bo145bo2$4bo114bo$23bo$71bo71bo$106bo49bo$15bo95bo$16b\no10bo$127bobo$21bo$29bo50bo$5bo$100bo52bo$128bo34bo2$38bo19bo$46bo62bo\n$33bo111bo$105bo$19bo118bo$5bo140bo$8bo85bo$161bo$2bo$69bo85bo$17bo\n140bo$25bo118bo$58bo$18bo111bo$54bo62bo$105bo19bo2$o34bo$10bo52bo$158b\no$83bo50bo$142bo$34bobo$136bo10bo$52bo95bo$7bo49bo$20bo71bo$140bo$44bo\n114bo2$10bo145bo$74bo11bo$99bo$15bo92bo$56bo105bo$88bo$143bo17bo$27bo\n70bo$42bo91bo$145bo3bo$17bo119bo$3bo40bo$32bo12bo$75bo59bo$116bo6bo$\n102bo12bo$3bo$112bo$o$12bo32bo$4bo32bo$26bo47bo$124bo8bo$96bo60bo$11bo\n79bo$9bo86bo$76bo67bo$12bo103bo$14bo$37bo116bo$51bo17bo$46bo103bo$66bo\n44bo$49bo75bo$85bo76bo$13bo9bo$62bo76bo$147bo9bo$8bo59bo$53bo46bo$33bo\n44bo$50bo36bo$84bo29bo$22bo43bo$65bo41bo$50bo81bo$28bo110bo$123bo7bo$\n128bo$92bo11bo$30bo98bo$80bo61bo$59bo39bo$22bo13bo$70bo8bo$61bo62bo$\n115bo4bo$53bo28bo$25bo29bo$91bo30bo!\n"
   },
   {
+    "n": 167,
+    "k": 301,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 167, y = 167\n131bobo$65bo56bo$50bo28bo$62bo27bo$91b2o$41bo57bo$54bo49bo$104bo43bo$\n19bo4bo$68bo3bo$43bo78bo$49bo65bo$73bo5bo$124bo27bo$42bo71bo$13bo83bo$\n21bo11bo$100bo36bo$40bo67bo$7bo23bo$126bo20bo$129bo32bo$25bo11bo$91bo\n27bo$64bo94bo$26bo118bo$128bo13bo$51bo28bo$101bo14bo$54bo19bo$17bo101b\no$100bo$128bo$41bo109bo$o110bo$85bo3bo$o97bo$145bo5bo$21bo$26bo5bo$\n149bo$134bo27bo$153bo$13bo143bo$53bo8bo$bo8bo$77bo20bo$4bo44bo$23bo6bo\n$120bo35bo$87bo77bo$28bo111bo$11bo97bo$14bo108bo$138bo$84bo$32bobo$\n109bo$52bo4bo$18bo47bo$86bo8bo$75bo$123bo40bo$7bo$143bo$73bo92bo$28bo\n79bo$17bo13bo$5bo152bo$36bo9bo$15bo2$60bo97bo$102bo52bo$89bo48bo$4bo\n101bo$23bo57bo$3bo117bo$35bo38bo$155bo9bo$50bo89bo$60bo$35bo$55bo$112b\no$132bo$76bo30bo$27bo89bo$2bo9bo$93bo38bo$46bo117bo$144bo18bo$61bo101b\no$29bo48bo$12bo52bo$9bo97bo$5bo130bo$152bo$121bo9bo$9bo$136bo13bo$59bo\n79bo$94bo$24bo$160b2o$3bo40bo$92bo$72bo$101bo47bo$110bo4bo$bo56bo$133b\no$83bo77bo$6bo22bo$44bo108bo$58bo97bo$27bo111bo$2bo77bo$11bo35bo$137bo\n6bo$118bo$69bo20bo$157bo8bo$105bo8bo$10bo143bo2$33bo113bo$18bo$135bo5b\no$146bo$22bo$69bo$78bo3bo$14bo41bo$16bo109bo$39bo16bo$67bo3bo$48bo101b\no$93bo19bo$51bo14bo$87bo28bo$25bo13bo$22bo118bo$8bo94bo$48bo27bo$130bo\n11bo$16bo21bo$6bo13bo$8bo139bo$59bo67bo$30bo36bo$130bo3bo$70bo83bo$53b\no71bo$15bo27bo$88bo5bo$52bo65bo$45bo78bo$95bo3bo$143bo15bo$19bo43bo$\n63bo49bo$68bo77bo$47bo27bo$77bo27bo$88bo28bo$45bo56bo!\n"
+  },
+  {
     "n": 168,
     "credit": "kiro_conic (rStation)",
     "method": "Quarter-turn plateau search",
@@ -1096,6 +1204,15 @@
     "source": "https://rstation.ai/problems/no_three_in_line/papers/22",
     "k": 304,
     "rle": "x = 168, y = 168\n131bobo$65bo56bo$50bo28bo$62bo27bo$91b2o$21bo77bo$54bo49bo$104bo43bo$\n19bo4bo$68bo3bo$43bo78bo$49bo65bo$73bo5bo$124bo27bo$42bo71bo$13bo83bo$\n33bo3bo$100bo36bo$40bo67bo$7bo151bo$20bo126bo$129bo32bo$25bo11bo$91bo\n27bo$64bo94bo$26bo118bo$128bo13bo$51bo28bo$101bo14bo$54bo19bo$17bo101b\no$96bo3bo$128bo$41bo109bo$o$85bo3bo$o97bo$145bo5bo$21bo$26bo5bo$149bo$\n61bo72bo$153bo$13bo143bo$53bo8bo$bo8bo$77bo20bo$49bo$23bo6bo$120bo35bo\n$87bo77bo$28bo111bo$11bo97bo$14bo108bo$138bo22bo$84bo2$109bo$52bo4bo$\n18bo47bo$86bo8bo$75bo50bo$123bo40bo$6b2o$143bo$73bo92bo$28bo79bo$17bo\n13bo$5bo152bo$36bo9bo$15bo$31bo$60bo97bo$102bo52bo$89bo48bo$4bo101bo$\n4bo18bo$3bo117bo$35bo38bo$155bo9bo$50bo89bo$60bo$35bo$55bo$112bo$132bo\n$107bo$27bo89bo$2bo9bo$93bo38bo$46bo117bo$144bo18bo$61bo101bo$29bo48bo\n$12bo52bo$9bo97bo$136bo$152bo$121bo9bo$9bo152bo$136bo13bo$59bo79bo$bo\n92bo$24bo$160b2o$3bo40bo$41bo50bo$72bo8bo$101bo47bo$110bo4bo$58bo2$83b\no$6bo22bo$44bo108bo$58bo97bo$27bo111bo$2bo77bo$11bo35bo$137bo6bo$118bo\n$69bo20bo$157bo8bo$105bo8bo$10bo143bo$14bo$33bo72bo$18bo$135bo5bo$146b\no$16bo5bo$69bo97bo$78bo3bo$167bo$16bo109bo$39bo$67bo3bo$48bo101bo$93bo\n19bo$51bo14bo$87bo28bo$25bo13bo$22bo118bo$8bo94bo$48bo27bo$130bo11bo$\n5bo32bo$20bo126bo$8bo151bo$59bo67bo$30bo36bo$130bo3bo$70bo83bo$53bo71b\no$15bo27bo$88bo5bo$52bo65bo$45bo78bo$95bo3bo$143bo4bo$19bo43bo$63bo49b\no$68bo77bo$75b2o$77bo27bo$88bo28bo$45bo56bo$34bobo!\n"
+  },
+  {
+    "n": 169,
+    "k": 305,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 169, y = 169\n131bobo$65bo56bo$50bo28bo$62bo27bo$91b2o$21bo77bo$32bo21bo$104bo43bo$\n19bo4bo$68bo3bo$43bo78bo$49bo65bo$73bo5bo$124bo27bo$114bo$13bo83bo$33b\no3bo$100bo36bo$40bo67bo$7bo151bo$20bo126bo$129bo21bo$25bo11bo$91bo27bo\n$64bo94bo$26bo118bo$128bo13bo$51bo28bo$101bo14bo$54bo19bo$17bo101bo$\n100bo61bo$111bo16bo$41bo109bo$o152bo$85bo3bo$o97bo$145bo$21bo$26bo5bo$\n149bo$20bo113bo2$13bo143bo$53bo8bo$bo8bo$77bo20bo$4bo44bo$23bo6bo$120b\no35bo$87bo$28bo111bo$11bo97bo$14bo108bo$138bo22bo$84bo$34bo$109bo$52bo\n4bo$18bo47bo$86bo8bo$75bo50bo$123bo40bo$6b2o$143bo$73bo92bo$28bo79bo$\n17bo13bo$5bo159bo$36bo9bo$15bo$31bo$60bo97bo$102bo52bo$89bo48bo$106bo\n61bo$4bo18bo$3bo117bo$35bo38bo$155bo9bo$50bo89bo$60bo$35bo$55bo102bo$\n112bo$132bo$107bo$27bo89bo$2bo9bo$93bo38bo$46bo117bo$86bo76bo$61bo101b\no$29bo48bo$12bo52bo$9bo97bo$136bo$152bo$121bo9bo$9bo152bo$136bo13bo$\n59bo79bo$bo92bo$24bo$160b2o$3bo40bo$92bo$72bo8bo$101bo47bo$110bo4bo$\n58bo$135bo$83bo$6bo22bo$44bo108bo$58bo97bo$27bo111bo$2bo77bo$11bo35bo$\n137bo6bo$118bo$69bo20bo$157bo8bo$105bo8bo$10bo143bo$14bo$33bo72bo$18bo\n$135bo$146bo21bo$16bo5bo$69bo97bo$78bo3bo$56bo110bo$16bo109bo$39bo$5bo\n61bo$48bo101bo$93bo19bo$51bo14bo$87bo28bo$25bo13bo$22bo118bo$8bo94bo$\n48bo27bo$130bo11bo$38bo$41bo105bo$8bo151bo$59bo67bo$30bo36bo$134bo6bo$\n70bo83bo$125bo7bo$15bo27bo$88bo5bo$52bo65bo$45bo78bo$95bo3bo$110bo32bo\n$19bo43bo$63bo49bo$68bo77bo$75b2o$77bo27bo$88bo28bo$45bo56bo$34bobo!\n"
   },
   {
     "n": 172,
@@ -1107,6 +1224,24 @@
     "rle": "x = 172, y = 172\n90bo7bo$77bo53bo$133bobo$67bo56bo$52bo17bo$64bo27bo$93bo28bo$33bo67bo$\n56bo49bo$106bo43bo$26bo32bo$74bo10bo$45bo78bo$51bo65bo$75bo5bo$126bo\n27bo$36bo7bo$15bo83bo$28bo6bo$102bo36bo$42bo67bo$9bo$22bo126bo$131bo$\n27bo11bo$121bo$66bo94bo$28bo118bo$144bo8bo$53bo28bo$103bo14bo$56bo19bo\n$19bo101bo$102bo61bo$113bo16bo$43bo109bo$2bo152bo$87bo3bo$2bo97bo$147b\no$bo21bo$34bo$151bo$63bo72bo$155bo$15bo143bo$55bo8bo$3bo8bo$79bo20bo$\n6bo44bo$25bo6bo$122bo35bo$89bo77bo$30bo111bo$13bo97bo$125bo$140bo22bo$\n86bo$34bo$111bo49bo$54bo4bo$20bo47bo$88bo8bo$77bo50bo$125bo40bo$8b2o$\n145bo$75bo92bo$30bo79bo$19bo13bo$7bo159bo$38bo9bo$17bo$o$62bo97bo$104b\no52bo$91bo48bo$108bo61bo$6bo$5bo117bo$37bo38bo$o156bo$52bo89bo$62bo$\n37bo$57bo102bo$11bo102bo$134bo$109bo$29bo89bo$14bo156bo$95bo38bo$48bo\n117bo$165bo$bo61bo$31bo48bo$14bo52bo$11bo97bo$171bo$154bo$123bo9bo$4bo\n159bo$138bo13bo$61bo79bo$3bo92bo$26bo$162b2o$5bo40bo$43bo50bo$74bo8bo$\n103bo47bo$112bo4bo$10bo49bo$137bo$85bo$8bo22bo$46bo$60bo97bo$29bo111bo\n$4bo77bo$13bo35bo$139bo6bo$120bo44bo$71bo20bo$159bo8bo$107bo8bo$12bo\n143bo$16bo$35bo72bo$20bo$137bo$148bo21bo$24bo$71bo97bo$80bo3bo$16bo\n152bo$18bo109bo$41bo16bo$7bo61bo$50bo101bo$95bo19bo$53bo14bo$89bo28bo$\n18bo8bo$24bo118bo$10bo94bo$50bo$132bo11bo$40bo$22bo126bo$162bo$61bo67b\no$32bo36bo$136bo6bo$72bo83bo$127bo7bo$17bo27bo$90bo5bo$54bo65bo$47bo\n78bo$86bo10bo$112bo32bo$21bo43bo$65bo49bo$70bo67bo$49bo28bo$79bo27bo$\n101bo17bo$47bo56bo$36bobo$40bo53bo$73bo7bo!\n"
   },
   {
+    "n": 173,
+    "k": 313,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 173, y = 173\n90bo7bo$77bo53bo$133bobo$67bo56bo$52bo28bo$64bo27bo$93b2o$23bo77bo$56b\no49bo$106bo43bo$26bo32bo$74bo7bo$45bo78bo$51bo65bo$10bo64bo$126bo27bo$\n44bo71bo$15bo83bo$28bo6bo$102bo36bo$42bo67bo$41bo$22bo126bo$131bo21bo$\n27bo11bo$121bo$66bo94bo$28bo118bo$130bo13bo$53bo19bo$103bo14bo$76bo95b\no$19bo101bo$102bo47bo$113bo16bo$43bo109bo$2bo152bo$87bo3bo$2bo97bo$\n147bo$bo163bo$34bo$151bo$63bo72bo$155bo$15bo143bo$55bo8bo$3bo8bo$79bo\n20bo$51bo$25bo6bo$122bo35bo$89bo77bo$30bo111bo$13bo97bo$125bo$140bo22b\no$23bo62bo$34bo$111bo52bo$54bo4bo$20bo47bo$88bo8bo$77bo50bo$125bo40bo$\n8bo$145bo$75bo92bo$30bo79bo$19bo13bo$7bo159bo$38bo9bo$17bo$o32bo$62bo\n97bo$104bo52bo$91bo48bo$6bo101bo$6bo$5bo117bo$37bo38bo$o156bo$52bo89bo\n$62bo106bo2$57bo102bo$114bo$134bo$9bo99bo$29bo89bo$4bo166bo$95bo38bo$\n48bo117bo$146bo18bo$bo61bo$31bo$14bo52bo$11bo97bo$138bo32bo$154bo$133b\no$11bo152bo$138bo13bo$61bo79bo$3bo92bo$24bobo$162b2o$5bo40bo$43bo$74bo\n8bo$103bo47bo$112bo4bo$60bo$137bo$9bo75bo$8bo159bo$46bo$60bo97bo$29bo\n111bo$18bo63bo$13bo35bo$139bo6bo$4bo115bo$71bo20bo$159bo$107bo8bo$12bo\n143bo$16bo119bo$35bo72bo$20bo$137bo$148bo21bo2$71bo97bo$80bo3bo$16bo$\n18bo109bo$41bo$7bo61bo$50bo101bo$95bo19bo$53bo14bo$89bo28bo$27bo$24bo\n118bo$10bo94bo$50bo27bo$132bo11bo$14bo25bo$22bo126bo$162bo9bo$61bo67bo\n$32bo72bo$143bo4bo$72bo83bo$127bo7bo$17bo27bo$90bo5bo$54bo65bo$47bo78b\no$86bo10bo$31bo113bo$65bo$65bo49bo$70bo27bo$49bo28bo$79bo27bo$101bo17b\no$47bo10bo$36bobo$40bo82bo$73bo48bo$39bo73bo!\n"
+  },
+  {
+    "n": 175,
+    "k": 318,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 175, y = 175\n22bo110bo$91bo7bo$78bo53bo$134bobo$66bobo$53bo17bo$65bo27bo$94bo52bo$\n34bo67bo$94bo12bo$107bo43bo$27bo32bo$75bo10bo$46bo78bo$52bo65bo$76bo5b\no$127bo27bo$37bo7bo$100bo44bo$29bo6bo$103bo36bo$43bo67bo$10bo162bo$23b\no126bo$132bo26bo$28bo11bo$122bo$67bo94bo$29bo118bo$145bo8bo$54bo28bo$\n104bo14bo$57bo19bo$122bo$103bo47bo$114bo16bo$44bo129bo$3bo152bo$88bo3b\no$3bo97bo$o$2bo21bo$35bo$152bo$64bo72bo$36bo119bo$16bo143bo$56bo8bo$4b\no8bo$80bo20bo$52bo$26bo6bo$123bo$90bo77bo$31bo111bo$14bo97bo$126bo$\n141bo22bo$6bo80bo$14bo20bo$162bo2bo$55bo$21bo47bo$89bo8bo$78bo50bo$\n126bo40bo$9b2o$146bobo$76bo$31bo79bo$20bo13bo$8bo159bo$49bo$18bo2$63bo\n97bo$105bo52bo$141bo12bo$7bo101bo$7bo52bo$6bo117bo$38bo38bo$bo$53bo89b\no$33bo29bo$38bo$58bo102bo$12bo102bo$135bo$110bo$120bo28bo$15bo156bo$\n37bo58bo$49bo117bo$171bo2bo$64bo101bo$32bo48bo$15bo52bo$12bo97bo$172bo\n$155bo$124bo9bo$5bo159bo$139bo13bo$62bo79bo$4bo92bo$27bo$163b2o$47bo$\n44bo50bo$50bo24bo$104bo47bo$118bo$11bo6bo$138bo$86bo$9bo22bo$47bo$61bo\n97bo$142bo$5bo77bo$50bo$140bo6bo$bo119bo$72bo20bo$160bo8bo$108bo8bo$\n13bo143bo$17bo$28bo80bo$21bo147bo$138bo$149bo21bo$25bo147bo$72bo97bo$\n81bo3bo$17bo152bo$19bo109bo$42bo16bo$8bo61bo$51bo101bo$96bo19bo$69bo\n61bo$90bo28bo$19bo22bo$30bo113bo$11bo94bo$51bo$106bo26bo$41bo16bo$23bo\n126bo$o162bo$62bo67bo$24bo45bo$137bo6bo$73bo83bo$128bo7bo$46bo$20bo76b\no$55bo65bo$48bo78bo$87bo47bo$26bo119bo$2bo109bo$66bo49bo$71bo67bo$39bo\n39bo$80bo27bo$91bo28bo$48bo56bo$39bo39bo$41bo53bo$74bo7bo$16bo23bo$25b\no28bo!\n"
+  },
+  {
     "n": 176,
     "credit": "kiro_conic (rStation)",
     "source": "https://rstation.ai/problems/no_three_in_line/papers/22/v4",
@@ -1114,6 +1249,24 @@
     "date": "2026-10-09",
     "k": 316,
     "rle": "x = 176, y = 176\n59bo35bo$134bo$92bo7bo$79bo53bo$135bobo$69bo56bo$54bo$66bo27bo$95bo$\n35bo67bo$58bo49bo$108bo43bo$28bo32bo$76bo10bo$47bo78bo$53bo65bo$77bo5b\no$128bo27bo$38bo7bo$17bo83bo$30bo6bo$104bo36bo$44bo67bo$11bo$24bo126bo\n$133bo$29bo11bo$123bo$68bo94bo$30bo118bo$146bo8bo$55bo28bo$105bo14bo$\n58bo19bo$21bo101bo$104bo61bo$115bo16bo$45bo109bo$4bo152bo$89bo3bo$4bo\n97bo$bo147bo$3bo21bo$36bo$153bo$65bo72bo$157bo$17bo143bo$57bo8bo$5bo8b\no$81bo20bo$53bo$27bo6bo$124bo35bo$91bo77bo$32bo111bo$15bo97bo$127bo$\n142bo22bo$88bo86bo$36bo$113bo49bo$56bo4bo$22bo47bo$90bo8bo$79bo50bo$\n127bo40bo$10b2o$147bo$77bo92bo$32bo79bo$21bo13bo$9bo$40bo9bo$19bo$2bo$\n64bo97bo$106bo52bo$93bo48bo$110bo61bo$o7bo$7bo117bo$39bo38bo$2bo156bo$\n54bo89bo$64bo$39bo$59bo102bo$13bo102bo$136bo$111bo$31bo89bo$16bo156bo$\n97bo38bo$50bo117bo$167bo7bo$3bo61bo$33bo48bo$16bo52bo$13bo97bo$173bo$\n156bo$125bo9bo$166bo$140bo13bo$63bo79bo$5bo92bo$28bo$164b2o$7bo40bo$\n45bo50bo$76bo8bo$105bo47bo$114bo4bo$12bo49bo$139bo$o86bo$10bo22bo$48bo\n$62bo97bo$31bo111bo$6bo77bo$15bo35bo$141bo6bo$122bo$73bo20bo$161bo8bo$\n109bo8bo$14bo143bo$18bo$37bo72bo$22bo$139bo$150bo21bo$26bo147bo$73bo\n97bo$82bo3bo$18bo152bo$20bo109bo$43bo16bo$9bo61bo$52bo101bo$97bo19bo$\n55bo14bo$91bo28bo$20bo8bo$26bo118bo$12bo94bo$52bo$134bo11bo$42bo$24bo\n126bo$164bo$63bo67bo$34bo36bo$138bo6bo$74bo83bo$129bo7bo$19bo27bo$92bo\n5bo$56bo65bo$49bo78bo$88bo10bo$114bo32bo$23bo43bo$67bo49bo$72bo67bo$\n80bo$81bo27bo$121bo$49bo56bo$38bobo$42bo53bo$75bo7bo$41bo$80bo35bo!\n"
+  },
+  {
+    "n": 176,
+    "k": 319,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 176, y = 176\n22bo110bo$99bo$78bo53bo$134bobo$66bobo$53bo17bo$65bo27bo$94bo52bo$34bo\n67bo$94bo12bo$107bo43bo$27bo32bo$75bo10bo$46bo78bo$52bo65bo$76bo5bo$\n92bo34bo$37bo7bo$100bo44bo$29bo6bo$103bo36bo$43bo67bo$10bo162bo$23bo\n126bo$132bo26bo$28bo11bo$122bo$67bo94bo$29bo118bo$145bo8bo$54bo28bo$\n104bo14bo$57bo19bo$122bo$103bo47bo$114bo16bo$44bo129bo$156bo$88bo3bo$\n3bo97bo$o$2bo21bo$35bo$152bo22bo$64bo72bo$36bo119bo$16bo143bo$56bo8bo$\n4bo8bo$80bo20bo$52bo$26bo6bo$123bo$90bo77bo$31bo111bo$14bo97bo$126bo\n28bo$141bo22bo$6bo80bo$14bo20bo$162bo2bo$55bo$21bo47bo$89bo8bo$78bo50b\no$126bo40bo$9b2o$146bobo$76bo$31bo79bo$20bo13bo$8bo159bo$49bo$18bo2$\n63bo97bo$105bo52bo$141bo12bo$7bo101bo$7bo52bo$6bo117bo$38bo38bo$bo$53b\no89bo$33bo29bo$38bo$58bo102bo$12bo102bo$135bo$110bo$120bo28bo$15bo156b\no$37bo58bo$49bo117bo$171bo2bo$64bo101bo$32bo48bo$15bo52bo$12bo97bo$\n172bo$155bo$124bo9bo$5bo159bo$139bo13bo$62bo79bo$4bo92bo$27bo$163b2o$\n47bo$44bo50bo$50bo24bo$104bo47bo$118bo$11bo6bo$138bo$86bo$9bo22bo$3bo\n43bo$61bo97bo$142bo$5bo77bo$50bo$140bo6bo$bo119bo$72bo20bo$160bo8bo$\n108bo8bo$13bo143bo$17bo$28bo80bo$21bo147bo$138bo$149bo21bo$25bo147bo$\n72bo97bo$81bo3bo$17bo152bo$19bo$42bo16bo$8bo61bo$51bo101bo$96bo19bo$\n69bo61bo$90bo28bo$19bo22bo$30bo113bo$11bo94bo$51bo$106bo26bo$41bo16bo$\n23bo126bo$o162bo$62bo67bo$24bo45bo$137bo6bo$73bo83bo$128bo7bo$46bo$20b\no76bo$55bo65bo$48bo78bo$87bo47bo$26bo119bo$2bo109bo$66bo49bo$71bo67bo$\n39bo39bo$80bo27bo$91bo28bo$48bo56bo$39bo77bo$41bo53bo$74bo7bo$16bo23bo\n$25bo28bo$91bo!\n"
+  },
+  {
+    "n": 178,
+    "k": 320,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Centered border crop of C4-symmetric n=180 catalogue board",
+    "date": "2026-12-22",
+    "rle": "x = 178, y = 178\n45bobo$38bo57bo$149bo$80bo53bo$62b2o$96bo41bo$70bo56bo$55bo28bo$67bo\n27bo$27bo24bo$62bo41bo$25bo83bo$109bo$24bo4bo$77bo10bo$48bo78bo$54bo\n65bo$78bo5bo$129bo27bo$39bo76bo$18bo128bo$26bo11bo$105bo36bo$45bo67bo$\n36bo127bo$131bo34bo$134bo21bo$42bo125bo$2bo121bo$69bo94bo$20bo10bo$\n133bo13bo$56bo28bo$106bo14bo$59bo19bo$22bo101bo$105bo47bo$133bo$156bo\n19bo$5bo152bo$90bo3bo$103bo$69bo80bo$3bo22bo$31bo5bo$154bo22bo$25bo40b\no$177bo$18bo143bo$58bo$6bo8bo$82bo20bo$54bo113bo$28bo6bo$125bo35bo$92b\no77bo$33bo111bo$16bo97bo$128bo$143bo$89bo$19bo$167bo5bo$57bo115bo$23bo\n47bo$91bo8bo$80bo50bo$169bo$11b2o$135bo12bo$78bo92bo$33bo79bo$22bo13bo\n$10bo$41bo9bo3$65bo97bo$107bo52bo$94bo48bo$111bo62bo$bo3bo$8bo117bo$\n40bo38bo$160bo9bo$55bo89bo$65bo$40bo$60bo102bo$14bo102bo$137bo$112bo$\n32bo89bo$7bo9bo$98bo38bo$51bo117bo$172bo3bo$3bo62bo$34bo48bo$17bo52bo$\n14bo97bo3$126bo9bo$167bo$141bo13bo$64bo79bo$6bo92bo$29bo12bo$165b2o$8b\no$46bo50bo$77bo8bo$106bo47bo$4bo115bo$4bo5bo$158bo$88bo$34bo$49bo$63bo\n97bo$32bo111bo$7bo77bo$16bo35bo$142bo6bo$9bo113bo$74bo20bo$162bo8bo$\n119bo$15bo143bo$o$111bo40bo$o22bo$140bo5bo$151bo22bo$27bo80bo$74bo$83b\no3bo$19bo152bo$bo19bo$44bo$24bo47bo$53bo101bo$98bo19bo$56bo14bo$92bo\n28bo$30bo13bo$146bo10bo$13bo94bo$53bo121bo$9bo125bo$21bo21bo$11bo34bo$\n13bo127bo$64bo67bo$35bo36bo$139bo11bo$30bo128bo$61bo76bo$20bo27bo$93bo\n5bo$57bo65bo$50bo78bo$89bo10bo$148bo4bo$68bo$68bo83bo$73bo41bo$125bo\n24bo$82bo27bo$93bo28bo$50bo56bo$39bo41bo$114b2o$43bo53bo$28bo$81bo57bo\n$130bobo!\n"
   },
   {
     "n": 180,
@@ -1125,6 +1278,15 @@
     "rle": "x = 180, y = 180\n91bo$46bobo$39bo57bo$150bo$81bo53bo$63b2o$97bo41bo$71bo56bo$56bo28bo$\n68bo27bo$28bo24bo$63bo41bo$26bo83bo$110bo$25bo4bo$78bo10bo$49bo78bo$\n55bo65bo$79bo5bo$130bo27bo$40bo76bo$19bo128bo$27bo11bo$106bo36bo$46bo\n67bo$37bo127bo$132bo34bo$135bo21bo$43bo125bo$3bo121bo$70bo94bo$21bo10b\no$134bo13bo$57bo28bo$107bo14bo$60bo19bo$23bo101bo$106bo47bo$134bo$157b\no19bo$6bo152bo$91bo3bo$104bo$70bo80bo$4bo22bo$32bo5bo$155bo22bo$26bo\n40bo$178bo$19bo143bo$59bo$7bo8bo$83bo20bo$55bo113bo$29bo6bo$126bo35bo$\n93bo77bo$34bo111bo$17bo97bo$129bo$144bo$90bo$20bo$168bo5bo$58bo115bo$\n24bo47bo$92bo8bo$81bo50bo$170bo$12b2o$136bo12bo$79bo92bo$34bo79bo$23bo\n13bo$11bo$42bo9bo3$66bo97bo$108bo52bo$95bo48bo$112bo62bo$2bo3bo$9bo\n117bo$41bo38bo$161bo9bo$56bo89bo$66bo$o40bo$61bo102bo$15bo102bo$138bo\n40bo$113bo$33bo89bo$8bo9bo$99bo38bo$52bo117bo$173bo3bo$4bo62bo$35bo48b\no$18bo52bo$15bo97bo3$127bo9bo$168bo$142bo13bo$65bo79bo$7bo92bo$30bo12b\no$166b2o$9bo$47bo50bo$78bo8bo$107bo47bo$5bo115bo$5bo5bo$159bo$89bo$35b\no$50bo$64bo97bo$33bo111bo$8bo77bo$17bo35bo$143bo6bo$10bo113bo$75bo20bo\n$163bo8bo$120bo$16bo143bo$bo$112bo40bo$bo22bo$141bo5bo$152bo22bo$28bo\n80bo$75bo$84bo3bo$20bo152bo$2bo19bo$45bo$25bo47bo$54bo101bo$99bo19bo$\n57bo14bo$93bo28bo$31bo13bo$147bo10bo$14bo94bo$54bo121bo$10bo125bo$22bo\n21bo$12bo34bo$14bo127bo$65bo67bo$36bo36bo$140bo11bo$31bo128bo$62bo76bo\n$21bo27bo$94bo5bo$58bo65bo$51bo78bo$90bo10bo$149bo4bo$69bo$69bo83bo$\n74bo41bo$126bo24bo$83bo27bo$94bo28bo$51bo56bo$40bo41bo$115b2o$44bo53bo\n$29bo$82bo57bo$131bobo$88bo!\n"
   },
   {
+    "n": 181,
+    "k": 326,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 181, y = 181\n91bo32bo$46bobo$39bo57bo$150bo13bo$81bo53bo$63b2o$97bo41bo$71bo56bo$\n56bo28bo$68bo27bo$28bo24bo$63bo41bo$26bo83bo$110bo63bo$25bo4bo$78bo10b\no$49bo78bo$23bo97bo$79bo5bo$130bo27bo$40bo76bo$19bo128bo$27bo11bo$106b\no36bo$46bo67bo$37bo127bo$167bo$59bo75bo$43bo125bo$3bo121bo$70bo94bo$\n32bo$134bo13bo$57bo28bo$107bo14bo$60bo19bo$23bo101bo$106bo47bo$117bo\n16bo$157bo19bo$6bo152bo$91bo3bo$104bo$70bo80bo$4bo22bo$32bo5bo$155bo\n22bo$26bo$178bo$19bo143bo$6bo52bo$16bo160bo$83bo20bo$55bo113bo$29bo6bo\n$126bo35bo$93bo77bo$34bo111bo$17bo97bo$129bo$144bo$90bo$7bo12bo$168bo$\n58bo115bo$24bo47bo$92bo8bo$132bo$170bo$12b2o$136bo12bo$79bo92bo$34bo\n79bo$37bo67bo$11bo$42bo9bo$16bo162bo2$66bo97bo$108bo$o94bo$175bo$2bo\n84bo$9bo117bo$41bo38bo$161bo9bo$56bo89bo$66bo$o40bo$61bo99bo$15bo102bo\n$138bo$113bo$33bo89bo$8bo9bo$99bo38bo$52bo117bo$92bo$4bo62bo$84bo94bo$\n18bo52bo$15bo97bo3$127bo9bo$168bo$142bo13bo$65bo79bo$7bo92bo$30bo12bo$\n166b2o$9bo170bo$47bo50bo$78bo8bo$107bo47bo$5bo115bo$5bo5bo$159bo12bo$\n89bo$35bo$50bo$64bo97bo$33bo111bo$8bo77bo$17bo35bo$143bo6bo$10bo113bo$\n75bo20bo$163bo$120bo52bo$160bo$bo$31bo121bo$bo22bo$147bo$152bo22bo$28b\no80bo$75bo$84bo3bo$20bo152bo$2bo19bo$45bo16bo$73bo$54bo101bo$99bo19bo$\n35bo36bo$93bo28bo$45bo85bo$147bo10bo$14bo94bo$54bo121bo$10bo125bo$44bo\n75bo$12bo34bo$14bo127bo$65bo67bo$36bo$140bo11bo$31bo128bo$62bo76bo$21b\no27bo$94bo5bo$58bo107bo$51bo78bo$90bo10bo$149bo4bo$13bo55bo$69bo83bo$\n74bo41bo$126bo24bo$83bo27bo$94bo28bo$51bo56bo$40bobo$115b2o$44bo53bo$\n157bo$82bo57bo$73bo59bo$55bo32bo$68bo72bo!\n"
+  },
+  {
     "n": 184,
     "credit": "kiro_conic (rStation)",
     "source": "https://rstation.ai/problems/no_three_in_line/papers/22/v4",
@@ -1132,6 +1294,24 @@
     "date": "2026-10-09",
     "k": 328,
     "rle": "x = 184, y = 184\n83bo38bo$56bo50bo$121bo30bo$31bo16bo$41bo59bo$22bo115bo$95bo$117bo2bo$\n87bo53bo$73bo56bo$32bo25bo$12bo85bo$99bo72bo$39bo122bo$38bo65bo$139bo\n16bo$27bo36bo$80bo10bo$51bo78bo$119bo39bo$58bo28bo$13bo118bo$42bo135bo\n$150bo$19bo$145bo$48bo69bo$15bo151bo$28bo126bo$124bo12bo$33bo11bo$2bo\n177bo$72bo100bo$23bo129bo$84bo51bo$59bo28bo$94bo14bo$62bo55bo$25bo143b\no$75bo94bo$46bo89bo$134bo44bo$8bo152bo$93bo3bo$15bo$5bo147bo$29bo113bo\n$34bo5bo$157bo22bo$41bo65bo$55bo35bo$21bo143bo$61bo8bo$9bo8bo$72bo33bo\n$57bo75bo$126bo55bo$56bo71bo$163bo9bo$29bo118bo$117bo$o130bo$2bo143bo$\n7bo$19bo147bo$26bo10bo$7bo52bo2$94bo8bo$83bo$131bo$102bo$129bo21bo$\n174bo$36bo$144bo$bo47bo$54bo31bo2$14bo75bo$68bo97bo$71bo$4bo$114bo68bo\n$12bo136bo$11bo$43bo62bo$163bo11bo$6bo141bo$36bo31bo$43bo60bo$133bo32b\no$17bo32bo$79bo60bo$115bo31bo$35bo141bo$8bo11bo$77bo62bo$172bo$34bo\n136bo$o68bo$179bo$112bo$17bo97bo$93bo75bo2$97bo31bo$134bo47bo$39bo$\n147bo$9bo$32bo21bo$81bo$52bo$100bo$80bo8bo2$123bo52bo$146bo10bo$16bo\n147bo$176bo$37bo143bo$52bo130bo$66bo$35bo118bo$10bo9bo$55bo71bo$bo55bo\n$50bo75bo$77bo33bo$165bo8bo$113bo8bo$18bo143bo$92bo35bo$76bo65bo$3bo\n22bo$143bo5bo$40bo113bo$30bo147bo$168bo$86bo3bo$22bo152bo$4bo44bo$47bo\n89bo$13bo94bo$14bo143bo$65bo55bo$74bo14bo$95bo28bo$47bo51bo$30bo129bo$\n10bo100bo$3bo177bo$138bo11bo$46bo12bo$28bo126bo$16bo151bo$65bo69bo$38b\no$164bo$33bo$5bo135bo$51bo118bo$96bo28bo$24bo39bo$53bo78bo$92bo10bo$\n119bo36bo$27bo16bo$79bo65bo$21bo122bo$11bo72bo$85bo85bo$125bo25bo$53bo\n56bo$42bo53bo$63bo2bo$88bo$45bo115bo$82bo59bo$135bo16bo$31bo30bo$76bo\n50bo$61bo38bo!\n"
+  },
+  {
+    "n": 185,
+    "k": 330,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 185, y = 185\n83bo38bo$56bo50bo$121bo30bo$31bo16bo$41bo59bo$22bo115bo$70bo24bo$117bo\n2bo$87bo53bo$73bo56bo$32bo25bo$12bo$99bo72bo$39bo122bo$38bo65bo$139bo\n16bo$27bo36bo$80bo10bo$51bo78bo$119bo39bo$58bo28bo$13bo118bo$42bo135bo\n$150bo$19bo$145bo$48bo69bo$15bo151bo$28bo126bo$124bo12bo$33bo11bo$2bo\n177bo$119bo53bo$23bo129bo$84bo51bo$59bo28bo$109bo74bo$62bo55bo$25bo\n143bo$75bo94bo$46bo89bo$134bo44bo$161bo$93bo3bo$15bo$5bo147bo$29bo113b\no$34bo5bo$157bo22bo$41bo65bo$55bo35bo$21bo143bo$61bo8bo$9bo8bo$72bo33b\no$57bo75bo$126bo55bo$56bo71bo$163bo9bo$29bo118bo$117bo$o130bo$2bo143bo\n$7bo$19bo147bo$26bo10bo$7bo52bo2$94bo8bo$83bo92bo$131bo45bo$102bo$25bo\n103bo$174bo$36bo$144bo39bo$bo47bo$54bo31bo2$14bo75bo$68bo97bo$71bo$4bo\n$114bo68bo$12bo136bo$11bo$43bo62bo$163bo11bo$6bo141bo$36bo31bo$43bo60b\no$133bo32bo$17bo32bo$79bo60bo$115bo31bo$35bo141bo$8bo11bo$77bo62bo2$\n34bo136bo$o68bo$179bo$112bo$17bo97bo$93bo75bo2$97bo31bo$134bo47bo$39bo\n$147bo$9bo$54bo103bo$81bo$6bo45bo$100bo$80bo8bo2$23bo99bo$146bo10bo$\n16bo147bo$176bo$37bo143bo$52bo130bo$66bo$35bo118bo$10bo9bo$55bo71bo$bo\n55bo$50bo75bo$77bo33bo$165bo8bo$113bo8bo$18bo143bo$92bo35bo$76bo65bo$\n3bo22bo$143bo5bo$40bo113bo$178bo$168bo$86bo3bo$22bo152bo$4bo44bo$47bo\n89bo$13bo94bo$14bo143bo$65bo55bo$74bo14bo$95bo28bo$47bo51bo$30bo129bo$\n10bo100bo$3bo177bo$138bo11bo$46bo12bo$28bo126bo$16bo151bo$65bo69bo$38b\no33bo$164bo$33bo$5bo135bo$51bo118bo$96bo28bo$24bo39bo$53bo78bo$92bo10b\no$151bo4bo$27bo16bo$79bo65bo$21bo122bo$11bo72bo$8bo162bo$125bo25bo$53b\no56bo$42bo53bo$63bo2bo$88bo$45bo115bo$82bo59bo$135bo16bo$31bo30bo$76bo\n50bo$61bo38bo!\n"
+  },
+  {
+    "n": 186,
+    "k": 334,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Half-turn symmetric Tabu search seeded from centered crop of n=188",
+    "date": "2026-12-22",
+    "rle": "x = 186, y = 186\n89bo71bo$84bo38bo$57bo50bo$122bo4bo$32b2o$42bo59bo$23bo115bo$71bo79bo$\n70bo50bo$88bo72bo$74bo56bo$47bo11bo$13bo85bo$100bo72bo$30bo122bo$60bo\n44bo$157bo8bo$28bo4bo$81bo10bo$16bo35bo$120bo39bo$59b2o$74bo58bo$43bo\n135bo$o8bo$20bo36bo$112bo33bo$49bo69bo$16bo151bo$29bo126bo$171bo$34bo\n11bo$14bo166bo$168bo12bo$7bo146bo$85bo51bo$68bo20bo$95bo14bo$63bo55bo$\n26bo118bo$39bo36bo$47bo89bo$135bo44bo$162bo$94bo3bo2$6bo147bo$144bo29b\no$35bo5bo$132bo25bo$42bo65bo$56bo35bo$22bo143bo$49bo12bo$10bo$73bo33bo\n$58bo75bo$160bo22bo$3bo125bo$164bo9bo$164bo5bo2$bo130bo$3bo143bo$8bo\n88bo$20bo22bo$27bo10bo2$149bo$95bo8bo$84bo92bo$178bo$103bo$26bo103bo$\n163bo11bo$37bo$145bo$2bo47bo$55bo31bo2$15bo75bo$69bo97bo$72bo$5bo$115b\no68bo$13bo136bo$12bo$44bo62bo$64bo111bo$149bo35bo$37bo31bo$44bo60bo$\n134bo32bo$18bo32bo$80bo60bo$116bo31bo$o35bo$9bo111bo$78bo62bo$173bo$\n35bo136bo$bo68bo$180bo$113bo$18bo97bo$94bo75bo2$98bo31bo$135bo47bo$40b\no$148bo$10bo11bo$55bo103bo$82bo$7bo$8bo92bo$81bo8bo$36bo2$147bo10bo$\n142bo22bo$88bo88bo$38bo143bo$53bo130bo2$15bo5bo$11bo9bo$56bo125bo$2bo\n22bo$51bo75bo$78bo33bo$175bo$123bo12bo$19bo143bo$93bo35bo$77bo65bo$27b\no25bo$144bo5bo$11bo29bo$31bo147bo2$87bo3bo$23bo$5bo44bo$48bo89bo$109bo\n36bo$40bo118bo$66bo55bo$75bo14bo$96bo20bo$48bo51bo$31bo146bo$4bo12bo$\n4bo166bo$139bo11bo$14bo$29bo126bo$17bo151bo$66bo69bo$39bo33bo$128bo36b\no$176bo8bo$6bo135bo$52bo58bo$125b2o$25bo39bo$133bo35bo$93bo10bo$152bo\n4bo$19bo8bo$80bo44bo$32bo122bo$12bo72bo$86bo85bo$126bo11bo$54bo56bo$\n24bo72bo$64bo50bo$34bo79bo$46bo115bo$83bo59bo$152b2o$58bo4bo$77bo50bo$\n62bo38bo$24bo71bo!\n"
   },
   {
     "n": 188,
@@ -1143,6 +1323,15 @@
     "rle": "x = 188, y = 188\n103bo$90bo71bo$85bo38bo$58bo50bo$123bo4bo$33b2o$43bo59bo$24bo115bo$72b\no66bo$71bo50bo$89bo29bo$75bo56bo$60bo$100bo$101bo54bo$31bo122bo$61bo\n44bo$158bo8bo$29bo4bo$82bo10bo$17bo35bo$121bo39bo$60b2o$75bo58bo$44bo\n135bo$bo$21bo36bo$113bo33bo$50bo69bo$17bo151bo$30bo126bo$14bo157bo$35b\no11bo$15bo166bo$169bo12bo$83bo71bo$86bo51bo$69bo20bo$111bo$64bo55bo$\n27bo118bo$40bo36bo$48bo89bo$136bo44bo$163bo$95bo3bo$69bo$7bo147bo$8bo\n136bo$36bo5bo$133bo25bo$43bo65bo$57bo35bo$23bo143bo$50bo12bo$11bo$74bo\n33bo$59bo75bo$161bo22bo$4bo125bo$165bo9bo$165bo5bo2$2bo130bo$4bo143bo$\n9bo88bo$21bo$28bo10bo$10bo$141bo8bo$96bo8bo$85bo92bo$179bo$104bo$27bo\n103bo$164bo11bo$38bo$146bo$3bo47bo$56bo31bo2$16bo75bo$70bo97bo$73bo78b\no$o5bo$116bo68bo$14bo136bo$13bo$45bo62bo$65bo111bo$150bo35bo$70bo$45bo\n60bo$135bo32bo$19bo32bo$81bo60bo$117bo$bo35bo$10bo111bo$79bo62bo$174bo\n$36bo136bo$2bo68bo$181bo5bo$35bo78bo$19bo97bo$95bo75bo2$99bo31bo$136bo\n47bo$41bo$149bo$11bo11bo$56bo103bo$83bo$8bo$9bo92bo$82bo8bo$37bo8bo$\n177bo$148bo10bo$166bo$89bo88bo$39bo143bo$54bo130bo2$16bo5bo$12bo9bo$\n57bo125bo$3bo22bo$52bo75bo$79bo33bo$176bo$124bo12bo$20bo143bo$94bo35bo\n$78bo65bo$28bo25bo$145bo5bo$42bo136bo$32bo147bo$118bo$88bo3bo$24bo$6bo\n44bo$49bo89bo$110bo36bo$41bo118bo$67bo55bo$76bo$97bo20bo$49bo51bo$32bo\n71bo$5bo12bo$5bo166bo$140bo11bo$15bo157bo$30bo126bo$18bo151bo$67bo69bo\n$40bo33bo$129bo36bo$186bo$7bo135bo$53bo58bo$126b2o$26bo39bo$134bo35bo$\n94bo10bo$153bo4bo$20bo8bo$81bo44bo$33bo122bo$31bo54bo$87bo$127bo$55bo\n56bo$68bo29bo$65bo50bo$48bo66bo$47bo115bo$84bo59bo$153b2o$59bo4bo$78bo\n50bo$63bo38bo$25bo71bo$84bo!\n"
   },
   {
+    "n": 190,
+    "k": 337,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 190, y = 190\n9bo88bo2$91bo71bo$86bo38bo$59bo50bo$124bo4bo$34b2o$89bo14bo$25bo115bo$\n73bo66bo$72bo$90bo72bo$76bo56bo$61bo$50bo50bo$102bo54bo$32bo122bo$62bo\n44bo$159bo8bo$30bo4bo$83bo10bo$54bo$122bo39bo$61b2o$76bo58bo$45bo135bo\n$53bo$22bo36bo$114bo33bo$51bo69bo$18bo151bo$31bo126bo$15bo157bo$36bo\n11bo$8bo174bo$o169bo$84bo71bo$87bo51bo$70bo20bo$15bo96bo$65bo55bo$28bo\n118bo$41bo36bo$49bo89bo$137bo44bo$122bo41bo$96bo3bo2$8bo147bo$146bo29b\no$43b2o$134bo25bo$44bo65bo$58bo35bo$24bo143bo$51bo12bo2$75bo33bo$60bo\n75bo$162bo$5bo125bo$166bo9bo$166bo5bo$o52bo$3bo130bo$5bo143bo$10bo88bo\n$22bo37bo$29bo10bo$11bo$142bo8bo$97bo8bo$86bo$180bo$105bo$28bo103bo$\n165bo11bo$39bo$147bo$4bo47bo$57bo127bo2$17bo75bo$71bo97bo$74bo78bo$bo\n5bo$117bo68bo$152bo$14bo$16bo92bo$66bo111bo$151bo$39bo$46bo60bo$136bo\n32bo$20bo168bo$143bo$bo116bo$2bo35bo$11bo111bo$80bo62bo$12bo162bo$37bo\n136bo$3bo68bo$182bo5bo$36bo78bo$20bo97bo$96bo75bo2$100bo$137bo47bo$42b\no$150bo$12bo11bo$57bo103bo$84bo98bo$9bo$10bo92bo$83bo8bo$38bo8bo2$149b\no10bo$46bo120bo$90bo88bo$40bo143bo$55bo2$17bo5bo$13bo9bo$58bo$4bo22bo$\n129bo$80bo33bo$177bo8bo$125bo12bo$21bo143bo$95bo35bo$79bo65bo$29bo25bo\n$146bo5bo$43bo136bo$33bo147bo$119bo$89bo3bo$18bo6bo$7bo44bo$140bo47bo$\n111bo36bo$42bo118bo$124bo$77bo$98bo20bo$50bo51bo$33bo71bo$19bo17bo$6bo\n$141bo11bo$16bo157bo$31bo126bo$19bo151bo$68bo69bo$41bo33bo$130bo36bo$\n187bo$144bo34bo$54bo58bo$127b2o$27bo39bo$135bo35bo$95bo54bo$154bo4bo$\n21bo8bo$82bo44bo$34bo122bo$14bo17bo$88bo$128bo55bo$101bo11bo$45bo23bo$\n66bo50bo$49bo66bo$48bo115bo$85bo59bo$154b2o$13bo51bo$74bo4bo$64bo38bo$\n26bo89bo$85bo46bo$104bo82bo!\n"
+  },
+  {
     "n": 192,
     "credit": "kiro_conic (rStation)",
     "source": "https://rstation.ai/problems/no_three_in_line/papers/22/v4",
@@ -1152,6 +1341,15 @@
     "rle": "x = 192, y = 192\n122bo16bo$48bo3bo$37bo40bo$79bo10bo$123bo51bo$63bo69bo$95bo5bo$102bo$\n82bo2bo$47bo95bo$118bo37bo$68bo77bo$86bo7bo$37bo77bo$21bo18bo$66bo103b\no$4bo92bo$54bo74bo$108bo53bo$156bo7bo$79bo5bo$15bo161bo$49bo81bo$23bo\n144bo$41bo57bo$102bo44bo$111bo39bo$19bo107bo$74bo66bo$18bo113bo$31bo\n121bo$131bo29bo$65bo9bo$61bo3bo$145bo6bo$10bo8bo$124bo$178bo10bo$30bo\n43bo$34bo21bo$26bo150bo$137bo29bo$100bo2$25bo$11bo$34bo65bo$56bo125bo$\n9bo180bo$169bo$28bo32bo$53bo70bo$o189bo$110bo29bo$41bo132bo$84bo19bo$\n144bo7bo$92bo$5bo113bo$29bo$22bo8bo$141bo16bo$17bo45bo$129bo56bo$27bo$\n158b2o$86bo89bo$36bo14bo$4bo175bo$o102bo$77bo$76bo$58bo$10bo$153bo9bo$\n159bo$13bo106bo$104bo16bo$109bo79bo$171bo16bo$26bo$53bo30bo$78bo104bo$\n18bo74bo$110bo25bo$171bo11bo$125bo53bo$55bo21bo$69bo$7bo17bo$6bo181bo$\n42bo3bo$24bo109bo$108bo$16bo162bo$185bo$6bo$12bo162bo$83bo$57bo109bo$\n145bo3bo$3bo181bo$166bo17bo$122bo$114bo21bo$12bo53bo$8bo11bo$55bo25bo$\n98bo74bo$8bo104bo$107bo30bo$165bo$3bo16bo$2bo79bo$70bo16bo$71bo106bo$\n32bo$28bo9bo$181bo$133bo$115bo$114bo$88bo102bo$11bo175bo$140bo14bo$15b\no89bo$32b2o$164bo$5bo56bo$128bo45bo$33bo16bo$160bo8bo$162bo$72bo113bo$\n99bo$39bo7bo$87bo19bo$17bo132bo$51bo29bo$bo189bo$67bo70bo$130bo32bo$\n22bo$bo180bo$9bo125bo$91bo65bo$180bo$166bo2$91bo$24bo29bo$14bo150bo$\n135bo21bo$117bo43bo$2bo10bo$67bo$172bo8bo$39bo6bo$126bo3bo$116bo9bo$\n30bo29bo$38bo121bo$59bo113bo$50bo66bo$64bo107bo$40bo39bo$44bo44bo$92bo\n57bo$23bo144bo$60bo81bo$14bo161bo$106bo5bo$27bo7bo$29bo53bo$62bo74bo$\n94bo92bo$21bo103bo$151bo18bo$76bo77bo$97bo7bo$45bo77bo$35bo37bo$48bo\n95bo$106bo2bo$89bo$90bo5bo$58bo69bo$16bo51bo$101bo10bo$113bo40bo$139bo\n3bo$52bo16bo!\n"
   },
   {
+    "n": 195,
+    "k": 350,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 195, y = 195\n56bo121bo$102bo51bo$80bobo$44bo10bo$98bo4bo$123bo42bo$89bo80bo$113bo\n45bo$125bobo$37bo74bo$47bo59bo$144bo27bo$57bo18bo$15bo59bo$90bo27bo$\n136bo45bo$36bo27bo$o32bo$160bo$158bobo$110bo34bo$116bo24bo$116bo$11bo\n85bo$101bo34bo$6bo119bo$32bo32bo$56bo81bo$48bo100bo$5bo75bo$51bo10bo$\n117bo33bo$124bo44bo$157bo20bo$34bo126bo$18b2o$7bo171bo$19bo166bo$33bo$\n87bo14bo$90bo51bo$bo71bo$100bo14bo$68bo2bo$31bo160bo$48bo65bo$28bo$\n140bo44bo$150bo16bo$99bo3bo$20bo52bo$11bo153bo$107bo$40bo21bo$21bo115b\no$47bo144bo$168bo$27bo155bo$54bo12bo$15bo8bo$132bo$63bo19bo$142bo22bo$\n60bo73bo$179bo$169bo$104bo$137bo$8bo143bo$25bo$8bo$32bo119bo$5bo$145bo\n8bo$100bo8bo$89bo92bo$183bo$14bo93bo$31bo$21b2o$42bo150bo$45bo120bo$7b\no185bo$9bo124bo2$20bo75bo$74bo$77bo78bo$10bo41bo$120bo68bo$155bo25bo$\n66bo$4bo44bo$bo37bo$24bo$42bo31bo$49bo60bo$4bo167bo$23bo167bo$85bo60bo\n$121bo31bo$171bo$156bo37bo$146bo44bo$129bo$14bo25bo$6bo68bo$143bo41bo$\n39bo78bo$121bo$99bo75bo2$61bo124bo$2bo185bo$29bo120bo$2bo150bo$173b2o$\n164bo$87bo93bo$12bo$13bo92bo$86bo8bo$41bo8bo$190bo$43bo119bo$187bo$\n170bo$43bo143bo$58bo$91bo$26bo$16bo$61bo73bo$30bo22bo$112bo19bo$63bo$\n171bo8bo$128bo12bo$12bo155bo$o26bo$3bo144bo$58bo115bo$133bo21bo$88bo$\n30bo153bo$122bo52bo$92bo3bo$28bo16bo$10bo44bo$167bo$81bo65bo$3bo160bo$\n124bo2bo$80bo14bo$122bo71bo$53bo51bo$93bo14bo$162bo$9bo166bo$16bo171bo\n$176b2o$34bo126bo$17bo20bo$26bo44bo$44bo33bo$133bo10bo$114bo75bo$46bo\n100bo$57bo81bo$130bo32bo$69bo119bo$59bo34bo$98bo85bo$79bo$54bo24bo$50b\no34bo$35bobo$17bo17bo$162bo14bo$131bo27bo$13bo45bo$77bo27bo$120bo59bo$\n119bo18bo$23bo27bo$88bo59bo$83bo74bo$68bobo$36bo45bo$25bo80bo$29bo42bo\n$92bo4bo$140bo10bo$113bobo$41bo51bo!\n"
+  },
+  {
     "n": 196,
     "credit": "kiro_conic (rStation)",
     "source": "https://rstation.ai/problems/no_three_in_line/papers/22/v4",
@@ -1159,6 +1357,24 @@
     "date": "2026-10-09",
     "k": 352,
     "rle": "x = 196, y = 196\n56bo121bo$102bo51bo$80bobo$44bo10bo$98bo4bo$123bo42bo$89bo80bo$113bo\n45bo$125bobo$37bo74bo$47bo59bo$144bo27bo$57bo18bo$15bo59bo$90bo27bo$\n136bo45bo$36bo27bo$o32bo$160bo$158bobo$110bo34bo$116bo24bo$116bo$11bo\n85bo$101bo34bo$6bo119bo$32bo32bo$56bo81bo$48bo100bo$5bo75bo$51bo10bo$\n117bo33bo$124bo44bo$157bo20bo$34bo126bo$18b2o$7bo171bo$19bo166bo$33bo$\n87bo14bo$90bo51bo$bo71bo$100bo14bo$68bo2bo$31bo160bo$48bo65bo$28bo$\n140bo44bo$150bo16bo$99bo3bo$20bo52bo$11bo153bo$107bo$40bo21bo$21bo115b\no$47bo144bo$168bo26bo$27bo155bo$54bo12bo$15bo8bo$132bo$63bo19bo$142bo\n22bo$60bo73bo$179bo$169bo$104bo$137bo$8bo143bo$25bo$8bo$32bo119bo$5bo$\n145bo8bo$100bo8bo$89bo92bo$183bo$14bo93bo$31bo$21b2o$42bo150bo$45bo\n120bo$7bo185bo$9bo124bo2$20bo75bo$74bo$77bo78bo$10bo41bo$120bo68bo$\n155bo25bo$66bo$4bo44bo$bo37bo$24bo$42bo31bo$49bo60bo$4bo167bo$23bo167b\no$85bo60bo$121bo31bo$171bo$156bo37bo$146bo44bo$129bo$14bo25bo$6bo68bo$\n143bo41bo$39bo78bo$121bo$99bo75bo2$61bo124bo$2bo185bo$29bo120bo$2bo\n150bo$173b2o$164bo$87bo93bo$12bo$13bo92bo$86bo8bo$41bo8bo$190bo$43bo\n119bo$187bo$170bo$43bo143bo$58bo$91bo$26bo$16bo$61bo73bo$30bo22bo$112b\no19bo$63bo$171bo8bo$128bo12bo$12bo155bo$o26bo$3bo144bo$58bo115bo$133bo\n21bo$88bo$30bo153bo$122bo52bo$92bo3bo$28bo16bo$10bo44bo$167bo$81bo65bo\n$3bo160bo$124bo2bo$80bo14bo$122bo71bo$53bo51bo$93bo14bo$162bo$9bo166bo\n$16bo171bo$176b2o$34bo126bo$17bo20bo$26bo44bo$44bo33bo$133bo10bo$114bo\n75bo$46bo100bo$57bo81bo$130bo32bo$69bo119bo$59bo34bo$98bo85bo$79bo$54b\no24bo$50bo34bo$35bobo$35bo$162bo32bo$131bo27bo$13bo45bo$77bo27bo$120bo\n59bo$119bo18bo$23bo27bo$88bo59bo$83bo74bo$68bobo$36bo45bo$25bo80bo$29b\no42bo$92bo4bo$140bo10bo$113bobo$41bo51bo$17bo121bo!\n"
+  },
+  {
+    "n": 197,
+    "k": 353,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 197, y = 197\n56bo121bo$102bo51bo$80bobo$44bo10bo$98bo4bo$123bo42bo$89bo80bo$113bo\n45bo$125bobo$37bo74bo$47bo59bo$144bo27bo$57bo18bo$15bo59bo$90bo27bo$\n136bo45bo$36bo27bo$o32bo$160bo$158bobo$110bo34bo$116bo24bo$116bo$11bo\n85bo$101bo34bo$6bo119bo$32bo32bo$56bo81bo$48bo100bo$5bo75bo$51bo10bo$\n117bo33bo$124bo44bo$157bo20bo$34bo126bo$18b2o$7bo171bo$19bo166bo$33bo$\n87bo14bo$90bo58bo$bo71bo$100bo14bo$68bo2bo$31bo160bo$48bo65bo$22bo5bo$\n140bo44bo$150bo16bo$99bo3bo$73bo$11bo153bo$107bo$40bo21bo$21bo115bo$\n47bo$195bo$27bo155bo$54bo12bo$15bo8bo$132bo$63bo19bo$142bo22bo$60bo73b\no$179bo$169bo$104bo$137bo58bo$8bo143bo$25bo$8bo106bo$32bo119bo$5bo$\n145bo8bo$100bo8bo$89bo92bo$183bo8bo$14bo93bo$31bo$21b2o$42bo150bo$45bo\n120bo$7bo185bo$9bo124bo2$20bo75bo$74bo$77bo78bo$10bo41bo$120bo68bo$\n155bo25bo$66bo$4bo44bo$bo37bo$24bo$42bo31bo$49bo60bo$4bo167bo$23bo167b\no$85bo60bo$121bo31bo$171bo$156bo37bo$146bo44bo$129bo$14bo25bo$6bo68bo$\n143bo41bo$39bo78bo$121bo$99bo75bo2$61bo124bo$2bo185bo$29bo120bo$125bo\n27bo$173b2o$2bo161bo$87bo93bo$12bo$13bo92bo$86bo8bo$41bo8bo$190bo$43bo\n119bo$187bo$170bo$43bo143bo$58bo$91bo$20bo5bo$16bo$61bo73bo$30bo22bo$\n112bo19bo$63bo$171bo8bo$128bo12bo$12bo155bo$o26bo$3bo144bo$174bo21bo$\n133bo21bo$88bo$30bo153bo$122bo52bo$92bo$28bo16bo$10bo44bo$167bo$81bo\n65bo$3bo160bo$124bo2bo$80bo14bo$122bo71bo$53bo51bo$93bo14bo$162bo$9bo\n166bo$16bo171bo$176b2o$34bo126bo$38bo$26bo44bo$44bo33bo$133bo10bo$114b\no75bo$46bo100bo$57bo81bo$130bo32bo$69bo119bo$59bo34bo$98bo$79bo104bo$\n79bo$50bo34bo$35bobo$17bo17bo$162bo14bo$131bo27bo$13bo45bo$77bo27bo$\n120bo59bo$119bo18bo$23bo27bo$88bo59bo$83bo74bo$68bobo$36bo45bo$25bo80b\no$29bo42bo$92bo4bo$140bo10bo$113bo$41bo51bo$17bo121bo$54bo!\n"
+  },
+  {
+    "n": 198,
+    "k": 355,
+    "credit": "Aleksandr Zakharov",
+    "source": "https://github.com/alexzah-droid/no-3-inline-problem/tree/main/records",
+    "method": "Catalogue-seeded asymmetric Tabu search",
+    "date": "2026-12-22",
+    "rle": "x = 198, y = 198\n45bo42bo$141b2o$72bo39bo$78bo77bo$145bo46bo$79bo62bo$86b2o$6bo24bo$\n107bo18bo$63bo58bo$26bo9bo$69bo49bo$73bo77bo$62bo93bo$45bo62bo$33bo81b\no$170bo18bo$46bo108bo$98bo47bo$104bo3bo$134bo24bo$23bo25bo$54bo10bo$\n152bo25bo$5bo119bo$30bo85bo$4bo147bo$52bo79bo$59bo94bo$16bo149bo$42bo\n131bo$13bo83bo$83bo39bo$29bo154bo$41bo89bo$88bo$102bo86bo$49bo65bo$\n133bo5bo$82bo52bo$20bo118bo$165bo$71bo97bo$3bo37bo$17bo$185bo$120bo61b\no$23bo120bo$12bo$162bo15bo$53bo44bo$74bo6bo$52bo119bo$18bo130bo$4bo\n172bo$81bo$bo64bo$bo3bo$92bo90bo$51bo119bo$38bobo$105bo11bo$186bo$127b\no62bo$39bo$20bo156bo$38bo104bo$27bo77bo$34bo$122bo65bo$75bo$157bo$63bo\n133bo$8bo178bo$24bo68bo$129bo$32bo$9bo59bo$196bo$46bo$11bo84bo$144bo3b\no$61bo98bo$25bo141bo$15bo21bo$100bo$100bo92bo$2bo190bo$164bo$95bo96bo$\n171bo$14bo4bo$8bo132bo$125bo$61bo5bo$19bo90bo$119bo$36bo131bo$149bo31b\no$85b2o$113b2o$18bo31bo$31bo131bo$80bo$89bo90bo$132bo5bo$153bo$58bo\n132bo$180bo4bo$28bo$7bo96bo$o34bo$89bo107bo$6bo92bo$99bo$162bo21bo$32b\no141bo$39bo98bo$51bo3bo$103bo84bo$153bo$3bo$130bo59bo$167bo$70bo$106bo\n68bo$12bo178bo$2bo133bo$42bo$94bo29bo$11bo65bo$165bo$172bo$56bo104bo$\n22bo156bo$160bo$9bo62bo$13bo$82bo11bo$159bobo$28bo119bo$16bo90bo$194bo\n$133bo$114bo3bo$22bo172bo$50bo130bo$27bo119bo$118bo$101bo44bo$21bo15bo\n$187bo$55bo117bo$17bo61bo$o13bo$182bo$158bo37bo$30bo97bo$34bo$60bo118b\no$64bo52bo$60bo5bo$84bo$10bo86bo$111bo$68bo89bo$15bo154bo$76bo39bo$\n102bo83bo$25bo131bo$33bo149bo$109bo30bo$67bo79bo$47bo147bo$83bo85bo$\n74bo119bo$21bo25bo$134bo10bo$150bo25bo$40bo24bo$91bo3bo$53bo47bo$44bo\n105bo$10bo18bo$84bo81bo$91bo62bo$43bo132bo$59bo66bo$80bo49bo$163bo9bo$\n77bo58bo$73bo18bo$110bo57bo$112b2o$57bo62bo$7bo18bo$43bo4bo$87bo39bo!\n"
   },
   {
     "n": 200,
