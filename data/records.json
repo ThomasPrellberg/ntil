@@ -819,6 +819,15 @@
     "rle": "x = 104, y = 104\n20bo4bo$32bo35bo$25bo39bo$21b2o$49bo22bo$43bo28bo$68bo16bo$24bo35bo$\n39bo5bo$20bo30bo$90b2o$51bo25bo$10bo36bo$10bo68bo$17bo41bo$44bo17bo$\n30bo50bo$89bo$6bo48bo$38bo23bo$94bo8bo$74bo25bo$16bo83bo$47bo23bo$13bo\n82bo$101bobo$11bo30bo$28bo19bo$70bo5bo$21bo$69bo17bo$4b2o$23bo78bo$28b\no$30bo5bo$bo4bo$40bo28bo$53bo3bo$2bo81bo$95bo$67bo$15bo3bo$77bo$7bo90b\no$14bo73bo$95bo$37bo$80bo10bo$18bo57bo$99bo$37bo$92bobo$9bobo$66bo$4bo\n$27bo57bo$12bo10bo$66bo$8bo$15bo73bo$5bo90bo$26bo$84bo3bo$36bo$8bo$19b\no81bo$46bo3bo$34bo28bo$97bo4bo$67bo5bo$75bo$bo78bo$98b2o$16bo17bo$82bo\n$27bo5bo$55bo19bo$61bo30bo$obo$7bo82bo$32bo23bo$3bo83bo$3bo25bo$o8bo$\n41bo23bo$48bo48bo$14bo$22bo50bo$41bo17bo$44bo41bo$24bo68bo$56bo36bo$\n26bo25bo$12b2o$52bo30bo$58bo5bo$43bo35bo$18bo16bo$31bo28bo$31bo22bo$\n81b2o$38bo39bo$35bo35bo$78bo4bo!\n"
   },
   {
+    "n": 108,
+    "k": 197,
+    "credit": "https://github.com/alexzah-droid/no-3-inline-problem/blob/main/records/n108_k196_c4.rle",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/31",
+    "method": "Community submission",
+    "date": "2026-12-22",
+    "rle": "x = 108, y = 108\n29bo49bo$16bo39bo$45bo21bo$40bo25bo$44bo34bo$84bo14bo$87bo8bo$59bobo$\n5bo32bo$26bo50bo$22bo19bo$6bo12bo$29bo23bo$32bo14bo$15bo5bo$21bo71bo$\n76bo29bo$37bo45bo$43bo22bo$63bo32bo$6bo64bo$92b2o$57bo39bo$5bo20bo$17b\no55bo$33bo26bo$84bo13bo$58bo$o3bo$95bo11bo$9bo40bo$16bo25bo$94bo$82bo$\n24bo$56bo14bo$20bo14bo$90bo$64bo2$2bo101bo$3bo14bo$76bo20bo$38bo50bo$\n19bo83bo$49bo55bo$7bo51bo$2bo91bo$7bo38bo$27bo34bo$22bo54bo$bo33bo$25b\no$95bo$12bo$82bo$72bo33bo$30bo54bo$45bo34bo$61bo38bo$13bo$48bo51bo$58b\no40bo$4bo83bo$18bo50bo$10bo20bo$89bo14bo$3bo101bo2$8bo34bo$17bo$72bo\n14bo$36bo14bo$83bo$25bo$13bo$65bo25bo$57bo40bo$o11bo$103bo3bo$15bo33bo\n$9bo13bo$47bo26bo$34bo55bo$81bo20bo$10bo39bo$14bo59bo$36bo64bo$11bo32b\no$41bo22bo$24bo45bo$bo29bo$14bo71bo$86bo5bo$60bo14bo$54bo23bo$88bo12bo\n$65bo19bo$30bo50bo$69bo32bo$46bobo$11bo8bo$8bo14bo$28bo34bo$41bo25bo$\n40bo21bo$51bo39bo$28bo49bo!\n"
+  },
+  {
     "n": 112,
     "credit": "kiro_conic (rStation)",
     "method": "Quarter-turn plateau search",
