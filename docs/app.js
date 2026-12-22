@@ -445,9 +445,10 @@ refreshBounds();
 document.addEventListener('visibilitychange',refreshBounds);
 setInterval(refreshBounds,3600000);
 
-let worker,checkedEntry,issueText='';
+let worker,checkedEntry,issueText='',attachmentName=null;
 function clearIssue(){
   $('send').hidden=true;$('issue').removeAttribute('href');
+  attachmentName=null;$('downloadSubmission').hidden=true;
   $('copyIssue').textContent='Copy submission';issueText='';
   $('manualCopy').hidden=true;$('manualCopy').value='';
 }
@@ -492,6 +493,9 @@ $('copyIssue').onclick=async()=>{
     $('copyIssue').textContent='Selected';
   }
 };
+$('downloadSubmission').onclick=()=>{
+  if(attachmentName&&checkedEntry)download(attachmentName,checkedEntry.rle);
+};
 // Editing attribution never needs another geometry check. Regenerate both
 // the prefilled URL and the clipboard text from the same verified RLE.
 function prepareIssue(){
@@ -506,17 +510,20 @@ function prepareIssue(){
   if([...credit].length>160||/[\x00-\x1f\x7f-\x9f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]|\x60{3}/.test(credit)){
     result('Please use a single line of plain text for the credit, up to 160 characters.',true);return;
   }
-  const body=(credit?'Credit to: '+credit+'\n\n':'')+'```rle\n'+rle+'```';
-  if(new TextEncoder().encode(body).length>65000){
-    result(lead+'This improvement is too large for a GitHub issue. Follow the large submission instructions below.');return;
+  const {body,filename}=RLE.submission(n,k,rle,credit);
+  if(new TextEncoder().encode(rle).length>8000000){
+    result(lead+'This is over the 8 MB automatic submission limit. Please make a data pull request.');return;
   }
   result(lead+'This improves the catalogue by '+fmt(k-r.k)+' points.');
-  issueText=body;
+  issueText=body;attachmentName=filename;
+  $('downloadSubmission').hidden=!filename;
   const url=new URL(repo+'/issues/new');url.searchParams.set('title','[NTIL] n = '+n);
   url.searchParams.set('body',body);
   const useCopy=url.href.length>1950;
   if(useCopy)url.searchParams.delete('body');
-  $('submitNote').textContent=useCopy?'Copy the submission, open GitHub and paste it into the issue body. Keep the title as supplied.':'Review the prefilled issue on GitHub before submitting it.';
+  $('submitNote').textContent=filename
+    ? 'Download the RLE, open GitHub, '+(useCopy?'paste the copied submission text, ':'')+'then attach the downloaded .txt file to the issue body before submitting. Keep the title as supplied.'
+    : useCopy?'Copy the submission, open GitHub and paste it into the issue body. Keep the title as supplied.':'Review the prefilled issue on GitHub before submitting it.';
   $('issue').href=url.href;$('send').hidden=false;
 }
 $('creditTo').oninput=prepareIssue;

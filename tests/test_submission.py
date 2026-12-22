@@ -1,7 +1,11 @@
+import hashlib
+import io
 import sys
 import unittest
 from pathlib import Path
+from email.message import Message
 from unittest.mock import patch
+from urllib.request import Request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import submission
@@ -49,6 +53,84 @@ class TestIssue(unittest.TestCase):
                 body = 'Credit to: ' + credit + '\n' + self.issue['body']
                 with self.subTest(credit=credit), patch.dict(self.issue, body=body), self.assertRaises(ValueError):
                     self.submit()
+
+    def test_attachment_published_fields(self):
+        data = b'x = 2, y = 2\n2o$2o!\n'
+        url = 'https://github.com/user-attachments/files/123/ntil-2-4.rle.txt'
+        self.issue['body'] = ('Credit to: Example team\n\nFile SHA-256 `' +
+                              hashlib.sha256(data).hexdigest() + '`\n\n[file](' + url + ')')
+        with patch.object(submission, 'download_attachment', return_value=data) as download, \
+             patch.object(submission, 'bound', return_value=3), patch.object(submission, 'verify') as check:
+            out = self.submit()
+            download.assert_called_once_with(url)
+            check.assert_called_once()
+        self.assertEqual((out['n'], out['k'], out['credit']), (2, 4, 'Example team'))
+        self.assertEqual(out['source'], 'https://github.com/example/ntil/issues/8')
+
+    def test_attachment_rejects_arbitrary_or_ambiguous_input(self):
+        valid = '[file](https://github.com/user-attachments/files/123/ntil.txt)'
+        invalid = [
+            '[file](https://example.com/ntil.txt)',
+            '[file](https://github.com.evil.com/user-attachments/files/123/ntil.txt)',
+            '[file](https://github.com/user-attachments/files/123/ntil.zip)',
+            '[file](https://github.com/user-attachments/files/123/../ntil.txt)',
+            valid + '\n' + valid,
+            valid + '\n' + self.issue['body'],
+            valid + '\nFile SHA-256 invalid',
+        ]
+        for body in invalid:
+            with self.subTest(body=body), patch.dict(self.issue, body=body), \
+                    patch.object(submission, 'download_attachment') as download, self.assertRaises(ValueError):
+                self.submit()
+            download.assert_not_called()
+
+    def test_attachment_rejects_wrong_checksum(self):
+        self.issue['body'] = ('[file](https://github.com/user-attachments/files/123/ntil.txt)\n'
+                              'File SHA-256 ' + '0' * 64)
+        with patch.object(submission, 'download_attachment', return_value=b'x = 2, y = 2\n2o$2o!\n'), \
+             patch.object(submission, 'verify') as check, self.assertRaises(ValueError):
+            self.submit()
+        check.assert_not_called()
+
+    def test_attachment_rejects_untrusted_redirects(self):
+        handler = submission.AttachmentRedirect()
+        req = Request('https://github.com/user-attachments/files/123/ntil.txt')
+        for url in ('http://objects.githubusercontent.com/github-production-repository-file-abc/1/2',
+                    'https://objects.githubusercontent.com.evil.com/github-production-repository-file-abc/1/2',
+                    'https://objects.githubusercontent.com:443/github-production-repository-file-abc/1/2',
+                    'https://objects.githubusercontent.com/other-file/1/2',
+                    'https://localhost/ntil.txt'):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                handler.redirect_request(req, None, 302, 'Found', {}, url)
+        good = 'https://objects.githubusercontent.com/github-production-repository-file-abc/1/2?sig=example'
+        self.assertEqual(handler.redirect_request(req, None, 302, 'Found', {}, good).full_url, good)
+
+    def test_attachment_download_limits(self):
+        class Response(io.BytesIO):
+            def __init__(self, data, mime, size=None, encoding=None):
+                super().__init__(data)
+                self.headers = Message()
+                self.headers['Content-Type'] = mime
+                if size is not None:
+                    self.headers['Content-Length'] = str(size)
+                if encoding is not None:
+                    self.headers['Content-Encoding'] = encoding
+        url = 'https://github.com/user-attachments/files/123/ntil.txt'
+        for response in (Response(b'abc', 'text/html'),
+                         Response(b'abc', 'text/plain', 9),
+                         Response(b'abc', 'text/plain', 4),
+                         Response(b'abc', 'text/plain', encoding='gzip'),
+                         Response(b'abcdefghi', 'text/plain')):
+            with self.subTest(response=response), patch.object(submission, 'MAX_ATTACHMENT_BYTES', 8), \
+                    patch.object(submission, 'build_opener') as opener, self.assertRaises(ValueError):
+                opener.return_value.open.return_value = response
+                submission.download_attachment(url)
+        with patch.object(submission, 'build_opener') as opener:
+            opener.return_value.open.return_value = Response(b'abc', 'text/plain', 3)
+            self.assertEqual(submission.download_attachment(url), b'abc')
+        with patch.object(submission, 'build_opener') as opener, self.assertRaises(ValueError):
+            submission.download_attachment('https://evil.com/ntil.txt')
+        opener.assert_not_called()
 
     def test_tie(self):
         with patch.object(submission, 'bound', return_value=4), patch.object(submission, 'verify') as check:
