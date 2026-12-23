@@ -1,14 +1,14 @@
 x = 106, y = 106
-31bo70bo$35bo10bo$15bo66bo$o69bo$46bo16bo$59bo8bo$27bo64bo$41bo44bo$
-53bo22bo$71bo26bo$45bo5bo$22bo63bo$17bo47bo$6bo$81bo7bo$48bo$14bo16bo$
-81bo$22bo74bo$2bo8bo$63bo$38bo2bo$87bo6bo$20bo6bo$14bo2bo$61bo17bo$25b
-o$82bo21bo$68bo21bo$8bo49bo$2bo33bo$89bo$47bo19bo$49bo55bo$9bo90bo$54b
-o49bo$60bo14bo$5bo22bo$32bo51bo$49bo16bo$12bo16bo$84bo13bo$4bo15bo$79b
-o19bo2$36bo58bo$7bo93bo$18bo54bo$90bo$57bo14bo$3bo2$8bo76bo$97bo$10bo$
-30bo71bo$33bo14bo$15bo40bo$32bo54bo$9bo33bo$10bo58bo$80bo$6bo96bo$85bo
-15bo$7bo13bo$76bo16bo$39bo26bo$21bo51bo$77bo22bo$30bo14bo$bo93bo$92bo
-3bo$o55bo$58bo$16bo9bo$55bo13bo$40bo62bo$4bo32bo$bo21bo$74bo5bo$26bo
-17bo$88bo2bo$78bo$11bo6bo$64bo2bo$23bo18bo$33bo60bo$47bo35bo$12bo11bo$
-74bo16bo$57bo20bo$16bo7bo$34bo64bo$40bo47bo$19bo63bo$54bo5bo$34bo24bo$
-29bo22bo$19bo44bo$13bo48bo$37bo$42bo34bo$50bo54bo$39bo3bo$70bo$3bo68bo
-!
+44bo6bo$56bo21bo$33bo26bo$11bo26bo$30bo46bo$37bo5bo$34bo47bo$16bo71bo$
+22bo29bo$69bo15bo$52bo$26bo75bo$63bo$29bo35bo$18bo62bo$31bo33bo$81bo
+16bo$7bo24bo$56bo34bo$20bobo$9bo76bo$42bo30bo$86bo10bo$6bo73bo$14bobo$
+23bo7bo$59bo34bo$bo$4bo52bo$75bo16bo$29bo71bo$80bo9bo$21bo66bo$54bo48b
+o$66bo32bo$48bo15bo$9bo29bo$46bo53bo$102bo$34bo34bo$13bobo$35bo9bo$12b
+o71bo$100bo$105bo$2bo61bo$26bo41bo2$28bo41bo$bo16bo$50bo4bo$33bo71bo$
+95bobo$8bobo$o71bo$50bo4bo$87bo16bo$35bo41bo2$37bo41bo$41bo61bo$o$5bo$
+21bo71bo$60bo9bo$90bobo$36bo34bo$3bo$5bo53bo$66bo29bo$41bo15bo$6bo32bo
+$2bo48bo$17bo66bo$15bo9bo$4bo71bo$13bo16bo$48bo52bo$104bo$11bo34bo$74b
+o7bo$89bobo$25bo73bo$8bo10bo$32bo30bo$19bo76bo$83bobo$14bo34bo$73bo24b
+o$7bo16bo$40bo33bo$24bo62bo$40bo35bo$42bo$3bo75bo$53bo$20bo15bo$53bo
+29bo$17bo71bo$23bo47bo$62bo5bo$28bo46bo$67bo26bo$45bo26bo$27bo21bo$54b
+o6bo!
