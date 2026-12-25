@@ -828,6 +828,15 @@
     "rle": "x = 100, y = 100\n52bo14bo$25bo34bo$56bo8bo$40bo48bo$38bo44bo$50bo22bo$43bo24bo$42bo5bo$\n19bo63bo$14bo47bo$3bo64bo$78bo7bo$24bo20bo$11bo16bo$78bo11bo$19bo35bo$\n4bo3bo$60bo18bo$35bo2bo$84bo6bo$17bo6bo$11bo2bo$58bo17bo$22bo5bo$79bo\n7bo$65bo32bo$5bo56bo$33bo13bo$76bo9bo$44bo19bo$46bo$6bo3bo$o50bo$57bo\n14bo$2bo22bo$29bo51bo$36bo26bo$9bo16bo$81bo13bo$bo15bo$96bo$22bo$33bo\n58bo$2bo90bo$15bo54bo$46bo40bo$54bo14bo$o71bo$32bo59bo$5bo$94bo$7bo59b\no$27bo71bo$30bo14bo$12bo40bo$29bo54bo$6bo90bo$7bo58bo$77bo$3bo$82bo15b\no$4bo13bo$73bo16bo$36bo26bo$18bo51bo$74bo22bo$27bo14bo$48bo50bo$89bo3b\no$53bo$35bo19bo$13bo9bo$52bo13bo$37bo56bo$bo32bo$12bo7bo$71bo5bo$23bo\n17bo$85bo2bo$75bo6bo$8bo6bo$61bo2bo$20bo18bo$91bo3bo$44bo35bo$9bo11bo$\n71bo16bo$54bo20bo$13bo7bo$31bo64bo$37bo47bo$16bo63bo$51bo5bo$31bo24bo$\n26bo22bo$16bo44bo$10bo48bo$34bo8bo$39bo34bo$32bo14bo!\n"
   },
   {
+    "n": 101,
+    "k": 194,
+    "credit": "Jed Burgess-Collins with Claude, ChatGPT and Gemini, extending a 100x100 pattern by the NTIL-CQBS school team",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/325",
+    "method": "Community submission",
+    "date": "2026-12-25",
+    "rle": "x = 101, y = 101\n51bo9bo$33bo23bo$31bo43bo$40bo5bo$25bo57bo$18bo53bo$15bo23bo$32bo5bo$\n10bo44bo$42bo19bo$82bo8bo$56bo20bo$26bo49bo$17bo33bo$32bo32bo$19bo73bo\n$4bo50bo$10bo75bo$76bo17bo$84bo$39bo$28bo44bo$11bo52bo$12bo5bo$2bo66bo\n$43bo51bo$21bo65bo$5bo41bo$54bo23bo$31bo37bo$24bo4bo$70bo26bo$85bo6bo$\n52bo45bo$14bo34bo$22bo18bo$36bo26bo$9bo$o91bo$79bo13bo$50bo45bo$64bo$b\no88bo$11bo62bo$8bo7bo$28bo17bo$54bo41bo$33bo38bo$o12bo$40bo24bo$34bo\n24bo$86bo12bo$27bo38bo$3bo41bo$53bo17bo$83bo7bo$25bo62bo$9bo88bo$35bo$\n3bo45bo$6bo13bo$7bo91bo$90bo$36bo26bo$58bo18bo$50bo34bo$bo45bo$7bo6bo$\n2bo26bo$70bo4bo$30bo37bo$21bo23bo$52bo41bo$12bo65bo$4bo51bo$30bo66bo$\n81bo5bo$35bo52bo$26bo44bo$60bo39bo$15bo$5bo17bo$13bo75bo$44bo50bo$6bo\n73bo$34bo32bo$48bo33bo$23bo49bo$22bo20bo$8bo8bo$37bo19bo$44bo44bo$61bo\n5bo$60bo23bo$27bo53bo$16bo57bo$53bo5bo$24bo43bo$42bo23bo$38bo9bo$20bo!\n"
+  },
+  {
     "n": 104,
     "credit": "kiro_conic (rStation)",
     "method": "Quarter-turn plateau search",
