@@ -1062,6 +1062,15 @@
     "rle": "x = 124, y = 124\n29b2o$36bo49bo$58bo37bo$16bo29bo$42bo74bo$53bo26bo$4bo28bo$11bo57bo$\n66bo17bo$34bo7bo$62bo35bo$64bo51bo$22bo42bo$77bo20bo$83bobo$19bo71bo$\n89bo30bo$35bo5bo$21bo37bo$108bo$41bo20bo$95bo9bo$92bo18bo$66bo$33bo26b\no$10bo2bo$75bo7bo$2bo91bo$21bo16bo$27bo95bo$123bo$22bo50bo$15bo28bo$\n99bo17bo$16bo97bo$56bo49bo$122bo$bo$14bo80bo$8bo36bo$14bo11bo$103bo2bo\n$114bo4bo$5bo63bo$76bo14bo$84bo$13bo106bo$44bo$26bo43bo$55bo4bo$31bo$\n67bo2$48bo69bo$7bo35bo$74bo$51bo36bo$8bo14bo$12bo108bo$11bo93bo$74bo\n24bo$10bo9bo$103bo9bo$24bo24bo$18bo93bo$2bo108bo$100bo14bo$35bo36bo$\n49bo$80bo35bo$5bo69bo2$56bo$92bo$63bo4bo$53bo43bo$79bo$3bo106bo$39bo$\n32bo14bo$54bo63bo$4bo4bo$17bo2bo$97bo11bo$78bo36bo$28bo80bo$122bo$bo$\n17bo49bo$9bo97bo$6bo17bo$79bo28bo$50bo50bo$o$o95bo$85bo16bo$29bo91bo$\n40bo7bo$110bo2bo$63bo26bo$57bo$12bo18bo$18bo9bo$61bo20bo$15bo$64bo37bo\n$82bo5bo$3bo30bo$32bo71bo$38bobo$25bo20bo$58bo42bo$7bo51bo$25bo35bo$\n81bo7bo$39bo17bo$54bo57bo$90bo28bo$43bo26bo$6bo74bo$77bo29bo$27bo37bo$\n37bo49bo$93b2o!\n"
   },
   {
+    "n": 124,
+    "k": 232,
+    "credit": "Jed Burgess-Collins with Claude, ChatGPT and Gemini",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/331",
+    "method": "Community submission",
+    "date": "2026-12-25",
+    "rle": "x = 124, y = 124\n27bo47bo$54bo27bo$46bo27bo$40bo38bo$85bo12bo$30bo29bo$63bo7bo$104bo3bo\n$43bo14bo$31bo80bo$29bo65bo$9bo90bo$71bo25bo$61bo44bo$58bo5bo$7bo70bo$\n29bo25bo$13bo29bo$19bo33bo$7bo97bo$24bo59bo$64bo12bo$27bo22bo$11bo49bo\n$97bo5bo$4bo31bo$12bo11bo$101bo21bo$10bo76bo$107bo5bo$92bo25bo$30bo83b\no2$44bo12bo$57bo10bo$41bo30bo$28bo69bo$37bo48bo$4bo$20bo27bo$56bo63bo$\nbo86bo2$106bo8bo$3bo86bo$15bo$21bo99bo$54bobo$o83bo$2bo$53bo47bo$35bo$\n6bo5bo$73bo31bo$76bo45bo$34bo72bo$76bo6bo$89b2o$109bo5bo$14bo6bo$6bo\n111bo$100bo9bo$13bo9bo$5bo111bo$102bo6bo$8bo5bo$33b2o$40bo6bo$16bo72bo\n$bo45bo$18bo31bo$111bo5bo$88bo$22bo47bo$121bo$39bo83bo$67bobo$2bo99bo$\n108bo$33bo86bo$8bo8bo2$35bo86bo$3bo63bo$75bo27bo$119bo$37bo48bo$25bo\n69bo$51bo30bo$55bo10bo$66bo12bo2$9bo83bo$5bo25bo$10bo5bo$36bo76bo$o21b\no$99bo11bo$87bo31bo$20bo5bo$62bo49bo$73bo22bo$46bo12bo$39bo59bo$18bo\n97bo$70bo33bo$80bo29bo$68bo25bo$45bo70bo$59bo5bo$17bo44bo$26bo25bo$23b\no90bo$28bo65bo$11bo80bo$65bo14bo$15bo3bo$52bo7bo$63bo29bo$25bo12bo$44b\no38bo$49bo27bo$41bo27bo$48bo47bo!\n"
+  },
+  {
     "n": 125,
     "k": 232,
     "credit": "JackYBT (AI-agent search: Gemini, Codex)",
