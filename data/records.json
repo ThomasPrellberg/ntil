@@ -981,6 +981,15 @@
     "rle": "x = 118, y = 118\n48b2o$62bo41bo$78bo4bo$23bo14bo$34bo54bo$37bo48bo$22bo38bo$91bo9bo$47b\no55bo$25bo31bo$53bo30bo$45bo29bo$40bo27bo$48bo4bo$8bo67bo$36bo56bo$7bo\n50bo$22bo64bo$35bo61bo$24bo63bo$18bo11bo$66bo17bo$100bo10bo$86bo27bo$\n15bo82bo$42bo65bo$7bo$54bo6bo$4bo69bo$19bo47bo$17bo79bo$5bo17bo$45bo8b\no$10bo10bo$2bo110bo$36bo62bo$82bo19bo$57bo54bo$71bo42bo$2bo$105bo$14bo\n101bo$11bo80bo$28bo17bo$47bo18bo$85bo20bo$38bo35bo$73bo35bo$104bo12bo$\n12bo104bo$29bo22bo$21bo22bo$67bo$107bo$85bo4bo$bo$6bo20bo$80bo27bo$\n101bo$16bo$9bo27bo$90bo20bo$116bo$27bo4bo$10bo$50bo$73bo22bo$65bo22bo$\no104bo$o12bo$8bo35bo$43bo35bo$11bo20bo$51bo18bo$71bo17bo$25bo80bo$bo\n101bo$12bo$115bo$3bo42bo$5bo54bo$15bo19bo$18bo62bo$4bo110bo$96bo10bo$\n63bo8bo$94bo17bo$20bo79bo$50bo47bo$43bo69bo$56bo6bo$110bo$9bo65bo$19bo\n82bo$3bo27bo$6bo10bo$33bo17bo$87bo11bo$29bo63bo$20bo61bo$30bo64bo$59bo\n50bo$24bo56bo$41bo67bo$64bo4bo$49bo27bo$42bo29bo$33bo30bo$60bo31bo$14b\no55bo$16bo9bo$56bo38bo$31bo48bo$28bo54bo$79bo14bo$34bo4bo$13bo41bo$68b\n2o!\n"
   },
   {
+    "n": 119,
+    "k": 224,
+    "credit": "Jed Burgess-Collins with Claude, ChatGPT and Gemini",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/329",
+    "method": "Community submission",
+    "date": "2026-12-25",
+    "rle": "x = 119, y = 119\n60bo9bo$27bo25bo$70bo5bo$64b2o$34bo24bo$63bo38bo$26bo14bo$47bo44bo$36b\no41bo$23bo13bo$73bobo$13bo20bo$83bo16bo$52bo54bo$16bo79bo$30bo30bo$5bo\n98bo$32bo50bo$12bo34bo$55bo10bo$79bo15bo$45bo31bo$14bo54bo$20bo88bo$\n25bo64bo$86bo7bo$7bo104bo$87bo29bo$24bo11bo$46bo21bo$75bo27bo$27bo30bo\n$25bo75bo$76bobo$107bo6bo$12bo4bo$90bo19bo$68bo40bo$39bo$20bo59bo$8bo\n24bo$21bo90bo$2bo30bo$10bo19bo$44bo29bo$10bo86bo$89bo$100bo10bo$obo$\n22bo$29bo7bo$61bo$19bo85bo$3bo113bo$3bo$5bo93bo2$15bo35bo$o86bo$4bo\n109bo$31bo86bo$67bo35bo2$19bo93bo$115bo$bo113bo$13bo85bo$57bo$81bo7bo$\n96bo$116bobo$7bo10bo$29bo$21bo86bo$44bo29bo$88bo19bo$85bo30bo$6bo90bo$\n85bo24bo$38bo59bo$79bo$9bo40bo$8bo19bo$101bo4bo$4bo6bo$40bobo$17bo75bo\n$60bo30bo$15bo27bo$50bo21bo$82bo11bo$bo29bo$6bo104bo$24bo7bo$28bo64bo$\n9bo88bo$49bo54bo$41bo31bo$23bo15bo$52bo10bo$71bo34bo$35bo50bo$14bo98bo\n$57bo30bo$22bo79bo$11bo54bo$18bo16bo$84bo20bo$43bobo$81bo13bo$40bo41bo\n$26bo44bo$77bo14bo$16bo38bo$59bo24bo$53b2o$42bo5bo$65bo25bo$48bo9bo!\n"
+  },
+  {
     "n": 120,
     "credit": "kiro_conic (rStation)",
     "method": "Quarter-turn plateau search",
