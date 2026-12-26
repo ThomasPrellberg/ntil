@@ -684,6 +684,15 @@
     "rle": "x = 76, y = 76\n33bo2bo$26bo19bo$27bo15bo$11bo24bo$15bo38bo$50bo5bo$13bo11bo$20bo24bo$\n18bo47bo$8bo49bo$28bo15bo$38bo33bo$41bo17bo$59bo9bo$30bo20bo$57bo13bo$\n12b2o$9bo9bo$15bo51bo$5bo52bo$51bo16bo$4bo43bo$23bo14bo$34bo18bo$14bo\n5bo$5bo63bo$32bo41bo$21bo51bo$42bo22bo$bo29bo$7bo53bo$10bo35bo$2bo46bo\n$28bo46bo$12bo39bo$35bo4bo$72bo2bo$11bo10bo$53bo10bo$o2bo$35bo4bo$23bo\n39bo$o46bo$26bo46bo$29bo35bo$14bo53bo$44bo29bo$10bo22bo$2bo51bo$bo41bo\n$6bo63bo$55bo5bo$22bo18bo$37bo14bo$27bo43bo$7bo16bo$17bo52bo$8bo51bo$\n56bo9bo$62b2o$4bo13bo$24bo20bo$6bo9bo$16bo17bo$3bo33bo$31bo15bo$17bo\n49bo$9bo47bo$30bo24bo$50bo11bo$19bo5bo$21bo38bo$39bo24bo$32bo15bo$29bo\n19bo$39bo2bo!\n"
   },
   {
+    "n": 77,
+    "k": 154,
+    "credit": "Samridh",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/591",
+    "method": "Community submission",
+    "date": "2026-12-26",
+    "rle": "x = 77, y = 77\n7bo44bo$30bo30bo$37bo3bo$25bo3bo$19bo24bo$36bo19bo$11bo4bo$50bo25bo$\n26b2o$55b2o$33bo10bo$64bo5bo$11bo29bo$14bo7bo$34bo28bo$bo56bo$34bo35bo\n$19bo5bo$15bo29bo$59bo12bo$5bo3bo$9bo38bo$38bo24bo$23bo24bo$o26bo$59bo\n13bo$7bo60bo$52bo15bo$21bobo$33bo39bo$40bo34bo$18bo18bo$4bo5bo$47bo18b\no$60bobo$2bo9bo$30bo40bo$45bo28bo$22bo31bo$2bo28bo$5bo40bo$64bo9bo$14b\nobo$10bo18bo$66bo5bo$39bo18bo$bo34bo$3bo39bo$53bobo$8bo15bo$8bo60bo$3b\no13bo$49bo26bo$28bo24bo$13bo24bo$28bo38bo$67bo3bo$4bo12bo$31bo29bo$51b\no5bo$6bo35bo$18bo56bo$13bo28bo$54bo7bo$35bo29bo$6bo5bo$32bo10bo$20b2o$\n49b2o$o25bo$60bo4bo$20bo19bo$32bo24bo$47bo3bo$35bo3bo$15bo30bo$24bo44b\no!\n"
+  },
+  {
     "n": 78,
     "credit": "Thomas Prellberg",
     "source": "https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html#03",
