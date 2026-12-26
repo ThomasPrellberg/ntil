@@ -67,6 +67,7 @@ jobs:
             c++ -O3 -std=c++17 -pthread tools/verify.cpp -o verify
             python3 tools/submission.py
             if git diff --quiet -- data/records.json; then
+              echo 'accepted=no' >> "$GITHUB_OUTPUT"
               exit 0
             fi
             python3 tools/catalogue.py build
@@ -134,3 +135,39 @@ jobs:
       - name: Deploy GitHub Pages
         id: pages
         uses: actions/deploy-pages@v4
+
+  close-submission:
+    needs: [submit, build, deploy]
+    # No improvement skips Pages. A new record must reach the live catalogue first.
+    if: >-
+      !cancelled() && github.event_name == 'issues' &&
+      needs.submit.result == 'success' &&
+      ((needs.submit.outputs.accepted == 'no' &&
+        needs.build.result == 'skipped' && needs.deploy.result == 'skipped') ||
+       (needs.submit.outputs.accepted == 'yes' &&
+        needs.build.result == 'success' && needs.deploy.result == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      issues: write
+    steps:
+      - name: Close the processed version of the submission
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          submitted = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["issue"]
+          endpoint = f'repos/{os.environ["GITHUB_REPOSITORY"]}/issues/{submitted["number"]}'
+          current = json.loads(subprocess.check_output(["gh", "api", endpoint]))
+          if current["state"] != "open" or "pull_request" in current:
+              print("Issue already closed or not a submission.")
+          elif any(current.get(k) != submitted.get(k) for k in ("title", "body")):
+              print("Submission edited since this run started. Leaving it to the newer run.")
+          else:
+              subprocess.run(["gh", "api", "--silent", "--method", "PATCH", endpoint,
+                              "-f", "state=closed", "-f", "state_reason=completed"], check=True)
