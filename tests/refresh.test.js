@@ -7,10 +7,11 @@ const { runInNewContext } = require('node:vm');
 const read = file => readFileSync(__dirname + '/../docs/' + file, 'utf8');
 require('../docs/rle.js');
 
-// Only the parts of the DOM used for the table, details and updates.
+// Only the parts of the DOM used for the table, details, plot and updates.
 function element() {
   return {
-    children: [], dataset: {}, setAttribute() {}, insertAdjacentHTML() {}, getBoundingClientRect: () => ({ top: 60 }),
+    children: [], dataset: {}, setAttribute(name, value) { this[name] = String(value); },
+    focus() {}, insertAdjacentHTML() {}, getBoundingClientRect: () => ({ top: 60 }),
     append(...nodes) { this.children.push(...nodes); },
     replaceChildren(...nodes) { this.children = nodes; },
     insertRow() { const row = element(); this.append(row); return row; },
@@ -29,9 +30,8 @@ function release(last) {
   return { body, revision, updates };
 }
 
-test('an open grid follows a verified release from padding to a direct record', async () => {
-  const old = release(78), next = release(80);
-  let live = old, served = old, now = Date.now(), tick;
+async function openGrid(initial) {
+  let live = initial, served = initial, now = Date.now(), tick;
   const nodes = {}, el = id => nodes[id] ??= element();
   const requests = [];
   const app = {
@@ -44,7 +44,9 @@ test('an open grid follows a verified release from padding to a direct record', 
     HJSW: require('../docs/hjsw.js'), RLE, TextDecoder, AbortSignal, crypto: webcrypto,
     async fetch(url) {
       requests.push(url);
-      if (url.startsWith('live.json?')) return Response.json({ revision: live.revision, updates: live.updates });
+      if (url.startsWith('live.json?')) return Response.json({
+        revision: live.revision, updates: live.updates, history: live.history
+      });
       if (url === 'catalogue.json?v=' + live.revision) return new Response(served.body);
       return new Response(read(url.split('?')[0]));
     }
@@ -54,29 +56,123 @@ test('an open grid follows a verified release from padding to a direct record', 
   // The first feed render follows the asynchronous digest check and board fetch.
   await new Promise((resolve, reject) => {
     const feed = el('updates');
-    feed.replaceChildren = (...children) => { feed.children = children; resolve(); };
+    feed.replaceChildren = (...children) => {
+      feed.children = children;
+      children.forEach((row, i) => Object.assign(row, { offsetTop: i * 60, offsetHeight: 60 }));
+      resolve();
+    };
     app.console = { warn: reject, error: reject };
     runInNewContext(read('app.js'), app);
   });
-  const minute = async () => { now += 61000; await tick(); };
+  const minute = async (feed = live, files = feed) => {
+    live = feed; served = files; now += 61000; await tick();
+  };
+  return { app, el, minute, requests };
+}
+
+test('an open grid follows a verified release from padding to a direct record', async () => {
+  const old = release(78), next = release(80);
+  const { app, el, minute, requests } = await openGrid(old);
   const row = () => el('rows').querySelector('.active').children.slice(1).map(cell => cell.textContent);
   assert.deepEqual(row(), ['156', '1.9500', 'Padded from 78']);
   assert.equal(RLE.parse(el('code').value).points.length, 156);
   await minute();
   assert.equal(requests.filter(u => u.startsWith('catalogue.json')).length, 1);
 
-  live = next; // The update list is fresh but an edge still serves the previous catalogue.
-  await minute();
+  await minute(next, old); // The feed is fresh but an edge still serves the previous catalogue.
   assert.equal(row()[0], '156');
   const latest = () => el('updates').children[0].children[0].children[1].textContent;
   assert.equal(latest(), 'Thomas Prellberg');
 
-  served = next;
-  await minute();
+  await minute(next);
   assert.deepEqual(row(), ['160', '2.0000', 'Harrison Green']);
   assert.equal(el('credit').children[0].textContent, 'Harrison Green');
   assert.equal(latest(), 'Harrison Green');
   assert.equal(el('code').value, read('boards/80.rle'));
   assert.equal(app.location.hash, '#n=80');
   assert.ok(requests.includes('boards/80.rle?k=160&v=' + next.revision));
+});
+
+test('a live refresh shows the full history, with a fallback for three-entry feeds', async () => {
+  const data = release(80);
+  const history = [80, 78, 76, 74, 72].map(n => ({ ...data.updates[0], n, k: 2 * n }));
+  const preview = { ...data, updates: history.slice(0, 3) };
+  const { el, minute, requests } = await openGrid(preview);
+  const links = () => el('updates').children.map(row => row.children[0].children[0].href);
+  assert.deepEqual(links(), ['#n=80', '#n=78', '#n=76']);
+  await minute({ ...preview, history });
+  assert.deepEqual(links(), history.map(r => '#n=' + r.n));
+  // The reader is ten pixels into the second entry when another arrives.
+  el('updates').scrollTop = 70;
+  const newer = [{ ...history[0], n: 82, k: 164 }, ...history];
+  await minute({ ...data, updates: newer.slice(0, 3), history: newer });
+  assert.equal(el('updates').scrollTop, 130);
+  assert.equal(requests.filter(u => u.startsWith('catalogue.json')).length, 1);
+});
+
+test('linear plot boundaries survive a new catalogue revision', async () => {
+  const { el, minute } = await openGrid(release(78));
+  const graph = el('graph');
+  graph.clientWidth = 560;
+  graph.clientHeight = 240;
+  let markerX;
+  graph.getContext = () => ({
+    scale() {}, beginPath() {}, fill() {}, fillText() {}, moveTo() {}, lineTo() {},
+    stroke() {}, closePath() {}, setLineDash() {}, arc(x) { markerX = x; },
+    measureText: text => ({ width: text.length * 7 }),
+    createLinearGradient: () => ({ addColorStop() {} })
+  });
+  el('scaleLog').checked = true;
+  el('rangeMin').value = '75';
+  el('rangeMax').value = '200';
+  el('rangeForm').onsubmit({ preventDefault() {} });
+  const logX = markerX;
+  el('scaleLinear').checked = true;
+  el('scaleLog').checked = false;
+  el('scaleLinear').onchange();
+  const linearX = markerX;
+  assert.ok(linearX < logX);
+  const range = () => [graph['aria-valuemin'], graph['aria-valuemax'], graph['aria-valuenow']];
+  assert.deepEqual(range(), ['75', '200', '80']);
+  await minute(release(80));
+  assert.deepEqual(range(), ['75', '200', '80']);
+  assert.equal(markerX, linearX);
+  assert.equal(el('scaleLinear').checked, true);
+  assert.equal(el('k').textContent, '160');
+  el('resetRange').onclick();
+  assert.deepEqual(range(), ['2', '64000', '80']);
+  assert.equal(el('scaleLog').checked, true);
+});
+
+test('plot bounds must be increasing whole numbers from 1 through 64,000', async () => {
+  const { el } = await openGrid(release(80));
+  const apply = (min, max) => {
+    el('rangeMin').value = min;
+    el('rangeMax').value = max;
+    el('rangeForm').onsubmit({ preventDefault() {} });
+    return el('rangeError').hidden;
+  };
+  for (const [min, max] of [['0', '100'], ['70.5', '80'], ['80', '80'], ['90', '80'], ['2', '64,001']]) {
+    assert.equal(apply(min, max), false);
+  }
+  assert.equal(apply('1', '64,000'), true);
+});
+
+test('both endpoint labels fit on narrow and wide plots, including adjacent sizes', async () => {
+  const { app } = await openGrid(release(80));
+  const width = n => n.toLocaleString('en-GB').length * 7;
+  for (const [min, max] of [[1, 2], [75, 200], [2, 64000], [813, 15000], [63998, 63999]]) {
+    for (const log of [true, false]) for (const span of [220, 650]) {
+      const f = log ? Math.log : n => n;
+      const x = n => span * (f(n) - f(min)) / (f(max) - f(min));
+      const ticks = app.gridTicks(min, max, log, x, width);
+      assert.equal(ticks[0], min);
+      assert.equal(ticks.at(-1), max);
+      if (max - min > 1) assert.ok(ticks.length > 2);
+      for (let i = 1; i < ticks.length; i++) {
+        const [a, b] = [ticks[i - 1], ticks[i]];
+        assert.ok(Number.isInteger(b) && x(b) - x(a) >= (width(a) + width(b)) / 2 + 12);
+      }
+    }
+  }
 });

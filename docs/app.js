@@ -102,16 +102,82 @@ function scale(canvas){
   g.scale(ratio,ratio);
   return {w,h,g};
 }
+// Plot bounds are independent of the larger range supported by grid lookup.
+const plotLimit=64000;
+const chartRange={min:2,max:plotLimit,log:true};
+function clearRangeError(){
+  $('rangeError').hidden=true;
+  for(const id of ['rangeMin','rangeMax'])$(id).setAttribute('aria-invalid','false');
+}
+function rangeError(id,message){
+  $(id).setAttribute('aria-invalid','true');
+  $('rangeError').textContent=message;
+  $('rangeError').hidden=false;
+  $(id).focus();
+}
+function showRange(){
+  $('rangeMin').value=fmt(chartRange.min);
+  $('rangeMax').value=fmt(chartRange.max);
+  clearRangeError();
+}
+function applyRange(min,max){
+  chartRange.min=min;
+  chartRange.max=max;
+  showRange();
+  if(selected&&(selected.n<min||selected.n>max))select(Math.max(min,Math.min(max,selected.n)));
+  else hideTip();
+}
+for(const id of ['rangeMin','rangeMax'])$(id).oninput=clearRangeError;
+$('rangeForm').onsubmit=e=>{
+  e.preventDefault();
+  clearRangeError();
+  const limits=[];
+  for(const id of ['rangeMin','rangeMax']){
+    const raw=$(id).value.trim();
+    const n=Number(raw.replace(/[, ]/g,''));
+    if(!/^(?:\d+|\d{1,3}[, ]\d{3})$/.test(raw)||n<1||n>plotLimit)
+      return rangeError(id,'Enter a whole number from 1 to '+fmt(plotLimit)+'.');
+    limits.push(n);
+  }
+  const [min,max]=limits;
+  if(min>=max)return rangeError('rangeMax','The upper limit must be greater than the lower limit.');
+  applyRange(min,max);
+};
+for(const id of ['scaleLinear','scaleLog'])$(id).onchange=()=>{
+  chartRange.log=id==='scaleLog';
+  hideTip();
+};
+$('resetRange').onclick=()=>{
+  $('scaleLog').checked=true;
+  chartRange.log=true;
+  applyRange(2,plotLimit);
+};
+// Both end labels are mandatory. Use powers of ten and their subdivisions
+// over many decades, and evenly spaced integers for narrower windows.
+function gridTicks(min,max,log,x,width){
+  const ticks=[min,max];
+  const add=n=>{
+    if(n>min&&n<max&&ticks.every(t=>Math.abs(x(n)-x(t))>=(width(n)+width(t))/2+12))
+      ticks.push(n);
+  };
+  if(log&&max/min>=8){
+    for(const m of [1,2,5])for(let n=m;n<max;n*=10)add(n);
+  }else{
+    const count=Math.max(2,(x(max)-x(min))/Math.max(45,width(max)+18));
+    const raw=Math.max(1,(max-min)/count);
+    const unit=10**Math.floor(Math.log10(raw));
+    const stride=[1,2,5,10].find(m=>m*unit>=raw)*unit;
+    for(let n=Math.ceil(min/stride)*stride;n<max;n+=stride)add(n);
+  }
+  return ticks.sort((a,b)=>a-b);
+}
 // From each interval of constant point count sample both ends. For dense
 // ranges keep the minimum and maximum in each half-pixel of the display.
 function drawChart(){
   if(!records)return;
   const {g,w,h}=scale($('graph'));
   if(!w)return;
-  const mode=$('range').value;
-  const log=mode==='all'||mode==='large';
-  const min=mode==='near'?75:mode==='large'?200:mode==='small'?1:2;
-  const max=log?Math.max(maxN,selected?.n||0,201):200;
+  const {min,max,log}=chartRange;
   const left=36,right=w-22,top=13,bottom=h-27;
   const f=x=>log?Math.log(x):x,base=f(min),span=f(max)-base;
   const x=n=>left+(right-left)*(f(n)-base)/span;
@@ -147,14 +213,12 @@ function drawChart(){
     if(!i||Math.abs(t-1.5)<.00001)continue;
     g.strokeStyle='#e0e6f0';g.beginPath();g.moveTo(left,yy);g.lineTo(right,yy);g.stroke();
   }
-  const ticks=log?[min,5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000,500000,max]:
-    mode==='small'?[1,25,50,75,100,125,150,175,200]:[75,90,100,110,120,130,140,150,160,170,180,190,200];
-  let lastTick=-99;
+  const label=t=>t>=1000&&t%1000===0?t/1000+'k':fmt(t);
+  const ticks=gridTicks(min,max,log,x,n=>g.measureText(label(n)).width);
   for(const t of ticks){
-    if(t<min||t>max||x(t)-lastTick<29||t!==max&&right-x(t)<36)continue;
     const xx=Math.round(x(t))+.5;
-    g.fillStyle='#586780';g.textAlign='center';g.fillText(t>=1000&&!(t%1000)?t/1000+'k':fmt(t),xx,bottom+17);
-    g.strokeStyle='#eff2f7';g.beginPath();g.moveTo(xx,top+.5);g.lineTo(xx,bottom);g.stroke();lastTick=x(t);
+    g.fillStyle='#586780';g.textAlign='center';g.fillText(label(t),xx,bottom+17);
+    g.strokeStyle='#eff2f7';g.beginPath();g.moveTo(xx,top+.5);g.lineTo(xx,bottom);g.stroke();
   }
   g.beginPath();
   for(const [xx,lo,hi] of data){g.lineTo(xx,y(hi));if(lo!==hi)g.lineTo(xx,y(lo))}
@@ -204,8 +268,8 @@ function drawChart(){
   }
   const canvas=$('graph');
   canvas.setAttribute('aria-valuemin',min);canvas.setAttribute('aria-valuemax',max);
-  canvas.setAttribute('aria-valuenow',selected.n);
-  canvas.setAttribute('aria-valuetext','Grid '+selected.n+', '+selected.k+' points');
+  canvas.setAttribute('aria-valuenow',Math.min(max,Math.max(min,selected.n)));
+  canvas.setAttribute('aria-valuetext',selected.n>max?'Selection outside plot. Right endpoint '+fmt(max):'Grid '+selected.n+', '+selected.k+' points');
   plot={x,y,at,min,max,w,h,visible};
 }
 function onGraph(event){
@@ -237,11 +301,6 @@ $('graph').onkeydown=e=>{
   const target={ArrowLeft:n-delta,ArrowRight:n+delta,ArrowUp:n+delta,ArrowDown:n-delta,Home:plot.min,End:plot.max}[e.key];
   if(target!==undefined){e.preventDefault();select(Math.min(plot.max,Math.max(plot.min,target)))}
 };
-$('range').onchange=()=>{
-  hideTip();
-  if(selected.n<plot.min||selected.n>plot.max)select($('range').value==='large'?1000:100);
-};
-
 const showBoard=createBoardViewer(scale);
 function sourceName(r){
   if(r.hjsw)return 'HJSW · p = '+fmt(r.p);
@@ -325,8 +384,15 @@ async function select(n){
   if(!n)return;
   const r=selected=record(n);
   if(location.hash!=='#n='+n)history.replaceState(null,'','#n='+n);
-  if(n===1)$('range').value='small';
-  else if(plot&&(n<plot.min||n>plot.max))$('range').value='all';
+  // A table or history link may select a grid outside a custom window.
+  // Extend only the necessary endpoint, keeping the chosen axis scale.
+  if(n<=plotLimit&&(n<chartRange.min||n>chartRange.max)){
+    chartRange.min=Math.min(chartRange.min,n);
+    chartRange.max=Math.max(chartRange.max,n);
+    showRange();
+  }
+  $('outsidePlot').hidden=n<=plotLimit;
+  if(n>plotLimit)$('outsidePlot').textContent='Grid '+fmt(n)+' is above the plot limit of '+fmt(plotLimit)+'.';
   points=[];code='';$('code').value='';$('copyStatus').textContent='';
   $('boardTitle').textContent=fmt(n)+' × '+fmt(n);
   $('boardCount').textContent=fmt(r.k)+(r.k===1?' point':' points');
@@ -416,14 +482,30 @@ async function refreshCatalogue(){
   try{
     const res=await fetch('live.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout?.(10000)});
     if(!res.ok)throw Error('Update check unavailable');
-    const {revision:version,updates}=await res.json();
+    const {revision:version,updates,history}=await res.json();
     if(!/^[a-f0-9]{64}$/.test(version)||!Array.isArray(updates))throw Error('Invalid update data');
     if(version!==revision)await loadCatalogue(version);
     else if(selected?.failed)await select(selected.n);
-    const next=JSON.stringify(updates);
+    const items=Array.isArray(history)?history:updates;
+    const next=JSON.stringify(items);
     if(next!==feed){
-      $('updates').replaceChildren(...updates.slice(0,3).map(updateRow));
-      $('latest').hidden=!updates.length;
+      const list=$('updates');
+      // Keep the update being read in place when new entries arrive.
+      const anchor=list.scrollTop>0&&Array.from(list.children).find(
+        li=>li.offsetTop+li.offsetHeight>list.scrollTop);
+      const offset=anchor?anchor.offsetTop-list.scrollTop:0;
+      const rows=items.map(item=>{
+        const li=updateRow(item);
+        li.dataset.key=JSON.stringify(item);
+        return li;
+      });
+      list.replaceChildren(...rows);
+      if(anchor){
+        const match=rows.find(li=>li.dataset.key===anchor.dataset.key);
+        if(match)list.scrollTop=match.offsetTop-offset;
+      }
+      $('updateCount').textContent=items.length>3?items.length+' entries · ':'';
+      $('latest').hidden=!items.length;
       feed=next;
     }
   }catch(err){

@@ -8,11 +8,13 @@ The catalogue records the best verified examples contributed here. It makes no c
 
 When a larger configuration replaces an earlier one on the same grid, the earlier example can still give a better crop on a smaller grid. The catalogue keeps these bounds and links to the original RLE.
 
-The page checks for new records once a minute while visible and when you return to the tab. It keeps your grid selected. The three latest updates and the SHA-256 digest of the matching catalogue travel together in `live.json`. The browser only downloads the full table again when the digest changes.
+Choose **Linear** or **Log** to change the grid size axis without changing its range. Enter a lower and upper limit from 1 to 64,000 and press **Apply** or Enter. **Reset** restores the logarithmic view from 2 to 64,000. The table still accepts grid sizes up to 1,000,000.
 
 Click the board to enlarge it. Click, scroll or pinch to zoom, drag to pan and choose **Fit** to reset the view. Keyboard controls are +, −, the arrow keys and Home. The viewer redraws from the original coordinates at each magnification. RLE and coordinate downloads always contain the full configuration.
 
-**Latest updates** shows the last three catalogue additions or changes to the asymptotic bounds. Each timestamp gives the time of the commit on main in UK time. A routine check with unchanged bounds leaves the list alone. The website generates the list from Git history at deployment.
+Scroll through **Latest updates** to see the 50 most recent catalogue additions and changes to the asymptotic bounds. Select a grid to see its current best configuration. Each timestamp gives the time of the commit on main in UK time. A routine check with unchanged bounds leaves the list alone.
+
+The page checks for updates once a minute while visible and when you return to the tab. It keeps your grid selected. The website generates the history from Git at deployment and publishes it in `live.json` alongside a three-entry preview and the SHA-256 digest of the matching catalogue. The browser only downloads the full table again when the digest changes.
 
 ## The 3/2 benchmark
 

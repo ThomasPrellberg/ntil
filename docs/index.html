@@ -6,12 +6,12 @@
 <meta name="referrer" content="no-referrer">
 <title>No three in line · Configuration catalogue</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script defer src="rle.js?v=2"></script>
 <script defer src="hjsw.js"></script>
 <script defer src="viewer.js"></script>
 <script defer src="tao.js?v=2"></script>
-<script defer src="app.js?v=7"></script>
+<script defer src="app.js?v=8"></script>
 </head>
 <body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -37,7 +37,21 @@
 <div id="load" role="status">Loading verified configurations…</div>
 <div class="layout" id="layout" hidden>
 <div class="plot panel">
-<div class="panelhead"><h2>Density <i>D(n) / n</i></h2><select id="range" aria-label="Chart range"><option value="all">Full range · log scale</option><option value="small">1 – 200</option><option value="near">75 – 200</option><option value="large">200 and up · log scale</option></select></div>
+<div class="panelhead plotHead">
+  <h2>Density <i>D(n) / n</i></h2>
+  <div class="scales" role="radiogroup" aria-label="Grid size axis">
+    <label><input type="radio" name="scale" id="scaleLinear"><span>Linear</span></label>
+    <label><input type="radio" name="scale" id="scaleLog" checked><span>Log</span></label>
+  </div>
+  <form id="rangeForm" aria-label="Grid size range">
+    <label>From <input type="text" inputmode="numeric" autocomplete="off" id="rangeMin" value="2" aria-label="Minimum grid size" aria-describedby="rangeError"></label>
+    <label>to <input type="text" inputmode="numeric" autocomplete="off" id="rangeMax" value="64,000" aria-label="Maximum grid size" aria-describedby="rangeError"></label>
+    <button type="submit">Apply</button>
+    <button type="button" class="link" id="resetRange" title="Restore the log scale from 2 to 64,000">Reset</button>
+  </form>
+</div>
+<p id="rangeError" role="alert" hidden></p>
+<p id="outsidePlot" hidden></p>
 <div class="chart" id="chart"><canvas id="graph" tabindex="0" role="slider" aria-label="Grid size on the density plot. Use the arrow keys to change the selected size."></canvas><div class="tooltip" id="tip" hidden></div></div>
 <div class="legend"><span><b class="dot"></b>Direct</span><span><b class="stroke"></b>Crop or padding</span><span id="hjswKey"><b class="stroke hjsw"></b><button id="hjswInfo" class="link" aria-label="About the HJSW construction">HJSW</button></span><span><b class="dot accent"></b>Selected</span><span class="axis">Grid size <i>n</i></span></div>
 <div class="legend references">
@@ -61,8 +75,8 @@
 <details id="inspect"><summary>View RLE</summary><textarea id="code" rows="5" spellcheck="false" readonly aria-label="RLE for selected configuration"></textarea></details>
 </aside>
 <section class="latest panel" id="latest" aria-labelledby="latestTitle" hidden>
-<div class="panelhead"><h2 id="latestTitle">Latest updates</h2><small>UK time</small></div>
-<ol id="updates"></ol>
+<div class="panelhead"><h2 id="latestTitle">Latest updates</h2><small><span id="updateCount"></span>UK time</small></div>
+<ol id="updates" tabindex="0" aria-labelledby="latestTitle"></ol>
 </section>
 </div>
 <section class="catalogue panel" aria-labelledby="tableTitle">
@@ -80,7 +94,7 @@
 <h2>About the catalogue</h2>
 <p>Let <i>D(n)</i> be the largest number of points on an <i>n</i> × <i>n</i> integer grid with no three collinear. At most two points can lie in each row. A configuration of <i>2n</i> points therefore settles that grid size.</p>
 <p>The creation of this catalogue was inspired by the work of two middle school students, Xuanyi Liu and Shixu Liu, from Chongqing Bashu Secondary School, China, and the subsequent correspondence with their mathematics teacher, Dewei Li.</p>
-<h3>Reading the plot</h3><p>The dots give the best direct configurations held here. The pale line adds the bounds obtained by taking any of the four corner squares of a larger example, or by placing a smaller example on a larger grid. A dip may simply mean that nobody has submitted a configuration for that size. The heights are lower bounds on <i>D(n) / n</i>. The first view starts at <i>n</i> = 2. The grid of side 1 has just one point.</p>
+<h3>Reading the plot</h3><p>The dots give the best direct configurations held here. The pale line adds the bounds obtained by taking any of the four corner squares of a larger example, or by placing a smaller example on a larger grid. A dip may simply mean that nobody has submitted a configuration for that size. The heights are lower bounds on <i>D(n) / n</i>. Choose Linear or Log for the grid size axis. Enter two sizes from 1 to 64,000 and press Apply. Reset restores the logarithmic view from 2 to 64,000. The grid of side 1 has just one point.</p>
 <p>The grey dashed lines mark the historical benchmark 1.5 and the row bound 2.0. The purple dashes show where the bounds from <a href="https://teorth.github.io/optimizationproblems/constants/98a.html">Terry Tao’s catalogue</a> fall between them. These concern <i>C</i><sub>98</sub> = lim inf <i>D(n) / n</i> as <i>n</i> tends to infinity. Individual grid sizes can fall outside this interval. An asterisk marks a bound awaiting verification in that catalogue. <span id="checkInfo"></span></p>
 <p>Choose a point on the graph or enter a grid size up to 1,000,000. Select the board to enlarge it. Click, scroll or pinch to zoom, drag to pan and choose Fit to see the whole grid. On a keyboard use + and −, the arrow keys and Home. On large grids the marks overlap until you zoom in. Downloads always contain the full configuration.</p>
 <p>The rotation field records the smallest nontrivial rotation that preserves the displayed set.</p>
