@@ -882,6 +882,15 @@
     "rle": "x = 100, y = 100\n52bo14bo$25bo34bo$56bo8bo$40bo48bo$38bo44bo$50bo22bo$43bo24bo$42bo5bo$\n19bo63bo$14bo47bo$3bo64bo$78bo7bo$24bo20bo$11bo16bo$78bo11bo$19bo35bo$\n4bo3bo$60bo18bo$35bo2bo$84bo6bo$17bo6bo$11bo2bo$58bo17bo$22bo5bo$79bo\n7bo$65bo32bo$5bo56bo$33bo13bo$76bo9bo$44bo19bo$46bo$6bo3bo$o50bo$57bo\n14bo$2bo22bo$29bo51bo$36bo26bo$9bo16bo$81bo13bo$bo15bo$96bo$22bo$33bo\n58bo$2bo90bo$15bo54bo$46bo40bo$54bo14bo$o71bo$32bo59bo$5bo$94bo$7bo59b\no$27bo71bo$30bo14bo$12bo40bo$29bo54bo$6bo90bo$7bo58bo$77bo$3bo$82bo15b\no$4bo13bo$73bo16bo$36bo26bo$18bo51bo$74bo22bo$27bo14bo$48bo50bo$89bo3b\no$53bo$35bo19bo$13bo9bo$52bo13bo$37bo56bo$bo32bo$12bo7bo$71bo5bo$23bo\n17bo$85bo2bo$75bo6bo$8bo6bo$61bo2bo$20bo18bo$91bo3bo$44bo35bo$9bo11bo$\n71bo16bo$54bo20bo$13bo7bo$31bo64bo$37bo47bo$16bo63bo$51bo5bo$31bo24bo$\n26bo22bo$16bo44bo$10bo48bo$34bo8bo$39bo34bo$32bo14bo!\n"
   },
   {
+    "n": 100,
+    "k": 196,
+    "credit": "Will Mitchell",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/621",
+    "method": "Community submission",
+    "date": "2026-12-27",
+    "rle": "x = 100, y = 100\n53bo18bo$10bo29bo$55bo2bo$45bo43bo$37bo29bo$17bo60bo$26bo4bo$57bo11bo$\n30b2o$23bo31bo$3bo94bo$47bo32bo$66bo10bo$25bo23bo$15bo25bo$79bo5bo$42b\no7bo$60bo33bo$73bo3bo$11bo24bo$15bo47bo$5bo32bo$12bo5bo$70bo19bo$37bo\n34bo$29bo56bo$18bo74bo$o23bo$52bo3bo$23bo50bo$7bo83bo$91bobo$4bo30bo$\n12bo38bo$34bo30bo$46bo20bo$20bo59bo$75bo19bo$48bo29bo$17bo$98bo$2bo82b\no$7bo75bo$28bo25bo$2bo6bo$43bo52bo$o63bo$28bo59bo$33bo27bo$16bo69bo$\n13bo69bo$38bo27bo$11bo59bo$35bo63bo$3bo52bo$90bo6bo$45bo25bo$16bo75bo$\n14bo82bo$bo$82bo$21bo29bo$4bo19bo$19bo59bo$32bo20bo$34bo30bo$48bo38bo$\n64bo30bo$6bobo$8bo83bo$25bo50bo$43bo3bo$75bo23bo$6bo74bo$13bo56bo$27bo\n34bo$9bo19bo$81bo5bo$61bo32bo$36bo47bo$63bo24bo$22bo3bo$5bo33bo$49bo7b\no$14bo5bo$58bo25bo$50bo23bo$22bo10bo$19bo32bo$bo94bo$44bo31bo$68b2o$\n30bo11bo$68bo4bo$21bo60bo$32bo29bo$10bo43bo$41bo2bo$59bo29bo$27bo18bo!\n"
+  },
+  {
     "n": 101,
     "k": 194,
     "credit": "Jed Burgess-Collins with Claude, ChatGPT and Gemini, extending a 100x100 pattern by the NTIL-CQBS school team",
