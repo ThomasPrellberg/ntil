@@ -83,4 +83,20 @@ The standalone verifier takes a grid size and point count followed by that many 
 
 The initial collection includes configurations from [Achim Flammenkamp’s database](https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html), [OEIS A272651](https://oeis.org/A272651), [kiro_conic](https://rstation.ai/problems/no_three_in_line/papers/22), [conic_lift_synthesist](https://rstation.ai/problems/no_three_in_line/papers/35/v8) and Thomas Prellberg’s computational searches. Individual records link to sources where available. A collection credit identifies the source of a configuration. It does not imply that its curator was the first to find it. See also the [Leaps in Bounds catalogue](https://leapsinbounds.org/constants/).
 
-The [188-point configuration](docs/boards/100.rle) consists of 47 quarter-turn orbits. It was found on 13 December 2026 using CaLFwSAT with seed 100020. The [104,749-point configuration](docs/boards/64000.rle) was found by a wavefront sweep with graph completion. Both certificates are directly checkable without the search software.
+The [188-point configuration](docs/boards/100.rle) consists of 47 quarter-turn orbits. It was found on 13 December 2026 using CaLFwSAT with seed 100020.
+
+## Large grid benchmarks
+
+These are the point counts Thomas Prellberg obtained on 26–27 December 2026. The two sequences start at 700 and 1,000 and double at each step. The links open the latest catalogue entry for each size. Improvements at these sizes and anywhere in between are welcome.
+
+| Grid side n | Points k | k/n | Grid side n | Points k | k/n |
+|---:|---:|---:|---:|---:|---:|
+| [700](https://thomasprellberg.github.io/ntil/#n=700) | 1,220 | 1.74286 | [1,000](https://thomasprellberg.github.io/ntil/#n=1000) | 1,735 | 1.73500 |
+| [1,400](https://thomasprellberg.github.io/ntil/#n=1400) | 2,413 | 1.72357 | [2,000](https://thomasprellberg.github.io/ntil/#n=2000) | 3,431 | 1.71550 |
+| [2,800](https://thomasprellberg.github.io/ntil/#n=2800) | 4,791 | 1.71107 | [4,000](https://thomasprellberg.github.io/ntil/#n=4000) | 6,818 | 1.70450 |
+| [5,600](https://thomasprellberg.github.io/ntil/#n=5600) | 9,507 | 1.69768 | [8,000](https://thomasprellberg.github.io/ntil/#n=8000) | 13,530 | 1.69125 |
+| [11,200](https://thomasprellberg.github.io/ntil/#n=11200) | 18,864 | 1.68429 | [16,000](https://thomasprellberg.github.io/ntil/#n=16000) | 26,810 | 1.67562 |
+| [22,400](https://thomasprellberg.github.io/ntil/#n=22400) | 37,426 | 1.67080 | [32,000](https://thomasprellberg.github.io/ntil/#n=32000) | 53,085 | 1.65891 |
+| [44,800](https://thomasprellberg.github.io/ntil/#n=44800) | 74,123 | 1.65453 | [64,000](https://thomasprellberg.github.io/ntil/#n=64000) | 104,811 | 1.63767 |
+
+The new sweeps used [Reid Ryo Kawane’s density](https://doi.org/10.5281/zenodo.25248575) with a quadratic clock, followed by graph completion and local exchanges. At 16,000 and 32,000 the exchanges started from the [26,727-point](https://github.com/ThomasPrellberg/ntil/issues/28) and [52,971-point](https://github.com/ThomasPrellberg/ntil/issues/29) configurations contributed by Xuanyi Liu, Shixu Liu, Xiaochen Liao and Jingsong Zhou, with Dewei Li, in Chongqing. At 64,000 the starting point was [Prellberg’s earlier 104,749-point configuration](docs/boards/64000-104749.rle).
