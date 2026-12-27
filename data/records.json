@@ -801,6 +801,15 @@
     "rle": "x = 92, y = 92\n16bo51bo$31bobo$66bo4bo$33bo23bo$21bo$18bo42bo$25bo23bo$35bo47bo$7bo3b\no$61b2o$23bo21bo$16bo66bo$46bo7bo$21bo13bo$14bo62bo$50bo13bo$80bo10bo$\n28bo33bo$72bo13bo$18bo5bo$2bo34bo$78bo8bo$48bo11bo$o80bo$53bo18bo$2bo\n82bo$36bo26bo$15bo26bo$26bo47bo$9bo7bo$5bo3bo$22bo67bo$40bo11bo$88bobo\n$3bo39bo$78bo5bo$65bo$12bo58bo$24bo$32bo$47bo11bo$15bo$6bo57bo$22bo34b\no$40bo$12bo68bo$10bo68bo$51bo$34bo34bo$27bo57bo$76bo$32bo11bo$59bo$67b\no$20bo58bo$26bo$7bo5bo$48bo39bo$bobo$39bo11bo$bo67bo$82bo3bo$74bo7bo$\n17bo47bo$49bo26bo$28bo26bo$6bo82bo$19bo18bo$10bo80bo$31bo11bo$4bo8bo$\n54bo34bo$67bo5bo$5bo13bo$29bo33bo$o10bo$27bo13bo$14bo62bo$56bo13bo$37b\no7bo$8bo66bo$46bo21bo$29b2o$80bo3bo$8bo47bo$42bo23bo$30bo42bo$70bo$34b\no23bo$20bo4bo$58bobo$23bo51bo!\n"
   },
   {
+    "n": 92,
+    "k": 180,
+    "credit": "Will Mitchell",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/620",
+    "method": "Community submission",
+    "date": "2026-12-27",
+    "rle": "x = 92, y = 92\n41b2o$44bo14bo$32bo29bo$25bo10bo$30bo27bo$48bo27bo$17bo11bo$80b2o$55bo\n7bo$16bo37bo$7bo22bo$7bo69bo$39bo4bo$39bo5bo$11bo14bo$5bo63bo$40bo41bo\n$56bo28bo$18bo54bo$31bo$57bo12bo$20bo47bo$15bo22bo$21bo9bo$45bo3bo$50b\no37bo$77bo$28bo11bo$8bo55bo$2bo82bo$81bo5bo$68bo3bo$bo87bo$4bo51bo$20b\no17bo$17bo15bo$8bo79bo$9bo33bo$57bo11bo$78b2o$64bo10bo$25bo65bo$24bo\n66bo$5bo48bo$79bo10bo$67bo10bo$13bo10bo$bo10bo$37bo48bo$o66bo$o65bo$\n16bo10bo$12b2o$22bo11bo$48bo33bo$3bo79bo$58bo15bo$53bo17bo$35bo51bo$2b\no87bo$19bo3bo$4bo5bo$6bo82bo$27bo55bo$51bo11bo$14bo$3bo37bo$42bo3bo$\n60bo9bo$53bo22bo$23bo47bo$21bo12bo$60bo$18bo54bo$6bo28bo$9bo41bo$22bo\n63bo$65bo14bo$46bo5bo$47bo4bo$14bo69bo$61bo22bo$37bo37bo$28bo7bo$10b2o\n$62bo11bo$15bo27bo$33bo27bo$55bo10bo$29bo29bo$32bo14bo$49b2o!\n"
+  },
+  {
     "n": 93,
     "k": 178,
     "credit": "JackYBT (AI-agent search: Gemini, Codex)",
