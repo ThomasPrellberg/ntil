@@ -738,6 +738,15 @@
     "rle": "x = 82, y = 82\n19bo43bo$39bo15bo$28bobo$29bo15bo$21bo35bo$21bo31bo$23bo16bo$36bo25bo$\n61bo4bo$42bo13bo$20bo20bo$12bo54bo$56bo13bo$18bo15bo$11bo34bo$8bo7bo$\n38bo27bo$35bo13bo$o67bo$7bo73bo$8bo62bo$76b2o$49bo7bo$27bo47bo$4bo17bo\n$9bo2bo$bo48bo$52bo5bo$5bo73bo$27bo50bo$37bo41bo$26bo17bo$17bo4bo$33bo\n14bo$43bo24bo$14bo49bo$3bo70bo$31bo19bo$34bo30bo$9bo70bo$10bo64bo$6bo\n64bo$bo70bo$16bo30bo$30bo19bo$7bo70bo$17bo49bo$13bo24bo$33bo14bo$59bo\n4bo$37bo17bo$2bo41bo$3bo50bo$2bo73bo$23bo5bo$31bo48bo$69bo2bo$59bo17bo\n$6bo47bo$24bo7bo$4b2o$10bo62bo$o73bo$13bo67bo$32bo13bo$15bo27bo$65bo7b\no$35bo34bo$47bo15bo$11bo13bo$14bo54bo$40bo20bo$25bo13bo$15bo4bo$19bo\n25bo$41bo16bo$28bo31bo$24bo35bo$36bo15bo$51bobo$26bo15bo$18bo43bo!\n"
   },
   {
+    "n": 83,
+    "k": 166,
+    "credit": "Harrison Green",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/682",
+    "method": "Community submission",
+    "date": "2026-12-29",
+    "rle": "x = 83, y = 83\n31bo23bo$38bo7bo$42bo3bo$23bo29bo$27bo39bo$21bo17bo$18bo35bo$53bo6bo$\n8bo15bo$12bo3bo$33bo29bo$40b2o$18bo54bo$56bo10bo$24bo10bo$4bo8bo$65bo\n7bo$16bo33bo$70bo5bo$10bo27bo$37bo14bo$57bo19bo$7bo51bo$22bo56bo$68bo\n5bo$21bo11bo$13bo33bo$o77bo$6bo41bo$3bo3bo$20bo13bo$43bo38bo$17bo19bo$\n57bo14bo$28bo23bo$26bo41bo$b2o$50bo11bo$63bo17bo$31bo45bo$2bo68bo$11bo\n59bo$11bo68bo$5bo45bo$bo17bo$20bo11bo$80b2o$14bo41bo$30bo23bo$10bo14bo\n$45bo19bo$o38bo$48bo13bo$75bo3bo$34bo41bo$4bo77bo$35bo33bo$49bo11bo$8b\no5bo$3bo56bo$23bo51bo$5bo19bo$30bo14bo$44bo27bo$6bo5bo$32bo33bo$9bo7bo\n$69bo8bo$47bo10bo$15bo10bo$9bo54bo$41b2o$19bo29bo$66bo3bo$58bo15bo$22b\no6bo$28bo35bo$43bo17bo$15bo39bo$29bo29bo$36bo3bo$36bo7bo$27bo23bo!\n"
+  },
+  {
     "n": 84,
     "k": 168,
     "credit": "Will Mitchell",
