@@ -33,6 +33,9 @@ function refreshBounds(){
   lastCheck=Date.now();
   TaoBounds.load(showBounds);
 }
+function markSolved(row,{n,k}){
+  if(k===2*n)row.dataset.solved='true';
+}
 function updateRow(item){
   const li=document.createElement('li'), body=document.createElement('div');
   const detail=document.createElement('small');
@@ -52,6 +55,7 @@ function updateRow(item){
       link.textContent='Catalogue launched';
       detail.textContent=fmt(item.count)+' grids up to '+size;
     }else{
+      markSolved(li,item);
       link.textContent=fmt(item.k)+' points on '+size;
       detail.textContent=item.credit;
     }
@@ -316,6 +320,7 @@ function renderTable(){
     const r=record(n);
     const row=body.insertRow();
     row.dataset.n=n;
+    markSolved(row,r);
     const b=document.createElement('button');
     b.textContent=fmt(n);b.setAttribute('aria-label','Show grid '+n);
     row.insertCell().append(b);

@@ -75,6 +75,7 @@ test('an open grid follows a verified release from padding to a direct record', 
   const { app, el, minute, requests } = await openGrid(old);
   const row = () => el('rows').querySelector('.active').children.slice(1).map(cell => cell.textContent);
   assert.deepEqual(row(), ['156', '1.9500', 'Padded from 78']);
+  assert.equal(el('rows').querySelector('.active').dataset.solved, undefined);
   assert.equal(RLE.parse(el('code').value).points.length, 156);
   await minute();
   assert.equal(requests.filter(u => u.startsWith('catalogue.json')).length, 1);
@@ -86,6 +87,8 @@ test('an open grid follows a verified release from padding to a direct record', 
 
   await minute(next);
   assert.deepEqual(row(), ['160', '2.0000', 'Harrison Green']);
+  assert.equal(el('rows').querySelector('.active').dataset.solved, 'true');
+  assert.equal(el('updates').children[0].dataset.solved, 'true');
   assert.equal(el('credit').children[0].textContent, 'Harrison Green');
   assert.equal(latest(), 'Harrison Green');
   assert.equal(el('code').value, read('boards/80.rle'));
