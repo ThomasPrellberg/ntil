@@ -1053,6 +1053,15 @@
     "rle": "x = 109, y = 109\n24bo18bo$34bo39bo$55bo15bo$60bo21bo$44bo26bo$11bo68bo$34bo29bo$63bo2bo\n$28bo9bo$80bo2bo$86bo7bo$55bo$42bo46bo$59bo33bo$27bo14bo$15bo78bo$23bo\n13bo$10bo4bo$13bo7bo$61bo16bo$68bo6bo$29bo63bo$12bo13bo$41bo53bo$53bo$\n6bo60bo$76bo12bo$97bo$103bo$3bo86bo$32bo$5bo3bo$57bo23bo$19bo21bo$104b\n2o$26bo32bo$20bo25bo$bo93bo$103bo$57bo49bo$2bobo$78bo9bo$97bobo$20bo$\n25bo24bo$7bo$62bo12bo$6bo3bo$7bo76bo$46bo11bo$19bo47bo$3bo$13bo21bo$\n49bo37bo$32bo6bo$100bo5bo$2bo8bo$72bo6bo$24bo37bo$76bo21bo$108bo$44bo\n47bo$53bo11bo$104bo$o104bo$36bo12bo2$61bo24bo$9bo81bo$12bo$23bo9bo$\n107bo$4bo49bo$8bo$16bo$65bo25bo$52bo32bo$bo12bo$70bo21bo$30bo23bo$102b\no3bo$79bo$21bo86bo$8bo93bo$14bo48bo$22bo12bo$101bo$o57bo$16bo53bo$85bo\n13bo$18bo63bo$36bo6bo$33bo16bo$90bo7bo$96bo4bo$74bo13bo$17bo78bo$69bo\n14bo$18bo33bo$22bo46bo$5bo50bo$25bo21bo$28bo2bo$73bo9bo$48bo28bo$47bo\n29bo$31bo68bo$40bo31bo$29bo21bo!\n"
   },
   {
+    "n": 109,
+    "k": 206,
+    "credit": "@pranav-ramanathan",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/632",
+    "method": "Community submission",
+    "date": "2026-12-29",
+    "rle": "x = 109, y = 109\n40bo3bo$35bo23bo$67bo18bo$20bo35bo$55bo24bo$14bo33bo$28bo11bo$59bo39bo\n$65bo8bo$7bo84bo$37bo41bo$70bo19bo$58bo$22bo2bo$19bo83bo$63bo15bo$9bo\n42bo$32bo3bo$11bo75bo$85bo8bo$67bo37bo$18bo58bo$2bo92bo$19bo19bo$61bo$\n75bo19bo$44bo9bo$38bo38bo$4bo97bo$10bo4bo$36bo9bo$21bo5bo$55bo35bo$25b\no24bo$8bo62bo$65bo41bo$78bo12bo$34bo63bo$11bo69bo$24bo60bo$102bo5bo$2b\no17bo$42bo23bo$8bo26bo$82bo25bo$15bo$57bo20bo$24bo$103bo$bo5bo$12bo62b\no$46bo$3bo88bo$4bo27bo$26bo55bo$76bo27bo$16bo88bo$62bo$33bo62bo$101bo\n5bo$5bo$84bo$30bo20bo$93bo$o25bo$73bo26bo$42bo23bo$88bo17bo$o5bo$23bo\n60bo$27bo69bo$10bo63bo$17bo12bo$bo41bo$37bo62bo$58bo24bo$17bo35bo$81bo\n5bo$62bo9bo$93bo4bo$6bo97bo$31bo38bo$54bo9bo$13bo19bo$47bo$69bo19bo$\n13bo92bo$31bo58bo$3bo37bo$14bo8bo$21bo75bo$72bo3bo$56bo42bo$29bo15bo$\n5bo83bo$83bo2bo$50bo$18bo19bo$29bo41bo$16bo84bo$34bo8bo$9bo39bo$68bo\n11bo$60bo33bo$28bo24bo$52bo35bo$22bo18bo$49bo23bo$64bo3bo!\n"
+  },
+  {
     "n": 110,
     "k": 204,
     "credit": "Aleksandr Zakharov",
