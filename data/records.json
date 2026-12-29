@@ -792,6 +792,15 @@
     "rle": "x = 86, y = 86\n22bo22bo$42bo10bo$28bo6bo$21bo44bo$61bo7bo$28bo12bo$11bo13bo$33bo29bo$\n52bo6bo$17bo19bo$17bo27bo$31bo47bo$59bo11bo$43bo3bo$12bo25bo$34bo34bo$\n4bo10bo$75b2o$30bo25bo$3bo61bo$19bo11bo$62bo19bo$7bo77bo$21bo5bo$4bo\n41bo$53bo25bo$8bo3bo$37bo24bo$80bo2bo$18bo27bo$51bo15bo$65bo8bo$bo23bo\n$8bo69bo$30bo39bo$44bo38bo$36bo12bo$58bo17bo$13bo57bo$24bo4bo$o9bo$35b\no44bo$13bo70bo$bo70bo$5bo44bo$75bo9bo$56bo4bo$14bo57bo$9bo17bo$36bo12b\no$2bo38bo$15bo39bo$7bo69bo$60bo23bo$11bo8bo$18bo15bo$39bo27bo$2bo2bo$\n23bo24bo$73bo3bo$6bo25bo$39bo41bo$58bo5bo$o77bo$3bo19bo$54bo11bo$20bo\n61bo$29bo25bo$9b2o$70bo10bo$16bo34bo$47bo25bo$38bo3bo$14bo11bo$6bo47bo\n$40bo27bo$48bo19bo$26bo6bo$22bo29bo$60bo13bo$44bo12bo$16bo7bo$19bo44bo\n$50bo6bo$32bo10bo$40bo22bo!\n"
   },
   {
+    "n": 87,
+    "k": 174,
+    "credit": "Harrison Green",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/684",
+    "method": "Community submission",
+    "date": "2026-12-29",
+    "rle": "x = 87, y = 87\n36bo40bo$33bo11bo$49bo6bo$44bo27bo$12bo29bo$36bo21bo$25bo27bo$34bo20bo\n$21bo44bo$o74bo$10bo53bo$9bo19bo$69bo12bo$32bo15bo$3bo47bo$37bo26bo$\n19bo27bo$12bo10bo$19bo4bo$68bobo$8bo29bo$26bo51bo$10bo4bo$26bo42bo$54b\no13bo$35bo44bo$63bobo$29bo13bo$5bo35bo$59bo15bo$2bo49bo$7bo38bo$24bo\n48bo$6bo78bo$30bo48bo$14bo46bo$81bo4bo$2bo68bo$13bo52bo$16bo23bo$31bo\n15bo$bo56bo$3bo78bo$27bo31bo$4bo78bo$28bo56bo$39bo15bo$46bo23bo$20bo\n52bo$15bo68bo$o4bo$25bo46bo$7bo48bo$bo78bo$13bo48bo$40bo38bo$34bo49bo$\n11bo15bo$45bo35bo$43bo13bo$21bobo$6bo44bo$18bo13bo$17bo42bo$71bo4bo$8b\no51bo$48bo29bo$16bobo$62bo4bo$63bo10bo$39bo27bo$22bo26bo$35bo47bo$38bo\n15bo$4bo12bo$57bo19bo$22bo53bo$11bo74bo$20bo44bo$31bo20bo$33bo27bo$28b\no21bo$44bo29bo$14bo27bo$30bo6bo$41bo11bo$9bo40bo!\n"
+  },
+  {
     "n": 88,
     "credit": "kiro_conic (rStation)",
     "source": "https://rstation.ai/r/no_three_in_line/posts/27?after=V8i_3r-FAPVW5deG#comment-WyKah0AZesA-3pNm",
