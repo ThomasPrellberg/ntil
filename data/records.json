@@ -1197,6 +1197,15 @@
     "rle": "x = 121, y = 121\n43bo25bo$69bo3bo$59bo3bo$50bo21bo$86bo6bo$35bo5bo$26bo5bo$50bo20bo$22b\no74bo$36bo3bo$44b2o$96bo$22bo66bo$47bo35bo$87bo$18bo55bo$18bo18bo$25bo\n40bo$104b2o$25bo31bo$58b2o$33bo63bo$108bo3bo$8bo12bo$11bo63bo$101bobo$\n26bo87bo$4bo23bo$53bo39bo$84bobo$62bo$12bo54bo$81bo32bo$14bo84bo$4bo\n24bo$82bo32bo$29bo81bo$13bo90bo$35bo29bo$32bo38bo$52bo58bo$115bo$43bo$\n78bo41bo$68bo41bo$24bo85bo$15bo$bo105bo$3bo50bo$7bo31bo$113bo3bo$2o$\n44bo35bo$31bo60bo$17bo54bo$38bo$60bo$2bo98bo$30bo69bo$100bo17bo$56bo7b\no$2bo17bo$20bo69bo$19bo98bo$60bo$82bo$48bo54bo$28bo60bo$40bo35bo$119b\n2o$3bo3bo$81bo31bo$66bo50bo$13bo105bo$105bo$10bo85bo$10bo41bo$o41bo$\n77bo$5bo$9bo58bo$49bo38bo$55bo29bo$16bo90bo$9bo81bo$5bo32bo$91bo24bo$\n21bo84bo$6bo32bo$53bo54bo$58bo$34bobo$27bo39bo$92bo23bo$6bo87bo$17bobo\n$45bo63bo$99bo12bo$8bo3bo$23bo63bo$61b2o$63bo31bo$15b2o$54bo40bo$83bo\n18bo$46bo55bo$33bo$37bo35bo$31bo66bo$24bo$75b2o$80bo3bo$23bo74bo$49bo\n20bo$88bo5bo$79bo5bo$27bo6bo$48bo21bo$57bo3bo$47bo3bo$51bo25bo!\n"
   },
   {
+    "n": 121,
+    "k": 228,
+    "credit": "@pranav-ramanathan",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/635",
+    "method": "Community submission",
+    "date": "2026-12-29",
+    "rle": "x = 121, y = 121\n60bo2bo$77bo8bo$84bo13bo$55bo41bo$42bo38bo$58bo41bo$27bo59bo$35bo14bo$\n66bo31bo$33bo10bo$21bo4bo$29bo43bo$49bo33bo$95bobo$17bo57bo$17bo51bo$\n21bo18bo$105b2o$57bo32bo$28bo23bo$5bo64bo$104bo5bo$2bo5bo$3bo9bo$47bo\n19bo$13bo37bo$64bo45bo$92bo21bo$27bo73bo$54bo54bo$18bo69bo$78bo6bo$30b\no$6bo104bo$bo37bo$31bo81bo$2bo$12bo64bo$61bo5bo$4bo81bo$48bo55bo$72bo\n2bo$31bo84bo$bo35bo$111bo$14bo26bo$56bo$11bo84bo$41bo38bo$108bo$20bo\n92bo$15bo79bo$59bo41bo$24bo13bo$8bo82bo$117bo$26bo47bo$o101bo$115bo$\n38bo29bo$o119bo$52bo29bo$5bo$18bo101bo$46bo47bo$3bo$29bo82bo$82bo13bo$\n19bo41bo$25bo79bo$7bo92bo$12bo$40bo38bo$24bo84bo$64bo$79bo26bo$9bo$83b\no35bo$4bo84bo$45bo2bo$16bo55bo$34bo81bo$53bo5bo$43bo64bo$118bo$7bo81bo\n$81bo37bo$9bo104bo$90bo$35bo6bo$32bo69bo$11bo54bo$19bo73bo$6bo21bo$10b\no45bo$69bo37bo$53bo19bo$107bo9bo$112bo5bo$10bo5bo$50bo64bo$68bo23bo$\n30bo32bo$14b2o$80bo18bo$51bo51bo$45bo57bo$23bobo$37bo33bo$47bo43bo$94b\no4bo$76bo10bo$22bo31bo$70bo14bo$33bo59bo$20bo41bo$39bo38bo$23bo41bo$\n22bo13bo$34bo8bo$57bo2bo!\n"
+  },
+  {
     "n": 122,
     "k": 221,
     "credit": "@FanTuani",
