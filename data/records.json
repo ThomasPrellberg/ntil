@@ -1422,6 +1422,15 @@
     "rle": "x = 133, y = 133\n59bo2bo$12bo30bo$88bo35bo$54bobo$76bo14bo$40bo12bo$34bo67bo$71bo3bo$2b\no9bo$83bo14bo$31bo14bo$18bo8bo$124bo6bo$62bo32bo$21bo13bo$95bo13bo$45b\no31bo$68bo3bo$58bo62bo$42bo26bo$96bo7bo$36bo81bo$52bo14bo$15bo88bo$42b\no$93bo$26bo79bo$121bo$20bo2bo$92bo6bo$6bo86bo$43bo78bo$61bo25bo$29bo\n39bo$9bo116bo$79bo38bo$20bo90bo$13bobo$48bo42bo$25bo4bo$29bo97bo$4bo\n33bo$108bo4bo$101bo29bo$2bo$32bo83bo$77bo44bo$60bo5bo$82bo11bo$9bo41bo\n$48bo2bo$82b2o$110bo$35bo91bo$129bo$16bo29bo$4bo124bo$7bo$114bo$132bo$\n17bo67bo$7bo92bo$119bo12bo$19bo13bo$17bo47bo$22bo45bo$47bo37bo$64bo45b\no$67bo47bo$99bo13bo$o12bo$32bo92bo$47bo67bo$o$18bo$125bo$3bo124bo$86bo\n29bo$3bo$5bo91bo$22bo$49b2o$81bo2bo$81bo41bo$38bo11bo$66bo5bo$10bo44bo\n$16bo83bo$130bo$bo29bo$19bo4bo$94bo33bo$5bo97bo$102bo4bo$41bo42bo$117b\nobo$21bo90bo$14bo38bo$6bo116bo$63bo39bo$45bo25bo$10bo78bo$39bo86bo$33b\no6bo$109bo2bo$11bo$26bo79bo$39bo$90bo$28bo88bo$65bo14bo$14bo81bo$28bo\n7bo$63bo26bo$11bo62bo$60bo3bo$55bo31bo$23bo13bo$97bo13bo$37bo32bo$bo6b\no$105bo8bo$86bo14bo$34bo14bo$120bo9bo$57bo3bo$30bo67bo$79bo12bo$41bo\n14bo$76bobo$8bo35bo$89bo30bo$70bo2bo!\n"
   },
   {
+    "n": 135,
+    "k": 252,
+    "credit": "@pranav-ramanathan",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/638",
+    "method": "Community submission",
+    "date": "2026-12-29",
+    "rle": "x = 135, y = 135\n65bo30bo$64bo49bo$39bo10bo$55bo19bo$78bo37bo$24bo47bo$26bo11bo$82bo20b\no$46bo50bo$69bo48bo$59bo44bo$47bo7bo$90bo$93bo19bo$50bo11bo$77bo23bo$\n9bo7bo$83bo34bo$4bo17bo$20bo8bo$bo113bo$13bo49bo$116bo$90bo11bo$95bo\n33bo$27b2o$54bo73bo$64bo44bo$94bo14bo$80bo34bo$10bo52bo$7bo91bo$23bo\n19bo$15bo44bo$87bo6bo$31bo21bo$82bo2bo$8bo58bo$o127bo$24bo107bo$28bo5b\no$13bo62bo$81bo$68bo33bo$12bo10bo$45bo43bo$61bo64bo$34bo88bo2$36bo$\n120bo11bo$17bo$7bo28bo$42bo56bo$29bo78bo$123bo7bo$4bo$15bo58bo$41bo26b\no$3bo120bo$57bo43bo$88bo$5bo114bo$104bo8bo$107bo25bo$9bo124bo$43bo14bo\n$37bo59bo$76bo14bo$o124bo$bo25bo$21bo8bo$14bo114bo$46bo$33bo43bo$10bo\n120bo$66bo26bo$60bo58bo$130bo$3bo7bo$26bo78bo$35bo56bo$98bo28bo$117bo$\n2bo11bo$98bo2$11bo88bo$8bo64bo$45bo43bo$111bo10bo$32bo33bo$53bo$58bo\n62bo$100bo5bo$2bo107bo$6bo127bo$67bo58bo$49bo2bo$81bo21bo$40bo6bo$74bo\n44bo$91bo19bo$35bo91bo$71bo52bo$19bo34bo$25bo14bo$25bo44bo$6bo73bo$\n106b2o$5bo33bo$32bo11bo$18bo$71bo49bo$19bo113bo$105bo8bo$112bo17bo$16b\no34bo$117bo7bo$33bo23bo$72bo11bo$21bo19bo$44bo$79bo7bo$30bo44bo$16bo\n48bo$37bo50bo$31bo20bo$96bo11bo$62bo47bo$18bo37bo$59bo19bo$84bo10bo$\n20bo49bo$38bo30bo!\n"
+  },
+  {
     "n": 136,
     "credit": "kiro_conic (rStation)",
     "method": "Quarter-turn plateau search",
