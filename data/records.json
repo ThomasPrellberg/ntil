@@ -855,6 +855,15 @@
     "rle": "x = 92, y = 92\n41b2o$44bo14bo$32bo29bo$25bo10bo$30bo27bo$48bo27bo$17bo11bo$80b2o$55bo\n7bo$16bo37bo$7bo22bo$7bo69bo$39bo4bo$39bo5bo$11bo14bo$5bo63bo$40bo41bo\n$56bo28bo$18bo54bo$31bo$57bo12bo$20bo47bo$15bo22bo$21bo9bo$45bo3bo$50b\no37bo$77bo$28bo11bo$8bo55bo$2bo82bo$81bo5bo$68bo3bo$bo87bo$4bo51bo$20b\no17bo$17bo15bo$8bo79bo$9bo33bo$57bo11bo$78b2o$64bo10bo$25bo65bo$24bo\n66bo$5bo48bo$79bo10bo$67bo10bo$13bo10bo$bo10bo$37bo48bo$o66bo$o65bo$\n16bo10bo$12b2o$22bo11bo$48bo33bo$3bo79bo$58bo15bo$53bo17bo$35bo51bo$2b\no87bo$19bo3bo$4bo5bo$6bo82bo$27bo55bo$51bo11bo$14bo$3bo37bo$42bo3bo$\n60bo9bo$53bo22bo$23bo47bo$21bo12bo$60bo$18bo54bo$6bo28bo$9bo41bo$22bo\n63bo$65bo14bo$46bo5bo$47bo4bo$14bo69bo$61bo22bo$37bo37bo$28bo7bo$10b2o\n$62bo11bo$15bo27bo$33bo27bo$55bo10bo$29bo29bo$32bo14bo$49b2o!\n"
   },
   {
+    "n": 92,
+    "k": 184,
+    "credit": "Harrison Green",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/631",
+    "method": "Community submission",
+    "date": "2026-12-29",
+    "rle": "x = 92, y = 92\n51bo3bo$38bo5bo$26bo36bo$20bo58bo$60bo7bo$21bo17bo$35bo39bo$8bo47bo$\n47bo36bo$30bo20bo$22bo50bo$13bo34bo$3bo13bo$58bo21bo$62bo10bo$43bo9bo$\n6bo20bo$32bo46bo$10bo3bo$62bo3bo$46bo41bo$39bo46bo$55bo25bo$4bo62bo$\n23bo25bo$19bo40bo$33bo55bo$30bo44bo$2bo46bo$14bo4bo$64bo17bo$4bo20bo$\n37bo36bo$13bo51bo$46bo7bo$7bo77bo$o21bo$34bo24bo$15bo74bo$70bo15bo$o8b\no$41bo8bo$24bo3bo$11bo64bo$8bo81bo$20bo13bo$57bo13bo$bo81bo$15bo64bo$\n63bo3bo$41bo8bo$82bo8bo$5bo15bo$bo74bo$32bo24bo$69bo21bo$6bo77bo$37bo\n7bo$26bo51bo$17bo36bo$66bo20bo$9bo17bo$72bo4bo$42bo46bo$16bo44bo$2bo\n55bo$31bo40bo$42bo25bo$24bo62bo$10bo25bo$5bo46bo$3bo41bo$25bo3bo$77bo\n3bo$12bo46bo$64bo20bo$38bo9bo$18bo10bo$11bo21bo$74bo13bo$43bo34bo$18bo\n50bo$40bo20bo$7bo36bo$35bo47bo$16bo39bo$52bo17bo$23bo7bo$12bo58bo$28bo\n36bo$47bo5bo$36bo3bo!\n"
+  },
+  {
     "n": 93,
     "k": 178,
     "credit": "JackYBT (AI-agent search: Gemini, Codex)",
