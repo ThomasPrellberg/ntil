@@ -1638,6 +1638,15 @@
     "rle": "x = 150, y = 150\n76bo29bo$69bo54bo$55bo44bo$3bo82bo$42bo10bo$40bo34bo$33bo58bo$92bo4bo$\n103bo9bo$19bo111bo$67bo7bo$87bo17bo$126bobo$113bo18bo$31bo19bo$34bo6bo\n$91bo$13bo16bo$9bo52bo$140bo$38bo31bo$12bo41bo$28bo37bo$12bo68bo$48bo\n42bo$bo119bo$108bo$32bo64bo$25bo101bo$39bo72bo$94bo37bo$71bo63bo$103bo\n18bo$85bo57bo$100bo33bo$51bo49bo$8bo4bo$29bo34bo$93bo35bo$120bo$144bo$\n26bo107bo$61bo83bo$o79bo$11bo38bo$47bo17bo$8bo23bo$63bo40bo$35bo89bo$\n2bo31bo$96bo8bo$114bo20bo$7bo19bo$50bo94bo$83bo44bo$30bo116bo$38bo22bo\n$6b2o$16bo7bo$89bo$59bo$93bo13bo$11bo119bo$3bo98bo$33bo78bo$72bo31bo$\n54bo72bo$139bo$23bo$43bo104bo$77bo51bo$118bo$70bo13bo$o$5bo4bo$139bo4b\no$149bo$65bo13bo$31bo$20bo51bo$bo104bo$126bo$10bo$22bo72bo$45bo31bo$\n37bo78bo$47bo98bo$18bo119bo$42bo13bo$90bo$60bo$125bo7bo$142b2o$88bo22b\no$2bo116bo$21bo44bo$4bo94bo$122bo19bo$14bo20bo$44bo8bo$115bo31bo$24bo\n89bo$45bo40bo$117bo23bo$84bo17bo$99bo38bo$69bo79bo$4bo83bo$15bo107bo$\n5bo$29bo$20bo35bo$85bo34bo$136bo4bo$48bo49bo$15bo33bo$6bo57bo$27bo18bo\n$14bo63bo$17bo37bo$37bo72bo$22bo101bo$52bo64bo$41bo$28bo119bo$58bo42bo\n$68bo68bo$83bo37bo$95bo41bo$79bo31bo$9bo$87bo52bo$119bo16bo$58bo$108bo\n6bo$98bo19bo$17bo18bo$21bobo$44bo17bo$74bo7bo$18bo111bo$36bo9bo$52bo4b\no$57bo58bo$74bo34bo$96bo10bo$63bo82bo$49bo44bo$25bo54bo$43bo29bo!\n"
   },
   {
+    "n": 151,
+    "k": 280,
+    "credit": "@pranav-ramanathan",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/649",
+    "method": "Community submission",
+    "date": "2026-12-29",
+    "rle": "x = 151, y = 151\n81bo30bo$17bo72bo$44bo71bo$73bo30bo$39bo6bo$68bo45bo$78bo43bo$28bo69bo\n$48bo4bo$24bo16bo$39bo50bo$26bo64bo$31bo46bo$83bo31bo$85bo24bo$36bo84b\no$19bo33bo$21bo127bo$38bo19bo$98bo35bo$96bo26bo$120bo12bo$63bo$29bo49b\no$100bo40bo$43bo79bo$139bo$20bo4bo$6bo136bo$15bo111bo$21bo13bo$58bo79b\no$34bo47bo$93bo11bo$2bo115bo$13bo106bo$5bo129bo$42bo11bo$o131bo$140bo\n5bo$14bo26bo$110bo30bo$80bo32bo$77bo47bo$93bo54bo$33bo30bo$3bo142bo$\n50bo5bo$71bo70bo$76bo11bo$24bo78bo$88bo$7bo11bo$134bo7bo$20bo92bo$59bo\n$86bo16bo$33bo10bo$119bo12bo$11bo83bo$bo8bo2$49bobo$80bo47bo$56bo48bo$\n14bo$76bo$13bo$32bo112bo$o$42bo20bo$23bo78bo$6bo5bo$43bo103bo$49bo16bo\n2$84bo16bo$3bo103bo$138bo5bo$48bo78bo$87bo20bo$150bo$5bo112bo$137bo$\n74bo$136bo$45bo48bo$22bo47bo$99bobo2$140bo8bo$55bo83bo$18bo12bo$106bo\n10bo$47bo16bo$91bo$37bo92bo$8bo7bo$131bo11bo$62bo$47bo78bo$62bo11bo$8b\no70bo$94bo5bo$4bo142bo$86bo30bo$2bo54bo$25bo47bo$37bo32bo$9bo30bo$109b\no26bo$4bo5bo$18bo131bo$96bo11bo$15bo129bo$30bo106bo$32bo115bo$45bo11bo\n$68bo47bo$12bo79bo$115bo13bo$23bo111bo$7bo136bo$125bo4bo$11bo$27bo79bo\n$9bo40bo$71bo49bo$87bo$17bo12bo$27bo26bo$16bo35bo$92bo19bo$bo127bo$97b\no33bo$29bo84bo$40bo24bo$35bo31bo$72bo46bo$59bo64bo$60bo50bo$109bo16bo$\n97bo4bo$52bo69bo$28bo43bo$36bo45bo$104bo6bo$46bo30bo$34bo71bo$60bo72bo\n$38bo30bo!\n"
+  },
+  {
     "n": 152,
     "credit": "kiro_conic (rStation)",
     "source": "https://rstation.ai/problems/no_three_in_line/papers/22/v4",
