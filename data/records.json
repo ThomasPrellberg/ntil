@@ -1494,6 +1494,15 @@
     "rle": "x = 140, y = 140\n23bo25bo$28bo33bo$69bo10bo$53bo33bo$28bo12bo$113bo4bo$38bo9bo$46bo28bo\n$61bo55bo$57bo16bo$56bo24bo$64bo7bo$13bo79bo$39bo87bo$31bo62bo$87bo18b\no$109bo10bo$20bo3bo$26bo$16bo87bo$42bo79bo$5bo43bo$8bo68bo$51bo87bo$\n95bo26bo$27bo57bo$5bo115bo$114bo$135bo2bo2$16bo38bo$103bo21bo$76bo17bo\n$15bo39bo$59bo6bo$19bo21bo$31bo8bo$42bo15bo$71bo61bo$89bo36bo$103bo$\n104bo30bo$102bo16bo$44bo21bo$24bo71bo$14bo17bo$12bo119bo$56bo$133bo$\n118bo20bo$39bo39bo$116bo$3bo11bo$136bo$25bo$106bo2bo$92bo36bo$130bo$\n10bo91bo$2bo102bo$50bo19bo$67bo63bo$22bo115bo$32bo$7bo120bo$9bo$96bo8b\no$11bo66bo$38bo$60bo76bo$2bo76bo$101bo$61bo66bo$34bo8bo$130bo$11bo120b\no$107bo$bo115bo$8bo63bo$69bo19bo$34bo102bo$37bo91bo$9bo$10bo36bo$30bo\n2bo$114bo$3bo$124bo11bo$23bo$60bo39bo$o20bo$6bo$83bo$7bo119bo$107bo17b\no$43bo71bo$73bo21bo$20bo16bo$4bo30bo$36bo$13bo36bo$6bo61bo$81bo15bo$\n99bo8bo$98bo21bo$73bo6bo$84bo39bo$45bo17bo$14bo21bo$84bo38bo2$bo2bo$\n25bo$18bo115bo$54bo57bo$17bo26bo$o87bo$62bo68bo$90bo43bo$17bo79bo$35bo\n87bo$113bo$115bo3bo$19bo10bo$33bo18bo$45bo62bo$12bo87bo$46bo79bo$67bo\n7bo$58bo24bo$65bo16bo$22bo55bo$64bo28bo$91bo9bo$21bo4bo$98bo12bo$52bo\n33bo$59bo10bo$77bo33bo$90bo25bo!\n"
   },
   {
+    "n": 141,
+    "k": 262,
+    "credit": "@pranav-ramanathan",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/642",
+    "method": "Community submission",
+    "date": "2026-12-29",
+    "rle": "x = 141, y = 141\n47bo34bo$40bo61bo$61bo35bo$76bo9bo$71bo20bo$38bobo$36bo75bo$84bo21bo$\n17bo91bo$59bo11bo$12bo65bo$17bo45bo$120bo9bo$46bo54bo$14bo37bo$25bo65b\no$59bo61bo$129bo2bo$82bo14bo$16bo73bo$12bo44bo$74bo15bo$42bo33bo$53bo\n58bo$108bo$44bo80bo$42bobo$101bo5bo$6bo16bo$68bo6bo$83bo$8bo90bo$24bo\n23bo$27bo$7bo81bo$73bo$93bo40bo$55bo5bo$bo133bo$13bo13bo$135bo3bo$31bo\n21bo$114bo3bo$2bo15bo$114b2o$94bo$45bo81bo$36bo103bo$4bo103bo$15bo35bo\n$19bobo$34bo56bo$66bo59bo$99bo17bo$3bo71bo$70bo32bo$7bo$30bo89bo$o17bo\n$124bo6bo2$103bo34bo$10bo$68bo60bo$3bo18bo$29bo24bo$21bo66bo$35bo$77bo\n33bo$4bo4bo$55bo29bo$131bo4bo$29bo33bo$105bo$52bo66bo$86bo24bo$118bo\n18bo$11bo60bo$130bo$2bo34bo2$9bo6bo$122bo17bo$20bo89bo$133bo$37bo32bo$\n65bo71bo$23bo17bo$14bo59bo$49bo56bo$119bobo$89bo35bo$32bo103bo$o103bo$\n13bo81bo$46bo$25b2o$122bo15bo$22bo3bo$87bo21bo$bo3bo$113bo13bo$5bo133b\no$79bo5bo$6bo40bo$67bo$51bo81bo$113bo$92bo23bo$41bo90bo$57bo$65bo6bo$\n117bo16bo$33bo5bo$96bobo$15bo80bo$32bo$28bo58bo$64bo33bo$50bo15bo$83bo\n44bo$50bo73bo$43bo14bo$8bo2bo$19bo61bo$49bo65bo$88bo37bo$39bo54bo$10bo\n9bo$77bo45bo$62bo65bo$69bo11bo$31bo91bo$34bo21bo$28bo75bo$100bobo$48bo\n20bo$54bo9bo$43bo35bo$38bo61bo$58bo34bo!\n"
+  },
+  {
     "n": 142,
     "k": 253,
     "credit": "Aleksandr Zakharov",
