@@ -999,6 +999,15 @@
     "rle": "x = 98, y = 98\n53bo2bo$47bo4bo$39b2o$25bo43bo$47bo25bo$62bobo$30bo28bo$20bo20bo$70bo\n11bo$43bo25bo$77bo7bo$22bo6bo$10bo3bo$33bo14bo$25bo59bo$8bo67bo$74bo5b\no$16bo48bo$40bo7bo$52bo7bo$10bo79bo$15bo52bo$35bo50bo$16bo29bo$4bo54bo\n$83bo10bo$42bo22bo$8bo$3bo5bo$21bo64bo$31bo59bo$43bo23bo$17bo8bo$5bo\n78bo$46bo13bo$5bo69bo$36bo24bo$19bo14bo$6bo17bo$53bo41bo$79bo15bo$o89b\no$71bo$66bo21bo$o38bo$bo17bo$63bo10bo$93bo2bo$79bo4bo$13bo4bo$bo2bo$\n23bo10bo$78bo17bo$58bo38bo$9bo21bo$26bo$7bo89bo$2bo15bo$2bo41bo$73bo\n17bo$63bo14bo$36bo24bo$22bo69bo$37bo13bo$13bo78bo$71bo8bo$30bo23bo$6bo\n59bo$11bo64bo$88bo5bo$89bo$32bo22bo$3bo10bo$38bo54bo$51bo29bo$11bo50bo\n$29bo52bo$7bo79bo$37bo7bo$49bo7bo$32bo48bo$17bo5bo$21bo67bo$12bo59bo$\n49bo14bo$83bo3bo$68bo6bo$12bo7bo$28bo25bo$15bo11bo$56bo20bo$38bo28bo$\n33bobo$24bo25bo$28bo43bo$57b2o$45bo4bo$41bo2bo!\n"
   },
   {
+    "n": 98,
+    "k": 196,
+    "credit": "Harrison Green",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/690",
+    "method": "Community submission",
+    "date": "2026-12-30",
+    "rle": "x = 98, y = 98\n45bo21bo$32bo19bo$17bo40bo$33bo9bo$25b2o$15bo57bo$34bo55bo$6bo61bo$47b\no31bo$55bo8bo$43bo28bo$81bobo$44bo5bo$22bo3bo$11bo29bo$68bo23bo$11bo\n11bo$31bo63bo$8bo33bo$21bo38bo$59bo5bo$48bo29bo$69bo14bo$63bo17bo$5bo\n61bo$10bo82bo$84bo8bo$36bo22bo$22bo21bo$7bo7bo$o23bo$62bo17bo$20bo75bo\n$9bo84bo$23bo67bo$31bo7bo$49bo20bo$19bo20bo$20bo6bo$2bo59bo$56bo3bo$\n40bo42bo$9bo69bo$87bo6bo$69bo15bo$bo95bo$46bo4bo$12bo76bo$36bo39bo$21b\no39bo$8bo76bo$46bo4bo$o95bo$12bo15bo$3bo6bo$18bo69bo$14bo42bo$37bo3bo$\n35bo59bo$70bo6bo$57bo20bo$27bo20bo$58bo7bo$6bo67bo$3bo84bo$bo75bo$17bo\n17bo$73bo23bo$82bo7bo$53bo21bo$38bo22bo$4bo8bo$4bo82bo$30bo61bo$16bo\n17bo$13bo14bo$19bo29bo$32bo5bo$37bo38bo$55bo33bo$2bo63bo$74bo11bo$5bo\n23bo$56bo29bo$71bo3bo$47bo5bo$14bobo$25bo28bo$33bo8bo$18bo31bo$29bo61b\no$7bo55bo$24bo57bo$71b2o$54bo9bo$39bo40bo$45bo19bo$30bo21bo!\n"
+  },
+  {
     "n": 99,
     "k": 190,
     "credit": "JackYBT (AI-agent search: Gemini, Codex)",
