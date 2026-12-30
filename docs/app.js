@@ -109,6 +109,28 @@ function scale(canvas){
 // Plot bounds are independent of the larger range supported by grid lookup.
 const plotLimit=64000;
 const chartRange={min:2,max:plotLimit,log:true};
+const densityMetric={name:'Density',value:(n,k)=>k/n,format:(v,precision)=>v.toFixed(precision)};
+const defectMetric={name:'Defect',value:(n,k)=>2*n-k,format:fmt};
+let metric=densityMetric;
+function metricText({n,k},precision=5){
+  return metric.format(metric.value(n,k),precision);
+}
+function changeMetric(){
+  metric=$('metricDefect').checked?defectMetric:densityMetric;
+  $('densityGuides').hidden=metric===defectMetric;
+  $('defectNote').hidden=metric===densityMetric;
+  $('graph').setAttribute('aria-label','Grid size on the '+metric.name.toLowerCase()+' plot. Use the arrow keys to change the selected size.');
+  $('columnMetric').textContent=$('boardMetric').textContent=metric.name;
+  if(!selected)return;
+  $('boardValue').textContent=metricText(selected);
+  // Updating the cells in place preserves table scroll, focus and the board viewer.
+  for(const row of $('rows').children){
+    row.children[2].textContent=metricText(record(+row.dataset.n),4);
+  }
+  hideTip();
+}
+$('metricDensity').onchange=$('metricDefect').onchange=changeMetric;
+changeMetric();
 function clearRangeError(){
   $('rangeError').hidden=true;
   for(const id of ['rangeMin','rangeMax'])$(id).setAttribute('aria-invalid','false');
@@ -156,6 +178,10 @@ $('resetRange').onclick=()=>{
   chartRange.log=true;
   applyRange(2,plotLimit);
 };
+function integerStep(raw){
+  const unit=10**Math.floor(Math.log10(Math.max(1,raw)));
+  return [1,2,5,10].find(m=>m*unit>=raw)*unit;
+}
 // Both end labels are mandatory. Use powers of ten and their subdivisions
 // over many decades, and evenly spaced integers for narrower windows.
 function gridTicks(min,max,log,x,width){
@@ -168,53 +194,68 @@ function gridTicks(min,max,log,x,width){
     for(const m of [1,2,5])for(let n=m;n<max;n*=10)add(n);
   }else{
     const count=Math.max(2,(x(max)-x(min))/Math.max(45,width(max)+18));
-    const raw=Math.max(1,(max-min)/count);
-    const unit=10**Math.floor(Math.log10(raw));
-    const stride=[1,2,5,10].find(m=>m*unit>=raw)*unit;
+    const stride=integerStep((max-min)/count);
     for(let n=Math.ceil(min/stride)*stride;n<max;n+=stride)add(n);
   }
   return ticks.sort((a,b)=>a-b);
 }
-// From each interval of constant point count sample both ends. For dense
-// ranges keep the minimum and maximum in each half-pixel of the display.
+function verticalAxis(low,high,defect){
+  if(defect){
+    const step=integerStep((high-low)/6);
+    const floor=Math.floor(low/step)*step;
+    // Even a window of entirely solved sizes needs a nonempty vertical span.
+    return {floor,ceiling:Math.max(floor+step,Math.ceil(high/step)*step),step};
+  }
+  const step=low<.9?.5:low<1.25?.25:.1;
+  return {floor:Math.max(0,Math.floor((low-.01)/step)*step),ceiling:2,step};
+}
+// On each interval of constant k, density decreases while defect increases.
+// Keep both endpoints, including both extrema in each half-pixel bucket.
 function drawChart(){
   if(!records)return;
   const {g,w,h}=scale($('graph'));
   if(!w)return;
   const {min,max,log}=chartRange;
-  const left=36,right=w-22,top=13,bottom=h-27;
+  const defect=metric===defectMetric;
+  const {value}=metric;
+  g.font='12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  const left=defect?Math.max(36,Math.ceil(g.measureText(fmt(2*max)).width)+12):36;
+  const right=w-22,top=13,bottom=h-27;
   const f=x=>log?Math.log(x):x,base=f(min),span=f(max)-base;
   const x=n=>left+(right-left)*(f(n)-base)/span;
   const at=xx=>{const v=base+(xx-left)/(right-left)*span;return Math.max(min,Math.min(max,Math.round(log?Math.exp(v):v)))};
   const data=[];
-  let floor=2,idx=0,hasHJSW=false;
+  let low=Infinity,high=0,idx=0,hasHJSW=false;
   while(idx<lookup.length-1&&lookup[idx+1][0]<=min)idx++;
   for(let n=min;n<=max;){
     const end=Math.min(max,(lookup[idx+1]?.[0]||max+1)-1);
     const k=lookup[idx][1],generated=lookup[idx][3]===-1;
+    const startValue=value(n,k),endValue=value(end,k);
+    low=Math.min(low,startValue,endValue);
+    high=Math.max(high,startValue,endValue);
     if(generated)hasHJSW=true;
     const last=data.at(-1);
     if(last&&last[3]===generated&&Math.abs(x(end)-last[0])<.45){
-      last[1]=Math.min(last[1],k/end);last[2]=Math.max(last[2],k/n);
+      last[1]=Math.min(last[1],startValue,endValue);
+      last[2]=Math.max(last[2],startValue,endValue);
     }else{
-      data.push([x(n),k/n,k/n,generated]);
-      if(end!==n)data.push([x(end),k/end,k/end,generated]);
+      data.push([x(n),startValue,startValue,generated]);
+      if(end!==n)data.push([x(end),endValue,endValue,generated]);
     }
-    floor=Math.min(floor,k/end);n=end+1;idx++;
+    n=end+1;idx++;
   }
-  const step=floor<.9?.5:floor<1.25?.25:.1;
-  floor=Math.max(0,Math.floor((floor-.01)/step)*step);
+  const {floor,ceiling,step}=verticalAxis(low,high,defect);
   $('hjswKey').hidden=!hasHJSW;
   const guideText=floor>1.5?'2.0':'1.5 and 2.0';
   if($('guideKey').textContent!==guideText)$('guideKey').textContent=guideText;
-  const y=z=>bottom-(bottom-top)*(z-floor)/(2-floor);
-  const axisFont='12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  g.font=axisFont;g.textAlign='right';g.textBaseline='middle';g.lineWidth=1;
+  const y=z=>bottom-(bottom-top)*(z-floor)/(ceiling-floor);
+  const pointY=r=>y(value(r.n,r.k));
+  g.textAlign='right';g.textBaseline='middle';g.lineWidth=1;
   for(let i=0;i<12;i++){
-    const t=2-i*step;if(t<floor-.00001)break;
+    const t=ceiling-i*step;if(t<floor-.00001)break;
     const yy=Math.round(y(t))+.5;
-    g.fillStyle='#586780';g.fillText(t.toFixed(step===.25?2:1),left-8,yy);
-    if(!i||Math.abs(t-1.5)<.00001)continue;
+    g.fillStyle='#586780';g.fillText(defect?fmt(t):t.toFixed(step===.25?2:1),left-8,yy);
+    if(!defect&&(!i||Math.abs(t-1.5)<.00001))continue;
     g.strokeStyle='#e0e6f0';g.beginPath();g.moveTo(left,yy);g.lineTo(right,yy);g.stroke();
   }
   const label=t=>t>=1000&&t%1000===0?t/1000+'k':fmt(t);
@@ -229,8 +270,8 @@ function drawChart(){
   g.lineTo(right,bottom);g.lineTo(left,bottom);g.closePath();
   const grad=g.createLinearGradient(0,top,0,bottom);grad.addColorStop(0,'#e2edffda');grad.addColorStop(1,'#f1f6ff45');g.fillStyle=grad;g.fill();
   // Keep both fixed references even if the asymptotic upper bound improves.
-  const guides=new Set([1.5,2]);
-  if(bounds){guides.add(bounds.lower.value);guides.add(bounds.upper.value)}
+  const guides=new Set(defect?[]:[1.5,2]);
+  if(bounds&&!defect){guides.add(bounds.lower.value);guides.add(bounds.upper.value)}
   let highlighted=false;
   g.setLineDash([5,4]);g.lineWidth=1.35;
   for(const height of guides){
@@ -261,11 +302,11 @@ function drawChart(){
   }
   const visible=records.filter(r=>r.n>=min&&r.n<=max&&record(r.n).direct);
   for(const r of visible){
-    g.fillStyle=blue;g.beginPath();g.arc(x(r.n),y(r.k/r.n),w<450?2.55:3.35,0,Math.PI*2);g.fill();
+    g.fillStyle=blue;g.beginPath();g.arc(x(r.n),pointY(r),w<450?2.55:3.35,0,Math.PI*2);g.fill();
   }
   for(const n of [selected?.n,hover]){
     if(!n||n<min||n>max)continue;
-    const xx=x(n),yy=y(record(n).k/n);
+    const xx=x(n),yy=pointY(record(n));
     const colour=n===selected.n?orange:'#263956';
     g.strokeStyle=colour;g.lineWidth=1.15;g.setLineDash([3,3]);g.beginPath();g.moveTo(xx,yy+5);g.lineTo(xx,bottom);g.stroke();g.setLineDash([]);
     g.beginPath();g.arc(xx,yy,5.6,0,Math.PI*2);g.fillStyle=colour;g.fill();g.strokeStyle='white';g.lineWidth=1.65;g.stroke();
@@ -273,14 +314,14 @@ function drawChart(){
   const canvas=$('graph');
   canvas.setAttribute('aria-valuemin',min);canvas.setAttribute('aria-valuemax',max);
   canvas.setAttribute('aria-valuenow',Math.min(max,Math.max(min,selected.n)));
-  canvas.setAttribute('aria-valuetext',selected.n>max?'Selection outside plot. Right endpoint '+fmt(max):'Grid '+selected.n+', '+selected.k+' points');
-  plot={x,y,at,min,max,w,h,visible};
+  canvas.setAttribute('aria-valuetext',selected.n>max?'Selection outside plot. Right endpoint '+fmt(max):'Grid '+selected.n+', '+selected.k+' points, '+metric.name.toLowerCase()+' '+metricText(selected));
+  plot={x,pointY,at,min,max,w,h,visible};
 }
 function onGraph(event){
   const rect=$('graph').getBoundingClientRect(),cx=event.clientX-rect.left,cy=event.clientY-rect.top;
   let size=plot.at(cx),d=9;
   for(const r of plot.visible){
-    const dist=Math.hypot(plot.x(r.n)-cx,plot.y(r.k/r.n)-cy);
+    const dist=Math.hypot(plot.x(r.n)-cx,plot.pointY(r)-cy);
     if(dist<d){size=r.n;d=dist}
   }
   return size;
@@ -291,9 +332,9 @@ $('graph').onpointermove=e=>{
   const n=onGraph(e);if(hover===n)return;
   hover=n;drawChart();
   const r=record(n),tip=$('tip');
-  tip.innerHTML='<b>'+fmt(n)+' × '+fmt(n)+'</b> · '+fmt(r.k)+' points<br>'+ (r.k/n).toFixed(5)+' · '+(r.hjsw?'HJSW · p = '+fmt(r.p):r.direct?'Direct':r.source>n?'Cropped':'Padded');
+  tip.innerHTML='<b>'+fmt(n)+' × '+fmt(n)+'</b> · '+fmt(r.k)+' points<br>'+metric.name+' '+metricText(r)+' · '+(r.hjsw?'HJSW · p = '+fmt(r.p):r.direct?'Direct':r.source>n?'Cropped':'Padded');
   tip.hidden=false;
-  const xx=plot.x(n),yy=plot.y(r.k/n);
+  const xx=plot.x(n),yy=plot.pointY(r);
   tip.style.left=(xx>plot.w/2?Math.max(0,xx-tip.offsetWidth-12):Math.min(plot.w-tip.offsetWidth,xx+12))+'px';
   tip.style.top=Math.min(yy,plot.h-tip.offsetHeight)+'px';
 };
@@ -325,7 +366,7 @@ function renderTable(){
     b.textContent=fmt(n);b.setAttribute('aria-label','Show grid '+n);
     row.insertCell().append(b);
     row.insertCell().textContent=fmt(r.k);
-    row.insertCell().textContent=(r.k/n).toFixed(4);
+    row.insertCell().textContent=metricText(r,4);
     row.insertCell().textContent=sourceName(r);
     if(n===selected.n){row.className='active';b.setAttribute('aria-current','true')}
   }
@@ -402,7 +443,7 @@ async function select(n){
   $('boardTitle').textContent=fmt(n)+' × '+fmt(n);
   $('boardCount').textContent=fmt(r.k)+(r.k===1?' point':' points');
   $('bigTitle').textContent=$('boardTitle').textContent+' · '+fmt(r.k)+' points';
-  $('k').textContent=fmt(r.k);$('density').textContent=(r.k/n).toFixed(5);
+  $('k').textContent=fmt(r.k);$('boardValue').textContent=metricText(r);
   $('sym').textContent='…';$('board').setAttribute('aria-label',$('bigTitle').textContent);
   $('back').disabled=!neighbour(-1);$('forward').disabled=!neighbour(1);
   const buttons=[$('copyBtn'),$('saveRLE'),$('saveXY'),$('expandBtn')];

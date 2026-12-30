@@ -8,6 +8,8 @@ The catalogue records the best verified examples contributed here. It makes no c
 
 When a larger configuration replaces an earlier one on the same grid, the earlier example can still give a better crop on a smaller grid. The catalogue keeps these bounds and links to the original RLE.
 
+Choose **Density** or **Defect** to switch the plot, board summary and table together. For a configuration with k points, k/n is a lower bound on D(n)/n and 2n − k is an upper bound on the defect 2n − D(n). A defect of zero settles that size.
+
 Choose **Linear** or **Log** to change the grid size axis without changing its range. Enter a lower and upper limit from 1 to 64,000 and press **Apply** or Enter. **Reset** restores the logarithmic view from 2 to 64,000. The table still accepts grid sizes up to 1,000,000.
 
 Click the board to enlarge it. Click, scroll or pinch to zoom, drag to pan and choose **Fit** to reset the view. Keyboard controls are +, −, the arrow keys and Home. The viewer redraws from the original coordinates at each magnification. RLE and coordinate downloads always contain the full configuration.
@@ -20,7 +22,7 @@ The page checks for updates once a minute while visible and when you return to t
 
 For each n ≥ 6, let p be the largest odd prime with 2p ≤ n. [Hall, Jackson, Sudbery and Wild (1975)](https://doi.org/10.1016/0097-3165(75)90043-6) give 3(p − 1) points on a grid of side 2p. The browser constructs them on demand using xy ≡ 1 (mod p) and the twelve blocks in [Construction 2.7 and Theorem 2.8 of Kovács, Nagy and Szabó](https://arxiv.org/pdf/2508.07632#page=7). Empty rows and columns extend the configuration to size n. The teal segments show where this improves the stored bounds. In the CSV, these rows have method `hjsw` and source size 2p.
 
-The grey dashed lines mark 3/2 and 2. The challenge asks for ⌈3n/2⌉ points at the smallest n ≥ 2 where the catalogue falls short. The browser recalculates it whenever the catalogue loads.
+The grey dashed lines in Density view mark 3/2 and 2. The challenge asks for ⌈3n/2⌉ points at the smallest n ≥ 2 where the catalogue falls short. The browser recalculates it whenever the catalogue loads.
 
 ## Asymptotic bounds
 

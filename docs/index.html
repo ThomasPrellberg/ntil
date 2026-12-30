@@ -6,12 +6,12 @@
 <meta name="referrer" content="no-referrer">
 <title>No three in line · Configuration catalogue</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script defer src="rle.js?v=2"></script>
 <script defer src="hjsw.js"></script>
 <script defer src="viewer.js"></script>
 <script defer src="tao.js?v=2"></script>
-<script defer src="app.js?v=9"></script>
+<script defer src="app.js?v=10"></script>
 </head>
 <body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -38,7 +38,10 @@
 <div class="layout" id="layout" hidden>
 <div class="plot panel">
 <div class="panelhead plotHead">
-  <h2>Density <i>D(n) / n</i></h2>
+  <div class="scales metrics" role="radiogroup" aria-label="Catalogue measure">
+    <label><input type="radio" name="metric" id="metricDensity" checked><span>Density <i>D(n) / n</i></span></label>
+    <label><input type="radio" name="metric" id="metricDefect"><span>Defect <i>2n − D(n)</i></span></label>
+  </div>
   <div class="scales" role="radiogroup" aria-label="Grid size axis">
     <label><input type="radio" name="scale" id="scaleLinear"><span>Linear</span></label>
     <label><input type="radio" name="scale" id="scaleLog" checked><span>Log</span></label>
@@ -54,11 +57,12 @@
 <p id="outsidePlot" hidden></p>
 <div class="chart" id="chart"><canvas id="graph" tabindex="0" role="slider" aria-label="Grid size on the density plot. Use the arrow keys to change the selected size."></canvas><div class="tooltip" id="tip" hidden></div></div>
 <div class="legend"><span><b class="dot"></b>Direct</span><span><b class="stroke"></b>Crop or padding</span><span id="hjswKey"><b class="stroke hjsw"></b><button id="hjswInfo" class="link" aria-label="About the HJSW construction">HJSW</button></span><span><b class="dot accent"></b>Selected</span><span class="axis">Grid size <i>n</i></span></div>
-<div class="legend references">
+<div class="legend references" id="densityGuides">
  <span><b class="guide"></b><span id="guideKey">1.5 and 2.0</span></span>
  <a id="boundsLink" href="https://teorth.github.io/optimizationproblems/constants/98a.html"><b id="boundGuide" class="guide" hidden></b>Asymptotic bounds <span id="limits"></span><svg><use href="#external"/></svg></a>
  <span id="checked"></span>
 </div>
+<p class="legend references" id="defectNote" hidden>Lower is better. A defect of zero means the configuration reaches 2<i>n</i> points.</p>
 <div class="challenge" id="challenge" hidden>
  <div><strong>First gap below 3/2</strong><p id="gapQuestion"></p></div>
  <a class="link" id="gapLink">View grid <svg><use href="#next"/></svg></a>
@@ -68,7 +72,7 @@
 <aside class="board panel" id="preview">
 <div class="panelhead"><div class="identity"><h2 id="boardTitle"></h2><span id="boardCount"></span></div><div class="controls"><button id="back" title="Previous configuration" aria-label="Previous configuration"><svg><use href="#prev"/></svg></button><button id="forward" title="Next configuration" aria-label="Next configuration"><svg><use href="#next"/></svg></button><button id="expandBtn" title="Enlarge board" aria-label="Enlarge board"><svg><use href="#expand"/></svg></button></div></div>
 <div class="drawing"><canvas id="board" aria-label="Point configuration"></canvas><div class="coord" hidden></div></div>
-<div class="summary"><div><small>Points</small><strong id="k"></strong></div><div><small>Density</small><strong id="density"></strong></div><div><small>Rotation</small><strong id="sym"></strong></div></div>
+<div class="summary"><div><small>Points</small><strong id="k"></strong></div><div><small id="boardMetric">Density</small><strong id="boardValue"></strong></div><div><small>Rotation</small><strong id="sym"></strong></div></div>
 <div class="credit" id="credit"></div>
 <div class="actions"><button class="primary" id="copyBtn"><svg><use href="#copy"/></svg>Copy RLE</button><button id="saveRLE"><svg><use href="#down"/></svg>RLE</button><button id="saveXY"><svg><use href="#down"/></svg>Coordinates</button></div>
 <div id="copyStatus" role="status"></div>
@@ -83,7 +87,7 @@
 <div class="panelhead"><h2 id="tableTitle">Configurations</h2>
 <form id="lookup" role="search"><label for="jump"><i>n</i> =</label><input type="text" inputmode="numeric" maxlength="9" required placeholder="Grid size" aria-label="Grid size" id="jump"><button aria-label="Go to size" title="Go to size"><svg><use href="#next"/></svg></button></form></div>
 <div class="tablewrap" id="tablewrap"><table>
-<thead><tr><th>Grid <i>n</i></th><th>Points</th><th>Density</th><th>Source</th></tr></thead>
+<thead><tr><th>Grid <i>n</i></th><th>Points</th><th id="columnMetric">Density</th><th>Source</th></tr></thead>
 <tbody id="rows"></tbody></table></div>
 <div class="caption"><span id="count"></span><button class="link" id="csv"><svg><use href="#down"/></svg>CSV</button></div>
 </section>
@@ -94,8 +98,9 @@
 <h2>About the catalogue</h2>
 <p>Let <i>D(n)</i> be the largest number of points on an <i>n</i> × <i>n</i> integer grid with no three collinear. At most two points can lie in each row. A configuration of <i>2n</i> points therefore settles that grid size. Pale green highlights these entries in Configurations and Latest updates.</p>
 <p>The creation of this catalogue was inspired by the work of two middle school students, Xuanyi Liu and Shixu Liu, from Chongqing Bashu Secondary School, China, and the subsequent correspondence with their mathematics teacher, Dewei Li.</p>
-<h3>Reading the plot</h3><p>The dots give the best direct configurations held here. The pale line adds the bounds obtained by taking any of the four corner squares of a larger example, or by placing a smaller example on a larger grid. A dip may simply mean that nobody has submitted a configuration for that size. The heights are lower bounds on <i>D(n) / n</i>. Choose Linear or Log for the grid size axis. Enter two sizes from 1 to 64,000 and press Apply. Reset restores the logarithmic view from 2 to 64,000. The grid of side 1 has just one point.</p>
-<p>The grey dashed lines mark the historical benchmark 1.5 and the row bound 2.0. The purple dashes show where the bounds from <a href="https://teorth.github.io/optimizationproblems/constants/98a.html">Terry Tao’s catalogue</a> fall between them. These concern <i>C</i><sub>98</sub> = lim inf <i>D(n) / n</i> as <i>n</i> tends to infinity. Individual grid sizes can fall outside this interval. An asterisk marks a bound awaiting verification in that catalogue. <span id="checkInfo"></span></p>
+<h3>Reading the plot</h3><p>For a configuration with <i>k</i> points, Density shows <i>k / n</i>, a lower bound on <i>D(n) / n</i>. Defect shows <i>2n − k</i>, an upper bound on <i>2n − D(n)</i>. Each extra point reduces the defect by one.</p>
+<p>The dots give the best direct configurations held here. The pale line adds the bounds obtained by taking any of the four corner squares of a larger example, or by placing a smaller example on a larger grid. Choose Linear or Log for the grid size axis. Enter two sizes from 1 to 64,000 and press Apply. Reset restores the logarithmic view from 2 to 64,000. The grid of side 1 has just one point.</p>
+<p>In Density view the grey dashed lines mark the historical benchmark 1.5 and the row bound 2.0. The purple dashes show where the bounds from <a href="https://teorth.github.io/optimizationproblems/constants/98a.html">Terry Tao’s catalogue</a> fall between them. These concern <i>C</i><sub>98</sub> = lim inf <i>D(n) / n</i> as <i>n</i> tends to infinity. Individual grid sizes can fall outside this interval. An asterisk marks a bound awaiting verification in that catalogue. <span id="checkInfo"></span></p>
 <p>Choose a point on the graph or enter a grid size up to 1,000,000. Select the board to enlarge it. Click, scroll or pinch to zoom, drag to pan and choose Fit to see the whole grid. On a keyboard use + and −, the arrow keys and Home. On large grids the marks overlap until you zoom in. Downloads always contain the full configuration.</p>
 <p>The rotation field records the smallest nontrivial rotation that preserves the displayed set.</p>
 <h3 id="hjswHeading">The HJSW construction</h3>

@@ -10,7 +10,7 @@ require('../docs/rle.js');
 // Only the parts of the DOM used for the table, details, plot and updates.
 function element() {
   return {
-    children: [], dataset: {}, setAttribute(name, value) { this[name] = String(value); },
+    children: [], dataset: {}, style: {}, setAttribute(name, value) { this[name] = String(value); },
     focus() {}, insertAdjacentHTML() {}, getBoundingClientRect: () => ({ top: 60 }),
     append(...nodes) { this.children.push(...nodes); },
     replaceChildren(...nodes) { this.children = nodes; },
@@ -113,33 +113,86 @@ test('a live refresh shows the full history, with a fallback for three-entry fee
   assert.equal(requests.filter(u => u.startsWith('catalogue.json')).length, 1);
 });
 
-test('linear plot boundaries survive a new catalogue revision', async () => {
-  const { el, minute } = await openGrid(release(78));
+function plotSpy(el) {
   const graph = el('graph');
   graph.clientWidth = 560;
   graph.clientHeight = 240;
-  let markerX;
+  graph.getBoundingClientRect = () => ({ top: 0, left: 0 });
+  const marker = {};
   graph.getContext = () => ({
     scale() {}, beginPath() {}, fill() {}, fillText() {}, moveTo() {}, lineTo() {},
-    stroke() {}, closePath() {}, setLineDash() {}, arc(x) { markerX = x; },
+    stroke() {}, closePath() {}, setLineDash() {}, arc(x, y) { Object.assign(marker, { x, y }); },
     measureText: text => ({ width: text.length * 7 }),
     createLinearGradient: () => ({ addColorStop() {} })
   });
+  return { graph, marker };
+}
+
+test('defect uses the current point count and survives a live improvement', async () => {
+  const { app, el, minute, requests } = await openGrid(release(78));
+  const { graph, marker } = plotSpy(el);
+  const cell = () => el('rows').querySelector('.active').children[2].textContent;
+  el('rangeMin').value = '78';
+  el('rangeMax').value = '80';
+  el('rangeForm').onsubmit({ preventDefault() {} });
+  el('scaleLinear').onchange();
+  const before = requests.length;
+  el('metricDefect').checked = true;
+  el('metricDefect').onchange();
+  assert.equal(requests.length, before);
+  assert.equal(el('columnMetric').textContent, 'Defect');
+  assert.equal(el('boardMetric').textContent, 'Defect');
+  assert.equal(el('boardValue').textContent, '4');
+  assert.equal(cell(), '4');
+  assert.equal(el('densityGuides').hidden, true);
+  assert.match(graph['aria-valuetext'], /defect 4/);
+  assert.equal(marker.y, 13); // Upper endpoint of a constant-k interval.
+  graph.onpointermove({ clientX: marker.x, clientY: marker.y });
+  assert.match(el('tip').innerHTML, /Defect 4 · Padded/);
+  graph.onpointerleave();
+  await minute(release(80));
+  assert.equal(cell(), '0');
+  assert.equal(el('boardValue').textContent, '0');
+  assert.equal(marker.y, graph.clientHeight - 27);
+  assert.match(graph['aria-valuetext'], /defect 0/);
+  assert.equal(app.location.hash, '#n=80');
+  assert.deepEqual([graph['aria-valuemin'],graph['aria-valuemax']], ['78','80']);
+  el('metricDefect').checked = false;
+  el('metricDensity').onchange();
+  assert.equal(el('densityGuides').hidden, false);
+  assert.equal(el('boardValue').textContent, '2.00000');
+  assert.equal(cell(), '2.0000');
+  assert.ok(Math.abs(marker.y - 13) < 1e-9);
+});
+
+test('defect ticks span all-solved grids, local differences and the full plot', async () => {
+  const { app } = await openGrid(release(80));
+  for (const [min,max] of [[0,0],[0,2],[23189,23191],[0,27789]]) {
+    const {floor,ceiling,step} = app.verticalAxis(min,max,true);
+    assert.ok(floor >= 0 && floor <= min && ceiling >= max && ceiling > floor);
+    assert.ok(Number.isInteger(step) && step >= 1 && (ceiling-floor)/step <= 8);
+    if (max-min <= 2) assert.equal(step,1);
+  }
+});
+
+test('linear plot boundaries survive a new catalogue revision', async () => {
+  const { el, minute } = await openGrid(release(78));
+  const { graph, marker } = plotSpy(el);
   el('scaleLog').checked = true;
   el('rangeMin').value = '75';
   el('rangeMax').value = '200';
   el('rangeForm').onsubmit({ preventDefault() {} });
-  const logX = markerX;
+  const logX = marker.x;
   el('scaleLinear').checked = true;
   el('scaleLog').checked = false;
   el('scaleLinear').onchange();
-  const linearX = markerX;
+  const linearX = marker.x;
   assert.ok(linearX < logX);
   const range = () => [graph['aria-valuemin'], graph['aria-valuemax'], graph['aria-valuenow']];
   assert.deepEqual(range(), ['75', '200', '80']);
   await minute(release(80));
   assert.deepEqual(range(), ['75', '200', '80']);
-  assert.equal(markerX, linearX);
+  assert.equal(marker.x, linearX);
   assert.equal(el('scaleLinear').checked, true);
   assert.equal(el('k').textContent, '160');
   el('resetRange').onclick();
