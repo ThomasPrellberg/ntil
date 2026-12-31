@@ -81,7 +81,7 @@ function record(n){
   let l=0,h=lookup.length;
   while(l+1<h){const m=(l+h)>>1;if(lookup[m][0]<=n)l=m;else h=m}
   const [,k,source,c,file=source]=lookup[l];
-  if(c===-1)return {n,k,source,hjsw:true,p:source/2,direct:false};
+  if(c===-1)return {n,k,source,hjsw:true,p:source/2,direct:false,method:source>n?'hjsw-crop':'hjsw'};
   return {n,k,source,c,file,direct:n===source,original:boards.get(file)};
 }
 function challenge(){
@@ -416,7 +416,7 @@ $('graph').onpointermove=e=>{
   const n=onGraph(e);if(hover===n)return;
   hover=n;drawChart();
   const r=record(n),tip=$('tip');
-  tip.innerHTML='<b>'+fmt(n)+' × '+fmt(n)+'</b> · '+fmt(r.k)+' points<br>'+metric.name+' '+metricText(r)+' · '+(r.hjsw?'HJSW · p = '+fmt(r.p):r.direct?'Direct':r.source>n?'Cropped':'Padded');
+  tip.innerHTML='<b>'+fmt(n)+' × '+fmt(n)+'</b> · '+fmt(r.k)+' points<br>'+metric.name+' '+metricText(r)+' · '+(r.hjsw?sourceName(r):r.direct?'Direct':r.source>n?'Cropped':'Padded');
   tip.hidden=false;
   const xx=plot.x(n),yy=plot.pointY(r);
   tip.style.left=(xx>plot.w/2?Math.max(0,xx-tip.offsetWidth-12):Math.min(plot.w-tip.offsetWidth,xx+12))+'px';
@@ -432,7 +432,7 @@ $('graph').onkeydown=e=>{
 };
 const showBoard=createBoardViewer(scale);
 function sourceName(r){
-  if(r.hjsw)return 'HJSW · p = '+fmt(r.p);
+  if(r.hjsw)return (r.method==='hjsw-crop'?'HJSW crop':'HJSW')+' · p = '+fmt(r.p);
   return r.direct?r.original.credit:(r.source>r.n?'Crop of ':'Padded from ')+fmt(r.source);
 }
 function renderTable(){
@@ -484,7 +484,8 @@ function metadata(r){
     const name=document.createElement('a');
     name.href='https://arxiv.org/pdf/2508.07632#page=7';name.rel='noopener';name.target='_blank';
     name.innerHTML='Hall, Jackson, Sudbery &amp; Wild (1975) <svg><use href="#external"/></svg>';
-    meta.append(name,document.createElement('br'),'Modular hyperbola · p = '+fmt(r.p)+' · 3(p − 1) points');
+    const detail=r.method==='hjsw-crop'?'Top-left crop of '+fmt(r.source)+' × '+fmt(r.source):'3(p − 1) points';
+    meta.append(name,document.createElement('br'),'Modular hyperbola · p = '+fmt(r.p)+' · '+detail);
     const other=boards.get(r.n);
     if(other){
       const link=document.createElement('a');link.className='origin';
@@ -546,7 +547,7 @@ async function select(n){
     }
     if(r!==selected)return;
     if(r.hjsw){
-      points=HJSW.points(r.p);
+      points=HJSW.points(r.p,n);
     }else{
       const {coords}=cache.get(r.file);
       const dx=r.c&1?r.source-n:0,dy=r.c&2?r.source-n:0;
@@ -577,7 +578,7 @@ $('copyBtn').onclick=async()=>{
   catch{$('inspect').open=true;$('code').select();$('copyStatus').textContent='The RLE is selected. Use your usual copy shortcut.'}
 };
 $('csv').onclick=()=>download('ntil-bounds.csv','n,k,k_over_n,source_n,method\n'+
-  Array.from({length:maxN},(_,i)=>{const r=record(i+1);return [r.n,r.k,(r.k/r.n).toFixed(10),r.source,r.hjsw?'hjsw':r.direct?'direct':r.source>r.n?'crop':'padding'].join(',')}).join('\n')+'\n');
+  Array.from({length:maxN},(_,i)=>{const r=record(i+1);return [r.n,r.k,(r.k/r.n).toFixed(10),r.source,r.hjsw?r.method:r.direct?'direct':r.source>r.n?'crop':'padding'].join(',')}).join('\n')+'\n');
 new ResizeObserver(()=>{if(selected)drawChart()}).observe($('chart'));
 window.onhashchange=()=>{if(records)select(hashN())};
 function hashN(){const n=Number(location.hash.slice(3));return /^#n=\d+$/.test(location.hash)&&n>=1&&n<=1e6?n:100}

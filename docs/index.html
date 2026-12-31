@@ -8,10 +8,10 @@
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css?v=10">
 <script defer src="rle.js?v=2"></script>
-<script defer src="hjsw.js"></script>
+<script defer src="hjsw.js?v=2"></script>
 <script defer src="viewer.js"></script>
 <script defer src="tao.js?v=2"></script>
-<script defer src="app.js?v=11"></script>
+<script defer src="app.js?v=12"></script>
 </head>
 <body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -115,6 +115,7 @@
 <p>The rotation field records the smallest nontrivial rotation that preserves the displayed set.</p>
 <h3 id="hjswHeading">The HJSW construction</h3>
 <p>For each <i>n</i> ≥ 6, take the largest odd prime <i>p</i> with 2<i>p</i> ≤ <i>n</i>. Hall, Jackson, Sudbery and Wild (1975) give 3(<i>p</i> − 1) points in a square of side 2<i>p</i>. Wherever this improves the catalogue, the plot shows the result in teal. The browser generates the points from <i>xy</i> ≡ 1 (mod <i>p</i>) using <a href="https://arxiv.org/pdf/2508.07632#page=7">Construction 2.7 and Theorem 2.8</a> and leaves any extra rows and columns empty.</p>
+<p>Between successive HJSW boards we also try the top-left <i>n</i> × <i>n</i> crop of the next board up to side 1,000,000. A crop only replaces an existing bound if it improves the count. The CSV labels these rows <code>hjsw-crop</code> and gives the original board size.</p>
 <p>The challenge picks the first size from <i>n</i> = 2 where the catalogue falls short of density 3/2.</p>
 <h3>Checking a configuration</h3><p>Each direct example passes an <a href="https://github.com/ThomasPrellberg/ntil/blob/main/tools/verify.cpp">exact integer check</a> of the coordinates and directions through each point. Cropping and padding preserve the property. This is a collection of verified examples, with no claim of completeness or priority.</p>
 <p>Sources include <a href="https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html">Achim Flammenkamp’s collection</a>, the <a href="https://oeis.org/A272651">OEIS</a> and <a href="https://rstation.ai/problems/no_three_in_line">rStation</a>. Follow each example’s source link for details. See also <a href="https://leapsinbounds.org/constants/">Leaps in Bounds</a>.</p>

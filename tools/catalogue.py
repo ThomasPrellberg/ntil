@@ -137,16 +137,46 @@ def bounds(records):
     return result
 
 
+def hjsw_crop(p, depth):
+    """Top-left crop of side 2p-depth, for 0 <= depth < p."""
+    h = (p - 1) // 2
+    count = 3 * (p - 1)
+    for col in range(p - depth, p):
+        # Remove the right strip, then the bottom strip except for the
+        # bottom-right overlap. The last row and column h+p are empty.
+        count -= 2 if col > h else 0 if col == h else 1
+        y = col + 1
+        if y == p:
+            continue
+        count -= 2 if y > h else 1
+        x = pow(y, -1, p)
+        if (y > h or x <= h) and (x + h) % p >= p - depth:
+            count += 1
+    return count
+
+
 def hjsw_bound(n):
-    """Pad the Hall–Jackson–Sudbery–Wild construction on the largest fitting 2p grid."""
+    """Compare padding with a crop of the next HJSW board within LIMIT."""
+    if n < 6:
+        return 0
+    def prime(p):
+        return all(p % d for d in range(3, isqrt(p) + 1, 2))
     p = n // 2
     if p % 2 == 0:
         p -= 1
-    while p >= 3:
-        if all(p % d for d in range(3, isqrt(p) + 1, 2)):
-            return 3 * (p - 1)
+    while not prime(p):
         p -= 2
-    return 0
+    padded = 3 * (p - 1)
+    if n == 2 * p:
+        return padded
+    q = n // 2 + 1
+    if q % 2 == 0:
+        q += 1
+    while 2 * q <= LIMIT and not prime(q):
+        q += 2
+    if 2 * q > LIMIT:
+        return padded
+    return max(padded, hjsw_crop(q, 2 * q - n))
 
 
 def bound(n):

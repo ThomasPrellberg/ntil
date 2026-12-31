@@ -24,6 +24,8 @@ The page checks for updates once a minute while visible and when you return to t
 
 For each n ≥ 6, let p be the largest odd prime with 2p ≤ n. [Hall, Jackson, Sudbery and Wild (1975)](https://doi.org/10.1016/0097-3165(75)90043-6) give 3(p − 1) points on a grid of side 2p. The browser constructs them on demand using xy ≡ 1 (mod p) and the twelve blocks in [Construction 2.7 and Theorem 2.8 of Kovács, Nagy and Szabó](https://arxiv.org/pdf/2508.07632#page=7). Empty rows and columns extend the configuration to size n. The teal segments show where this improves the stored bounds. In the CSV, these rows have method `hjsw` and source size 2p.
 
+Between consecutive HJSW boards we also try the top-left n × n crop of the next larger board (up to side 1,000,000). The CSV records `hjsw-crop` and the larger source side. Ties keep the previous source: a stored configuration takes precedence over padding, and padding over cropping. The viewer and the Python submission check count only the lost boundary strips, subtracting their overlap once; the browser generates the actual coordinates only on demand.
+
 The grey dashed lines in Density view mark 3/2 and 2. The challenge asks for ⌈3n/2⌉ points at the smallest n ≥ 2 where the catalogue falls short. The browser recalculates it whenever the catalogue loads.
 
 ## Asymptotic bounds

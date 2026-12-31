@@ -22,7 +22,7 @@ const HJSW = (() => {
     return primes[lo - 1] || 0;
   }
 
-  function points(p) {
+  function points(p, n = 2 * p) {
     if (!Number.isInteger(p) || p < 3 || p % 2 === 0 || p > limit / 2 || composite[p]) {
       throw RangeError('Expected an odd prime up to 500,000');
     }
@@ -50,24 +50,64 @@ const HJSW = (() => {
         result[bottom++] = [right, y + p - 1];
       }
     }
-    return result;
+    return n < 2 * p ? result.filter(([x, y]) => x < n && y < n) : result;
   }
 
-  // Sweep both sorted lists of changes. A corner of -1 denotes a generated
-  // board. On ties keep the stored configuration and its full provenance.
+  // Count the top-left crops between consecutive prime boards without
+  // generating either board. By Bertrand's postulate, depth < p. Each
+  // removed row or column is therefore in the bottom or right half.
+  function cropCounts(p, depth) {
+    const h = (p - 1) / 2;
+    const counts = new Int32Array(depth + 1);
+    // Bottom-right points are lost twice, once per strip. Credit each back
+    // at the first depth where both strips contain it. Row b+p has y=b+1.
+    for (let t = 1; t < depth; t++) {
+      // y = p-t; find its inverse using Euclid, not a table of length p.
+      let u = p, v = p - t, a = 0, b = 1;
+      while (v) {
+        const q = Math.floor(u / v);
+        [u, v] = [v, u - q * v];
+        [a, b] = [b, a - q * b];
+      }
+      const x = (a + p) % p;
+      if (p - t <= h && x > h) continue; // missing bottom-right corner
+      const d = Math.max(t + 1, p - (x + h) % p);
+      if (d <= depth) counts[d]++;
+    }
+    let k = 3 * (p - 1);
+    counts[0] = k;
+    for (let d = 1; d <= depth; d++) {
+      const col = p - d, y = col + 1;
+      k -= col > h ? 2 : col === h ? 0 : 1;
+      k -= y === p ? 0 : y > h ? 2 : 1;
+      k += counts[d];
+      counts[d] = k;
+    }
+    return counts;
+  }
+
+  // A corner of -1 denotes a generated board. Its source side determines
+  // whether to crop or pad. Keep stored provenance, then padding, on ties.
   function merge(lookup, maxN = limit) {
     if (!Number.isInteger(maxN) || maxN < 1 || maxN > limit) throw RangeError('Invalid grid size');
     const rows = [];
-    let i = 0, j = 0, stored, generated, previous;
-    while (true) {
-      const a = lookup[i]?.[0] ?? Infinity;
-      const b = j < primes.length ? 2 * primes[j] : Infinity;
-      const n = Math.min(a, b);
-      if (n > maxN) break;
-      if (a === n) stored = lookup[i++];
-      if (b === n) generated = [n, 3 * (primes[j++] - 1), n, -1];
-      const best = !stored || (generated && generated[1] > stored[1]) ? generated : stored;
-      if (best !== previous) rows.push(best);
+    let i = 0, j = 0, stored, padded, previous, crops;
+    let next = 2 * primes[0];
+    for (let n = 1; n <= maxN; n++) {
+      if (lookup[i]?.[0] === n) stored = lookup[i++];
+      if (n === next) {
+        padded = [n, 3 * (primes[j] - 1), n, -1];
+        j++;
+        next = j < primes.length ? 2 * primes[j] : Infinity;
+        crops = next <= limit ? cropCounts(primes[j], next - n - 1) : null;
+      }
+      let best = !stored || (padded && padded[1] > stored[1]) ? padded : stored;
+      if (crops && n > padded[0] && crops[next - n] > best[1]) {
+        const k = crops[next - n];
+        if (previous?.[1] === k && previous[2] === next && previous[3] === -1) continue;
+        best = [n, k, next, -1];
+      }
+      if (best && best !== previous) rows.push(best);
       previous = best;
     }
     return rows;
@@ -84,6 +124,6 @@ const HJSW = (() => {
     return null;
   }
 
-  return Object.freeze({ prime, points, merge, gap });
+  return Object.freeze({ prime, points, cropCounts, merge, gap });
 })();
 if (typeof module !== 'undefined') module.exports = HJSW;

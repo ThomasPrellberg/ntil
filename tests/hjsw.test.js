@@ -32,12 +32,33 @@ test('generated points have the correct hyperbola residues, count and RLE order'
   }
 });
 
+test('boundary counts agree with explicitly cropped boards, including overlap', () => {
+  for (const p of [3, 5, 7, 11, 13, 17, 23, 37, 101, 373, 379, 4513, 4591, 32003]) {
+    const full = HJSW.points(p);
+    const depth = Math.min(p - 1, 40);
+    const counts = HJSW.cropCounts(p, depth);
+    for (let d = 0; d <= depth; d++) {
+      const n = 2 * p - d;
+      const crop = full.filter(([x, y]) => x < n && y < n);
+      assert.equal(counts[d], crop.length, `p=${p}, depth=${d}`);
+      if (d === 1 || d === depth) assert.deepEqual(HJSW.points(p, n), crop);
+    }
+  }
+});
+
 test('merging restores archived provenance on ties and respects the requested range', () => {
   const stored = [[1, 1, 1, 0], [7, 5, 9, 1], [8, 6, 15, 2, '15-20'],
                   [10, 12, 10, 0], [15, 19, 15, 0]];
   assert.deepEqual(HJSW.merge(stored, 14),
-    [stored[0], [6, 6, 6, -1], stored[2], stored[3], [14, 18, 14, -1]]);
+    [stored[0], [6, 6, 6, -1], stored[2], [9, 10, 10, -1], stored[3],
+     [13, 16, 14, -1], [14, 18, 14, -1]]);
   assert.deepEqual(HJSW.merge(stored, 15).at(-1), stored[4]);
+  assert.deepEqual(HJSW.merge([], 8).at(-1), [6, 6, 6, -1]); // Padding ties a crop.
+  const archive = [9, 10, 16, 3, '16-21'];
+  assert.equal(HJSW.merge([archive], 9).at(-1), archive);
+  assert.deepEqual(HJSW.merge([], 9025).at(-1), [9025, 13534, 9026, -1]);
+  assert.deepEqual(HJSW.merge([], 9176).at(-1), [9176, 13749, 9182, -1]);
+  assert.deepEqual(HJSW.merge([]).at(-1), [999958, 1499934, 999958, -1]);
 });
 
 test('the challenge skips n = 1, treats equality as success and moves after a contribution', () => {
