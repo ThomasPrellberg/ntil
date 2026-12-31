@@ -6,12 +6,12 @@
 <meta name="referrer" content="no-referrer">
 <title>No three in line · Configuration catalogue</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script defer src="rle.js?v=2"></script>
 <script defer src="hjsw.js?v=2"></script>
 <script defer src="viewer.js"></script>
 <script defer src="tao.js?v=2"></script>
-<script defer src="app.js?v=12"></script>
+<script defer src="app.js?v=13"></script>
 </head>
 <body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -94,11 +94,19 @@
 </div>
 <section class="catalogue panel" aria-labelledby="tableTitle">
 <div class="panelhead"><h2 id="tableTitle">Configurations</h2>
+<label class="allSizes"><input type="checkbox" id="showAll" aria-controls="rows">Show all sizes</label>
 <form id="lookup" role="search"><label for="jump"><i>n</i> =</label><input type="text" inputmode="numeric" maxlength="9" required placeholder="Grid size" aria-label="Grid size" id="jump"><button aria-label="Go to size" title="Go to size"><svg><use href="#next"/></svg></button></form></div>
 <div class="tablewrap" id="tablewrap"><table>
 <thead><tr><th>Grid <i>n</i></th><th>Points</th><th id="columnMetric">Density</th><th>Source</th></tr></thead>
 <tbody id="rows"></tbody></table></div>
-<div class="caption"><span id="count"></span><button class="link" id="csv"><svg><use href="#down"/></svg>CSV</button></div>
+<div class="caption">
+<div class="tablePages">
+  <button class="icon" id="prevPage" aria-label="Previous 100 sizes" title="Previous 100 sizes" hidden><svg><use href="#prev"/></svg></button>
+  <span id="count" aria-live="polite"></span>
+  <button class="icon" id="nextPage" aria-label="Next 100 sizes" title="Next 100 sizes" hidden><svg><use href="#next"/></svg></button>
+</div>
+<button class="link" id="csv"><svg><use href="#down"/></svg>CSV</button>
+</div>
 </section>
 </div>
 <footer><span>Thomas Prellberg</span><a href="https://teorth.github.io/optimizationproblems/constants/98a.html">Asymptotic bounds <svg><use href="#external"/></svg></a><a href="https://github.com/ThomasPrellberg/ntil/blob/main/tools/verify.cpp">Exact verifier <svg><use href="#external"/></svg></a><button id="format" class="link">RLE format</button></footer>
@@ -112,6 +120,7 @@
 <p>The dots give the best direct configurations held here. The pale line adds the bounds obtained by taking any of the four corner squares of a larger example, or by placing a smaller example on a larger grid. Choose Linear or Log for the grid size axis. Enter two sizes from 1 to 64,000 and press Apply. Reset restores the logarithmic view from 2 to 64,000. The grid of side 1 has just one point.</p>
 <p>In Density view the grey dashed lines mark the historical benchmark 1.5 and the row bound 2.0. The purple dashes show where the bounds from <a href="https://teorth.github.io/optimizationproblems/constants/98a.html">Terry Tao’s catalogue</a> fall between them. These concern <i>C</i><sub>98</sub> = lim inf <i>D(n) / n</i> as <i>n</i> tends to infinity. Individual grid sizes can fall outside this interval. An asterisk marks a bound awaiting verification in that catalogue. <span id="checkInfo"></span></p>
 <p>Choose a point on the graph or enter a grid size up to 1,000,000. Select the board to enlarge it. Click, scroll or pinch to zoom, drag to pan and choose Fit to see the whole grid. On a keyboard use + and −, the arrow keys and Home. On large grids the marks overlap until you zoom in. Downloads always contain the full configuration.</p>
+<p>The table starts with sizes that have a stored configuration, plus the selected size. Choose <b>Show all sizes</b> to include intermediate sizes in groups of 100. The arrows beside the board then move one size at a time.</p>
 <p>The rotation field records the smallest nontrivial rotation that preserves the displayed set.</p>
 <h3 id="hjswHeading">The HJSW construction</h3>
 <p>For each <i>n</i> ≥ 6, take the largest odd prime <i>p</i> with 2<i>p</i> ≤ <i>n</i>. Hall, Jackson, Sudbery and Wild (1975) give 3(<i>p</i> − 1) points in a square of side 2<i>p</i>. Wherever this improves the catalogue, the plot shows the result in teal. The browser generates the points from <i>xy</i> ≡ 1 (mod <i>p</i>) using <a href="https://arxiv.org/pdf/2508.07632#page=7">Construction 2.7 and Theorem 2.8</a> and leaves any extra rows and columns empty.</p>

@@ -30,7 +30,7 @@ function release(last, sizes = [1, 78, 80]) {
   return { body, revision, updates };
 }
 
-async function openGrid(initial) {
+async function openGrid(initial, HJSW = require('../docs/hjsw.js')) {
   let live = initial, served = initial, now = Date.now(), tick;
   const nodes = {}, el = id => nodes[id] ??= element();
   const requests = [];
@@ -41,7 +41,7 @@ async function openGrid(initial) {
     Date: class extends Date { static now() { return now; } },
     setInterval(fn, ms) { if (ms === 60000) tick = fn; },
     createBoardViewer: () => () => {}, TaoBounds: { load() {} },
-    HJSW: require('../docs/hjsw.js'), RLE, TextDecoder, AbortSignal, crypto: webcrypto,
+    HJSW, RLE, TextDecoder, AbortSignal, crypto: webcrypto,
     async fetch(url) {
       requests.push(url);
       if (url.startsWith('live.json?')) return Response.json({
@@ -94,6 +94,81 @@ test('an open grid follows a verified release from padding to a direct record', 
   assert.equal(el('code').value, read('boards/80.rle'));
   assert.equal(app.location.hash, '#n=80');
   assert.ok(requests.includes('boards/80.rle?k=160&v=' + next.revision));
+});
+
+test('all sizes keeps derived rows visible when a neighbouring source grid is selected', async () => {
+  const { app, el } = await openGrid(release(80));
+  const sizes = () => el('rows').children.map(row => +row.dataset.n);
+  const row = n => el('rows').children.find(r => +r.dataset.n === n);
+  const showAll = checked => {
+    el('showAll').checked = checked;
+    el('showAll').onchange();
+  };
+  assert.deepEqual(sizes(), [1, 78, 80]);
+  assert.equal(app.neighbour(-1), 78);
+  assert.equal(el('forward').disabled, true);
+  showAll(true);
+  assert.equal(app.neighbour(-1), 79);
+  assert.equal(app.neighbour(1), 81);
+  assert.equal(el('forward').disabled, false);
+  app.location.hash = '#n=79';
+  await app.select(79);
+  app.location.hash = '#n=80';
+  await app.select(80);
+  assert.deepEqual(row(79).children.slice(1).map(cell => cell.textContent),
+    ['156', '1.9747', 'Padded from 78']);
+  assert.equal(row(79).dataset.solved, undefined);
+  assert.equal(row(80).dataset.solved, 'true');
+  assert.equal(row(80).children[3].textContent, 'Harrison Green');
+  el('metricDefect').checked = true;
+  el('metricDefect').onchange();
+  assert.equal(row(79).children[2].textContent, '2');
+  assert.equal(row(80).children[2].textContent, '0');
+
+  app.location.hash = '#n=81';
+  await app.select(81);
+  showAll(false);
+  assert.deepEqual(sizes(), [1, 78, 80, 81]);
+  assert.equal(row(81).className, 'active');
+  assert.equal(row(81).children[3].textContent, 'Padded from 80');
+  assert.equal(el('forward').disabled, true);
+  assert.ok(!app.neighbour(1));
+});
+
+test('all sizes pages independently of the selected grid up to the lookup limit', async () => {
+  // Use padding at the upper limit to avoid generating a million-point board.
+  const { app, el, requests } = await openGrid(release(80), { merge: rows => rows, gap: () => null });
+  const checkPage = first => {
+    assert.deepEqual(el('rows').children.map(row => +row.dataset.n),
+      Array.from({ length: 100 }, (_, i) => first + i));
+    assert.equal(el('prevPage').disabled, first === 1);
+    assert.equal(el('nextPage').disabled, first === 999901);
+  };
+  const before = requests.length;
+  el('showAll').checked = true;
+  el('showAll').onchange();
+  checkPage(1);
+  el('nextPage').onclick();
+  checkPage(101);
+  assert.equal(el('rows').querySelector('.active'), undefined);
+  assert.equal(app.location.hash, '#n=80');
+  assert.equal(el('code').value, read('boards/80.rle'));
+  el('prevPage').onclick();
+  checkPage(1);
+  assert.equal(+el('rows').querySelector('.active').dataset.n, 80);
+  assert.equal(requests.length, before);
+
+  app.location.hash = '#n=1';
+  await app.select(1);
+  assert.ok(!app.neighbour(-1));
+  assert.equal(el('back').disabled, true);
+  app.location.hash = '#n=1000000';
+  await app.select(1000000);
+  checkPage(999901);
+  assert.equal(+el('rows').querySelector('.active').dataset.n, 1000000);
+  assert.equal(app.neighbour(-1), 999999);
+  assert.ok(!app.neighbour(1));
+  assert.equal(el('forward').disabled, true);
 });
 
 test('cropped HJSW provenance and coordinates reach the viewer and downloads', async () => {

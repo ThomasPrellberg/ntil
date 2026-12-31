@@ -85,7 +85,7 @@ function record(n){
   return {n,k,source,c,file,direct:n===source,original:boards.get(file)};
 }
 function challenge(){
-  const n=HJSW.gap(lookup,1000000);
+  const n=HJSW.gap(lookup,lookupLimit);
   if(n===null){$('challenge').hidden=true;return}
   const target=Math.ceil(3*n/2);
   $('gapQuestion').textContent='Can you fit '+fmt(target)+' points on a '+fmt(n)+' × '+fmt(n)+' grid? We have '+fmt(record(n).k)+'.';
@@ -107,7 +107,7 @@ function scale(canvas){
   return {w,h,g};
 }
 // Plot bounds are independent of the larger range supported by grid lookup.
-const plotLimit=64000;
+const plotLimit=64000,lookupLimit=1000000;
 const chartRange={min:2,max:plotLimit,log:true};
 const densityMetric={name:'Density',value:(n,k)=>k/n,format:(v,precision)=>v.toFixed(precision)};
 const defectMetric={name:'Defect',value:(n,k)=>2*n-k,format:fmt};
@@ -435,11 +435,28 @@ function sourceName(r){
   if(r.hjsw)return (r.method==='hjsw-crop'?'HJSW crop':'HJSW')+' · p = '+fmt(r.p);
   return r.direct?r.original.credit:(r.source>r.n?'Crop of ':'Padded from ')+fmt(r.source);
 }
-function renderTable(){
-  const list=records.map(r=>r.n);
-  if(!boards.has(selected.n))list.push(selected.n);
-  list.sort((a,b)=>a-b);
+const pageSize=100;
+let pageStart;
+function renderTable(at=selected.n){
   const body=$('rows'),wrap=$('tablewrap');
+  const all=$('showAll').checked;
+  $('prevPage').hidden=$('nextPage').hidden=!all;
+  $('back').disabled=!neighbour(-1);$('forward').disabled=!neighbour(1);
+  let list;
+  if(all){
+    // Page through the lookup range without materialising a million rows.
+    pageStart=Math.floor((at-1)/pageSize)*pageSize+1;
+    const end=Math.min(lookupLimit,pageStart+pageSize-1);
+    list=Array.from({length:end-pageStart+1},(_,i)=>pageStart+i);
+    $('prevPage').disabled=pageStart===1;
+    $('nextPage').disabled=end===lookupLimit;
+    $('count').textContent=fmt(pageStart)+'–'+fmt(end)+' of '+fmt(lookupLimit);
+  }else{
+    list=records.map(r=>r.n);
+    if(!boards.has(selected.n))list.push(selected.n);
+    list.sort((a,b)=>a-b);
+    $('count').textContent=fmt(records.length)+' source grids · enter any size above';
+  }
   body.replaceChildren();
   for(const n of list){
     const r=record(n);
@@ -454,25 +471,32 @@ function renderTable(){
     row.insertCell().textContent=sourceName(r);
     if(n===selected.n){row.className='active';b.setAttribute('aria-current','true')}
   }
-  $('count').textContent=fmt(records.length)+' source grids · enter any size above';
   const active=body.querySelector('.active');
+  if(!active){wrap.scrollTop=0;return}
   const offset=active.getBoundingClientRect().top-wrap.getBoundingClientRect().top;
   if(offset<45||offset+active.offsetHeight>wrap.clientHeight){
     wrap.scrollTop+=offset-44-active.offsetHeight*2;
   }
 }
+$('showAll').onchange=()=>renderTable();
+$('prevPage').onclick=()=>renderTable(pageStart-pageSize);
+$('nextPage').onclick=()=>renderTable(pageStart+pageSize);
 $('rows').onclick=e=>{
   const row=e.target.closest('[data-n]');
   if(row){select(+row.dataset.n);if(innerWidth<=850)$('preview').scrollIntoView({behavior:'smooth',block:'start'})}
 };
 $('lookup').onsubmit=e=>{
   e.preventDefault();const input=$('jump'),v=input.value.replace(/[ ,]/g,'');
-  if(!/^\d+$/.test(v)||+v<1||+v>1e6){input.setCustomValidity('Enter an integer from 1 to 1,000,000.');input.reportValidity();return}
+  if(!/^\d+$/.test(v)||+v<1||+v>lookupLimit){input.setCustomValidity('Enter an integer from 1 to 1,000,000.');input.reportValidity();return}
   select(+v);input.value='';
   if(innerWidth<=850)$('preview').scrollIntoView({behavior:'smooth',block:'start'});
 };
 $('jump').oninput=()=> $('jump').setCustomValidity('');
 function neighbour(delta){
+  if($('showAll').checked){
+    const n=selected.n+delta;
+    return n>=1&&n<=lookupLimit?n:undefined;
+  }
   const list=delta<0?records.slice().reverse():records;
   return list.find(r=>(r.n-selected.n)*delta>0)?.n;
 }
@@ -530,7 +554,6 @@ async function select(n){
   $('bigTitle').textContent=$('boardTitle').textContent+' · '+fmt(r.k)+' points';
   $('k').textContent=fmt(r.k);$('boardValue').textContent=metricText(r);
   $('sym').textContent='…';$('board').setAttribute('aria-label',$('bigTitle').textContent);
-  $('back').disabled=!neighbour(-1);$('forward').disabled=!neighbour(1);
   const buttons=[$('copyBtn'),$('saveRLE'),$('saveXY'),$('expandBtn')];
   buttons.forEach(b=>b.disabled=true);
   metadata(r);renderTable();hideTip();showBoard(n,points);
@@ -581,7 +604,7 @@ $('csv').onclick=()=>download('ntil-bounds.csv','n,k,k_over_n,source_n,method\n'
   Array.from({length:maxN},(_,i)=>{const r=record(i+1);return [r.n,r.k,(r.k/r.n).toFixed(10),r.source,r.hjsw?r.method:r.direct?'direct':r.source>r.n?'crop':'padding'].join(',')}).join('\n')+'\n');
 new ResizeObserver(()=>{if(selected)drawChart()}).observe($('chart'));
 window.onhashchange=()=>{if(records)select(hashN())};
-function hashN(){const n=Number(location.hash.slice(3));return /^#n=\d+$/.test(location.hash)&&n>=1&&n<=1e6?n:100}
+function hashN(){const n=Number(location.hash.slice(3));return /^#n=\d+$/.test(location.hash)&&n>=1&&n<=lookupLimit?n:100}
 // One small, uncached request keeps open tabs current. Only a new catalogue
 // digest requires a full download. Never combine two different deployments.
 let revision='',feed='',refreshing=false,lastRefresh=0;
@@ -596,7 +619,7 @@ async function loadCatalogue(version){
     if(hex!==version)throw Error('Catalogue deployment still in progress');
   }
   const data=JSON.parse(new TextDecoder().decode(bytes));
-  const merged=HJSW.merge(data.lookup,1000000);
+  const merged=HJSW.merge(data.lookup,lookupLimit);
   const sources=new Map(data.records.map(r=>[r.n,r]));
   for(const r of data.archive||[])sources.set(r.archive,r);
   const largest=data.records.at(-1).n;

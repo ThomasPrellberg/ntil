@@ -8,6 +8,8 @@ The catalogue records the best verified examples contributed here. It makes no c
 
 When a larger configuration replaces an earlier one on the same grid, the earlier example can still give a better crop on a smaller grid. The catalogue keeps these bounds and links to the original RLE.
 
+The table normally lists sizes with a stored configuration and the selected size. Each row shows the best available bound, even when a crop or padding beats the stored example. Choose **Show all sizes** to browse consecutive sizes in groups of 100. Use the arrows below the table to change pages or the arrows beside the board to move one size at a time.
+
 Choose **Density** or **Defect** to switch the plot, board summary and table together. For a configuration with k points, k/n is a lower bound on D(n)/n and 2n − k is an upper bound on the defect 2n − D(n). A defect of zero settles that size.
 
 The **Defect** plot uses a logarithmic scale for positive values by default. A separate green row shows sizes with zero defect. Choose **Linear** under the plot to compare absolute differences. This control is independent of the grid size axis.
