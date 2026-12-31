@@ -27,16 +27,34 @@ class TestCatalogue(unittest.TestCase):
         self.assertEqual(b[-1],[4,4,4,0])
 
     def test_hjsw_sizes(self):
-        for n, k in [(1,0),(5,0),(6,6),(9,6),(10,12),(18,18),(21,18),
-                     (22,30),(755,1116),(41962,62940),(64000,95970)]:
+        for n, k in [(1,0),(5,0),(6,6),(8,6),(9,10),(10,12),(18,18),(21,28),
+                     (22,30),(755,1125),(9025,13534),(9176,13749),
+                     (41962,62940),(64000,95985),(1000000,1499934)]:
             with self.subTest(n=n):
                 self.assertEqual(c.hjsw_bound(n),k)
+
+    def test_hjsw_explicit_crops(self):
+        for p in (3, 5, 7, 11, 13, 23, 37, 101, 379, 4513, 4591):
+            h = p // 2
+            points = []
+            for y in range(1, p):
+                x = pow(y, -1, p)
+                a, b = (x + h) % p, y - 1
+                for i in (0, 1):
+                    for j in (0, 1):
+                        if j == (y > h) or i == (x <= h):
+                            points.append((a + i*p, b + j*p))
+            self.assertEqual(len(points), 3*(p-1))
+            for d in range(min(p, 41)):
+                n = 2*p - d
+                self.assertEqual(c.hjsw_crop(p, d),
+                                 sum(x < n and y < n for x,y in points), (p,d))
 
     def test_submission_bound_includes_hjsw(self):
         with patch.object(c,'bounds',return_value=[[300,528,300,0],[755,1055,755,0]]):
             self.assertEqual(c.bound(353),528)   # Existing padding wins
             self.assertEqual(c.bound(358),534)   # HJSW improves the padding
-            self.assertEqual(c.bound(755),1116)  # HJSW improves a direct entry
+            self.assertEqual(c.bound(755),1125)  # A crop beats both padding and a direct entry
 
     def test_improvement_preserves_earlier_crop(self):
         old=[(0,0),(1,0),(0,1),(1,1)]

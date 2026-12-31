@@ -96,6 +96,22 @@ test('an open grid follows a verified release from padding to a direct record', 
   assert.ok(requests.includes('boards/80.rle?k=160&v=' + next.revision));
 });
 
+test('cropped HJSW provenance and coordinates reach the viewer and downloads', async () => {
+  const { app, el } = await openGrid(release(80));
+  app.location.hash = '#n=9025';
+  await app.select(9025);
+  const expected = app.HJSW.points(4513).filter(([x, y]) => x < 9025 && y < 9025);
+  assert.equal(expected.length, 13534);
+  assert.deepEqual(RLE.parse(el('code').value), { n: 9025, points: expected });
+  assert.match(el('credit').children[2], /Top-left crop of 9,026/);
+  assert.match(el('rows').querySelector('.active').children[3].textContent, /HJSW crop/);
+  let csv;
+  app.download = (_, text) => { csv = text; };
+  el('csv').onclick();
+  assert.match(csv, /^75,.*?,74,hjsw$/m);
+  assert.match(csv, /^73,.*?,74,hjsw-crop$/m);
+});
+
 test('a live refresh shows the full history, with a fallback for three-entry feeds', async () => {
   const data = release(80);
   const history = [80, 78, 76, 74, 72].map(n => ({ ...data.updates[0], n, k: 2 * n }));
