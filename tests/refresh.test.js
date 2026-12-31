@@ -21,9 +21,9 @@ function element() {
   };
 }
 
-function release(last) {
+function release(last, sizes = [1, 78, 80]) {
   const records = JSON.parse(read('catalogue.json')).records
-    .filter(r => [1, 78, 80].includes(r.n) && r.n <= last);
+    .filter(r => sizes.includes(r.n) && r.n <= last);
   const body = JSON.stringify({ records, lookup: records.map(r => [r.n, r.k, r.n, 0]) });
   const revision = createHash('sha256').update(body).digest('hex');
   const updates = [{ ...records.at(-1), type: 'grid', time: '2026-12-14T18:40:23Z' }];
@@ -118,15 +118,78 @@ function plotSpy(el) {
   graph.clientWidth = 560;
   graph.clientHeight = 240;
   graph.getBoundingClientRect = () => ({ top: 0, left: 0 });
-  const marker = {};
+  const marker = {}, slopes = [];
+  let prev;
   graph.getContext = () => ({
-    scale() {}, beginPath() {}, fill() {}, fillText() {}, moveTo() {}, lineTo() {},
+    scale() { slopes.length = 0; }, beginPath() { prev = null; }, fill() {}, fillText() {}, fillRect() {},
+    moveTo(x, y) { prev = { x, y }; },
+    lineTo(x, y) {
+      assert.ok(Number.isFinite(x) && Number.isFinite(y));
+      if (prev && prev.x !== x && prev.y !== y) slopes.push([prev.y, y]);
+      prev = { x, y };
+    },
     stroke() {}, closePath() {}, setLineDash() {}, arc(x, y) { Object.assign(marker, { x, y }); },
     measureText: text => ({ width: text.length * 7 }),
     createLinearGradient: () => ({ addColorStop() {} })
   });
-  return { graph, marker };
+  return { graph, marker, slopes };
 }
+
+test('defect defaults to log spacing above a separate zero row, independently of grid scale', async () => {
+  const { app, el } = await openGrid(release(78));
+  const { graph, marker, slopes } = plotSpy(el);
+  app.applyRange(78, 82);
+  el('metricDefect').checked = true;
+  el('metricDefect').onchange();
+  const position = async n => {
+    app.location.hash = '#n=' + n;
+    await app.select(n);
+    return marker.y;
+  };
+  // Padding the 156 points on the solved 78 × 78 board gives defects 0, 2, 4, 6, 8.
+  const zero = await position(78), two = await position(79), four = await position(80);
+  const x = marker.x;
+  const eight = await position(82);
+  assert.equal(zero, graph.clientHeight - 27);
+  assert.ok(zero > two && two > four && four > eight);
+  assert.ok(Math.abs((two - four) - (four - eight)) < 1e-8);
+  assert.ok(slopes.every(pair => Math.max(...pair) < zero));
+  el('scaleLinear').onchange();
+  assert.equal(await position(80), four);
+  assert.notEqual(marker.x, x);
+  const linearX = marker.x;
+  el('defectLinear').checked = true;
+  el('defectLinear').onchange();
+  assert.equal(marker.x, linearX);
+  assert.notEqual(marker.y, four);
+  assert.equal(el('boardValue').textContent, '4');
+  el('defectLinear').checked = false;
+  el('defectLog').onchange();
+  assert.equal(marker.y, four);
+});
+
+test('a wholly solved range needs no positive logarithmic ticks', async () => {
+  const { app, el } = await openGrid(release(80, [1, 78, 79, 80]));
+  const { graph, marker } = plotSpy(el);
+  app.applyRange(78, 80);
+  el('metricDefect').checked = true;
+  el('metricDefect').onchange();
+  assert.equal(marker.y, graph.clientHeight - 27);
+  assert.equal(el('boardValue').textContent, '0');
+  assert.equal(el('zeroCount').textContent, '3 sizes');
+  assert.equal(app.logDefectAxis(0, 0, 200).ticks.length, 0);
+});
+
+test('log ticks stay positive and fit the visible defects on wide and narrow ranges', async () => {
+  const { app } = await openGrid(release(80));
+  for (const [lo, hi] of [[0,1], [0,16], [0,27789], [1500,26000], [23189,23191], [200,200]]) {
+    const { floor, ceiling, ticks } = app.logDefectAxis(lo, hi, 210);
+    assert.ok(floor > 0 && floor <= Math.max(1, lo) && ceiling >= hi && ceiling > floor);
+    assert.ok(floor >= lo / 2);
+    assert.ok(ticks.includes(floor) && ticks.includes(ceiling));
+    assert.ok(ticks.every(t => Number.isInteger(t) && t >= floor && t <= ceiling));
+  }
+});
 
 test('defect uses the current point count and survives a live improvement', async () => {
   const { app, el, minute, requests } = await openGrid(release(78));

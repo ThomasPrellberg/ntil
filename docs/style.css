@@ -12,7 +12,22 @@ button:hover,select:hover{background:#f0f4fc;border-color:#adbcd9}button:disable
 .metrics{margin-right:auto}
 .metrics span{line-height:1.2}
 .metrics i{display:block;font-size:14px;font-weight:400;white-space:nowrap}
-#defectNote{display:block}
+.axisControl{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.plot:has(#metricDefect:checked) .chart{height:clamp(290px,26vw,365px)}
+#zeroKey{color:#087654;margin-left:auto}
+#zeroKey .dot{background:currentColor}
+#defectNote{padding-top:13px}
+#defectNote .scales span{display:block}
+@container (max-width:760px){
+  .plotHead:has(#metricDefect:checked) #rangeForm{flex-basis:100%}
+  .plotHead:has(#metricDefect:checked) #rangeForm .link{margin-left:auto}
+}
+@container (max-width:400px){
+  #gridAxisLabel{font-size:0}
+  #gridAxisLabel i{font-size:15px}
+  .axisControl{gap:5px}
+  #zeroKey{margin-left:0}
+}
 .scales{display:flex;gap:2px;padding:3px;border-radius:9px;background:#edf1f8}
 .scales label{position:relative;cursor:pointer}
 .scales input{position:absolute;opacity:0;width:1px;height:1px}

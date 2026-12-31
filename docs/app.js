@@ -119,6 +119,8 @@ function changeMetric(){
   metric=$('metricDefect').checked?defectMetric:densityMetric;
   $('densityGuides').hidden=metric===defectMetric;
   $('defectNote').hidden=metric===densityMetric;
+  $('gridAxisLabel').hidden=metric===densityMetric;
+  $('gridAxisKey').hidden=metric===defectMetric;
   $('graph').setAttribute('aria-label','Grid size on the '+metric.name.toLowerCase()+' plot. Use the arrow keys to change the selected size.');
   $('columnMetric').textContent=$('boardMetric').textContent=metric.name;
   if(!selected)return;
@@ -173,6 +175,7 @@ for(const id of ['scaleLinear','scaleLog'])$(id).onchange=()=>{
   chartRange.log=id==='scaleLog';
   hideTip();
 };
+$('defectLinear').onchange=$('defectLog').onchange=hideTip;
 $('resetRange').onclick=()=>{
   $('scaleLog').checked=true;
   chartRange.log=true;
@@ -209,6 +212,35 @@ function verticalAxis(low,high,defect){
   const step=low<.9?.5:low<1.25?.25:.1;
   return {floor:Math.max(0,Math.floor((low-.01)/step)*step),ceiling:2,step};
 }
+// Zero has its own row outside the log domain. Keep integer ticks even
+// when zoomed into just a few missing points on a large board.
+function logDefectAxis(low,high,height){
+  if(!high)return {floor:1,ceiling:2,ticks:[]};
+  const min=Math.max(1,low);
+  let floor,ceiling;
+  const candidates=[];
+  if(high/min>=25||(min>2&&high/min>=5)){
+    const bounds=[];
+    for(let p=1;p<=high;p*=10)for(const m of [1,2,3,5,7,10])bounds.push(m*p);
+    floor=bounds.filter(t=>t<=min).at(-1);
+    ceiling=bounds.find(t=>t>=high);
+    // Give the decades priority over intermediate labels.
+    for(const m of [1,2,5])for(let t=m;t<ceiling;t*=10)candidates.push(t);
+  }else if(min<=2&&high>=4){
+    floor=min;
+    for(ceiling=min;ceiling<high;ceiling*=2)candidates.push(ceiling);
+  }else{
+    const step=integerStep((high-min)/6);
+    floor=Math.max(1,Math.floor(min/step)*step);
+    ceiling=Math.max(floor+step,Math.ceil(high/step)*step);
+    for(let t=ceiling-step;t>floor;t-=step)candidates.push(t);
+  }
+  const ticks=[floor,ceiling],scale=height/Math.log(ceiling/floor);
+  for(const t of candidates){
+    if(t>floor&&ticks.every(u=>Math.abs(Math.log(t/u))*scale>=19))ticks.push(t);
+  }
+  return {floor,ceiling,ticks};
+}
 // On each interval of constant k, density decreases while defect increases.
 // Keep both endpoints, including both extrema in each half-pixel bucket.
 function drawChart(){
@@ -217,6 +249,7 @@ function drawChart(){
   if(!w)return;
   const {min,max,log}=chartRange;
   const defect=metric===defectMetric;
+  const logDefect=defect&&!$('defectLinear').checked;
   const {value}=metric;
   g.font='12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
   const left=defect?Math.max(36,Math.ceil(g.measureText(fmt(2*max)).width)+12):36;
@@ -224,18 +257,35 @@ function drawChart(){
   const f=x=>log?Math.log(x):x,base=f(min),span=f(max)-base;
   const x=n=>left+(right-left)*(f(n)-base)/span;
   const at=xx=>{const v=base+(xx-left)/(right-left)*span;return Math.max(min,Math.min(max,Math.round(log?Math.exp(v):v)))};
-  const data=[];
+  const data=[],zeros=[];
+  const detailed=logDefect&&(max-min)*9<right-left;
   let low=Infinity,high=0,idx=0,hasHJSW=false;
   while(idx<lookup.length-1&&lookup[idx+1][0]<=min)idx++;
   for(let n=min;n<=max;){
     const end=Math.min(max,(lookup[idx+1]?.[0]||max+1)-1);
     const k=lookup[idx][1],generated=lookup[idx][3]===-1;
-    const startValue=value(n,k),endValue=value(end,k);
+    let startValue=value(n,k);
+    const endValue=value(end,k);
     low=Math.min(low,startValue,endValue);
     high=Math.max(high,startValue,endValue);
     if(generated)hasHJSW=true;
+    // Only the first size of a constant-k interval can have defect zero.
+    // Break the line before bucketing, then keep the rest of that interval.
+    if(defect&&startValue===0){
+      zeros.push(n);
+      if(logDefect){
+        if(data.at(-1))data.push(null);
+        n++;
+        if(n>end){idx++;continue}
+        startValue=value(n,k);
+      }
+    }
     const last=data.at(-1);
-    if(last&&last[3]===generated&&Math.abs(x(end)-last[0])<.45){
+    // On a log axis even a constant-k interval curves. Keep its interior
+    // points whenever a segment would span several screen pixels.
+    if(logDefect&&(detailed||(end>n&&x(end)-x(n)>5))){
+      for(let i=n;i<=end;i++)data.push([x(i),value(i,k),value(i,k),generated]);
+    }else if(last&&last[3]===generated&&Math.abs(x(end)-last[0])<.45){
       last[1]=Math.min(last[1],startValue,endValue);
       last[2]=Math.max(last[2],startValue,endValue);
     }else{
@@ -244,18 +294,31 @@ function drawChart(){
     }
     n=end+1;idx++;
   }
-  const {floor,ceiling,step}=verticalAxis(low,high,defect);
+  const separate=logDefect&&zeros.length>0;
+  const axisBottom=separate?bottom-40:bottom;
+  const axis=logDefect?logDefectAxis(low,high,axisBottom-top):verticalAxis(low,high,defect);
+  const {floor,ceiling,step}=axis;
   $('hjswKey').hidden=!hasHJSW;
+  $('zeroKey').hidden=!zeros.length;
+  const count=fmt(zeros.length)+(zeros.length===1?' size':' sizes');
+  if($('zeroCount').textContent!==count)$('zeroCount').textContent=count;
   const guideText=floor>1.5?'2.0':'1.5 and 2.0';
   if($('guideKey').textContent!==guideText)$('guideKey').textContent=guideText;
-  const y=z=>bottom-(bottom-top)*(z-floor)/(ceiling-floor);
+  const logHeight=logDefect?(axisBottom-top)/Math.log(ceiling/floor):0;
+  const y=logDefect
+    ?z=>z===0?bottom:axisBottom-logHeight*Math.log(z/floor)
+    :z=>bottom-(bottom-top)*(z-floor)/(ceiling-floor);
   const pointY=r=>y(value(r.n,r.k));
   g.textAlign='right';g.textBaseline='middle';g.lineWidth=1;
-  for(let i=0;i<12;i++){
-    const t=ceiling-i*step;if(t<floor-.00001)break;
+  if(separate){
+    g.fillStyle='#e3f6ed';g.fillRect(left-5,bottom-11,right-left+10,22);
+    g.fillStyle='#087654';g.fillText('0',left-8,bottom);
+  }
+  const yTicks=axis.ticks||Array.from({length:1+Math.round((ceiling-floor)/step)},(_,i)=>ceiling-i*step);
+  for(const t of yTicks){
     const yy=Math.round(y(t))+.5;
     g.fillStyle='#586780';g.fillText(defect?fmt(t):t.toFixed(step===.25?2:1),left-8,yy);
-    if(!defect&&(!i||Math.abs(t-1.5)<.00001))continue;
+    if(!defect&&(t===ceiling||Math.abs(t-1.5)<.00001))continue;
     g.strokeStyle='#e0e6f0';g.beginPath();g.moveTo(left,yy);g.lineTo(right,yy);g.stroke();
   }
   const label=t=>t>=1000&&t%1000===0?t/1000+'k':fmt(t);
@@ -263,12 +326,18 @@ function drawChart(){
   for(const t of ticks){
     const xx=Math.round(x(t))+.5;
     g.fillStyle='#586780';g.textAlign='center';g.fillText(label(t),xx,bottom+17);
-    g.strokeStyle='#eff2f7';g.beginPath();g.moveTo(xx,top+.5);g.lineTo(xx,bottom);g.stroke();
+    g.strokeStyle='#eff2f7';g.beginPath();g.moveTo(xx,top+.5);g.lineTo(xx,axisBottom);g.stroke();
   }
-  g.beginPath();
-  for(const [xx,lo,hi] of data){g.lineTo(xx,y(hi));if(lo!==hi)g.lineTo(xx,y(lo))}
-  g.lineTo(right,bottom);g.lineTo(left,bottom);g.closePath();
-  const grad=g.createLinearGradient(0,top,0,bottom);grad.addColorStop(0,'#e2edffda');grad.addColorStop(1,'#f1f6ff45');g.fillStyle=grad;g.fill();
+  if(!logDefect){
+    g.beginPath();
+    for(const [xx,lo,hi] of data){g.lineTo(xx,y(hi));if(lo!==hi)g.lineTo(xx,y(lo))}
+    g.lineTo(right,bottom);g.lineTo(left,bottom);g.closePath();
+    const grad=g.createLinearGradient(0,top,0,bottom);grad.addColorStop(0,'#e2edffda');grad.addColorStop(1,'#f1f6ff45');g.fillStyle=grad;g.fill();
+  }
+  if(logDefect&&!high){
+    g.fillStyle='#087654';g.textAlign='center';
+    g.fillText('Every size shown reaches 2n points.',(left+right)/2,(top+axisBottom)/2,right-left);
+  }
   // Keep both fixed references even if the asymptotic upper bound improves.
   const guides=new Set(defect?[]:[1.5,2]);
   if(bounds&&!defect){guides.add(bounds.lower.value);guides.add(bounds.upper.value)}
@@ -288,9 +357,10 @@ function drawChart(){
     if(generated&&!hasHJSW)continue;
     g.beginPath();
     for(let i=0;i<data.length;i++){
+      if(!data[i])continue;
       const [xx,lo,hi,kind]=data[i];
       if(kind!==generated)continue;
-      if(i===0)g.moveTo(xx,y(hi));
+      if(!data[i-1])g.moveTo(xx,y(hi));
       else{
         const [prevX,prevLo,,prevKind]=data[i-1];
         if(prevKind!==kind)g.moveTo(prevX,y(prevLo));
@@ -300,15 +370,29 @@ function drawChart(){
     }
     g.strokeStyle=generated?teal:'#8eacdd';g.lineWidth=generated?2:1.65;g.stroke();
   }
+  // An isolated positive defect between two solved sizes has no line to draw.
+  if(logDefect)for(let i=0;i<data.length;i++){
+    if(!data[i]||(!detailed&&(data[i-1]||data[i+1])))continue;
+    const [xx,lo,,generated]=data[i];
+    g.fillStyle=generated?teal:'#86a4d7';
+    g.beginPath();g.arc(xx,y(lo),detailed?3:2.6,0,Math.PI*2);g.fill();
+  }
   const visible=records.filter(r=>r.n>=min&&r.n<=max&&record(r.n).direct);
   for(const r of visible){
+    if(defect&&r.k===2*r.n)continue;
     g.fillStyle=blue;g.beginPath();g.arc(x(r.n),pointY(r),w<450?2.55:3.35,0,Math.PI*2);g.fill();
+  }
+  g.fillStyle='#087654';
+  for(const n of zeros){
+    g.beginPath();g.arc(x(n),bottom,detailed?3.9:2.85,0,Math.PI*2);g.fill();
   }
   for(const n of [selected?.n,hover]){
     if(!n||n<min||n>max)continue;
     const xx=x(n),yy=pointY(record(n));
     const colour=n===selected.n?orange:'#263956';
-    g.strokeStyle=colour;g.lineWidth=1.15;g.setLineDash([3,3]);g.beginPath();g.moveTo(xx,yy+5);g.lineTo(xx,bottom);g.stroke();g.setLineDash([]);
+    if(yy+5<axisBottom){
+      g.strokeStyle=colour;g.lineWidth=1.15;g.setLineDash([3,3]);g.beginPath();g.moveTo(xx,yy+5);g.lineTo(xx,axisBottom);g.stroke();g.setLineDash([]);
+    }
     g.beginPath();g.arc(xx,yy,5.6,0,Math.PI*2);g.fillStyle=colour;g.fill();g.strokeStyle='white';g.lineWidth=1.65;g.stroke();
   }
   const canvas=$('graph');

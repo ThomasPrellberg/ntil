@@ -10,6 +10,8 @@ When a larger configuration replaces an earlier one on the same grid, the earlie
 
 Choose **Density** or **Defect** to switch the plot, board summary and table together. For a configuration with k points, k/n is a lower bound on D(n)/n and 2n − k is an upper bound on the defect 2n − D(n). A defect of zero settles that size.
 
+The **Defect** plot uses a logarithmic scale for positive values by default. A separate green row shows sizes with zero defect. Choose **Linear** under the plot to compare absolute differences. This control is independent of the grid size axis.
+
 Choose **Linear** or **Log** to change the grid size axis without changing its range. Enter a lower and upper limit from 1 to 64,000 and press **Apply** or Enter. **Reset** restores the logarithmic view from 2 to 64,000. The table still accepts grid sizes up to 1,000,000.
 
 Click the board to enlarge it. Click, scroll or pinch to zoom, drag to pan and choose **Fit** to reset the view. Keyboard controls are +, −, the arrow keys and Home. The viewer redraws from the original coordinates at each magnification. RLE and coordinate downloads always contain the full configuration.
