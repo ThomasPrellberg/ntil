@@ -1,10 +1,11 @@
 'use strict';
-importScripts('rle.js');
+importScripts('limits.js?v=1', 'rle.js?v=2');
+const maxPoints = 2 * NTILLimits.plotLimit;
 
 function check(points) {
   const k = points.length;
-  if (k > 120000) {
-    throw Error('For more than 120,000 points, use the offline C++ checker in tools/verify.cpp in the GitHub repository.');
+  if (k > maxPoints) {
+    throw Error('For more than ' + maxPoints.toLocaleString('en-GB') + ' points, use the offline C++ checker in tools/verify.cpp in the GitHub repository.');
   }
   const x = Int32Array.from(points, p => p[0]);
   const y = Int32Array.from(points, p => p[1]);

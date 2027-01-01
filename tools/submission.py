@@ -10,7 +10,7 @@ from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from catalogue import parse_rle, encode_rle, bound, verify, write_records
+from catalogue import LIMIT, PLOT_LIMIT, parse_rle, encode_rle, bound, verify, write_records
 
 RECORDS = Path('data/records.json')
 
@@ -21,7 +21,7 @@ ATTACHMENT = re.compile(
     r'[A-Za-z0-9_.-]+\.txt)\)[ \t]*$', re.M)
 DIGEST = re.compile(r'^File SHA-256[ \t]+`?([a-fA-F0-9]{64})`?[ \t]*$', re.M | re.I)
 MAX_ATTACHMENT_BYTES = 8_000_000
-MAX_AUTOMATIC_POINTS = 120_000
+MAX_AUTOMATIC_POINTS = 2 * PLOT_LIMIT
 
 
 class AttachmentRedirect(HTTPRedirectHandler):
@@ -97,7 +97,7 @@ def candidate(event, repo):
             or event['sender']['id'] != issue['user']['id']):
         raise ValueError('Unexpected event or author')
     title = re.fullmatch(r'\[NTIL\]\s*n\s*=\s*([1-9][0-9]{0,6})', issue['title'].strip())
-    if not title or int(title[1]) > 1_000_000:
+    if not title or int(title[1]) > LIMIT:
         raise ValueError('Expected [NTIL] n = N')
     body = (issue.get('body') or '').replace('\r\n', '\n')
     if len(body.encode('utf-8')) > 65536:

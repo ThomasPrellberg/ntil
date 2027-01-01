@@ -5,6 +5,7 @@ const { readFileSync } = require('node:fs');
 const { createHash, webcrypto } = require('node:crypto');
 const { runInNewContext } = require('node:vm');
 const read = file => readFileSync(__dirname + '/../docs/' + file, 'utf8');
+require('../docs/limits.js');
 require('../docs/rle.js');
 
 // Only the parts of the DOM used for the table, details, plot and updates.
@@ -41,7 +42,7 @@ async function openGrid(initial, HJSW = require('../docs/hjsw.js')) {
     Date: class extends Date { static now() { return now; } },
     setInterval(fn, ms) { if (ms === 60000) tick = fn; },
     createBoardViewer: () => () => {}, TaoBounds: { load() {} },
-    HJSW, RLE, TextDecoder, AbortSignal, crypto: webcrypto,
+    HJSW, RLE, NTILLimits, TextDecoder, AbortSignal, crypto: webcrypto,
     async fetch(url) {
       requests.push(url);
       if (url.startsWith('live.json?')) return Response.json({
@@ -185,6 +186,8 @@ test('cropped HJSW provenance and coordinates reach the viewer and downloads', a
   el('csv').onclick();
   assert.match(csv, /^75,.*?,74,hjsw$/m);
   assert.match(csv, /^73,.*?,74,hjsw-crop$/m);
+  assert.equal(csv.trimEnd().split('\n').length, 1 + NTILLimits.plotLimit);
+  assert.ok(csv.endsWith('131072,196602,1.4999542236,131074,hjsw-crop\n'));
 });
 
 test('a live refresh shows the full history, with a fallback for three-entry feeds', async () => {
@@ -225,6 +228,32 @@ function plotSpy(el) {
   });
   return { graph, marker, slopes };
 }
+
+test('the plot can end on a crop of a larger HJSW grid', async () => {
+  const { app, el } = await openGrid(release(80));
+  const { graph, marker } = plotSpy(el);
+  assert.equal(el('rangeMax').value, '131,072');
+  app.location.hash = '#n=131072';
+  await app.select(131072);
+  assert.equal(graph['aria-valuenow'], '131072');
+  assert.equal(el('outsidePlot').hidden, true);
+  assert.equal(el('k').textContent, '196,602');
+  assert.equal(el('boardValue').textContent, '1.499954');
+  assert.equal(el('rows').querySelector('.active').children[2].textContent, '1.499954');
+  assert.ok(+app.metricText({ n: 131071, k: 196606 },4) < 1.5);
+  assert.ok(+app.metricText({ n: 131072, k: 262143 },4) < 2);
+  assert.match(el('credit').children[2], /65,537 .*Top-left crop of 131,074/);
+  assert.equal(RLE.parse(el('code').value).points.length, 196602);
+  assert.ok(marker.x + '131,072'.length * 7 / 2 < graph.clientWidth);
+  el('metricDefect').checked = true;
+  el('metricDefect').onchange();
+  assert.equal(el('boardValue').textContent, '65,542');
+  assert.ok(Number.isFinite(marker.y));
+  app.location.hash = '#n=131073';
+  await app.select(131073);
+  assert.equal(el('outsidePlot').hidden, false);
+  assert.match(el('outsidePlot').textContent, /131,072/);
+});
 
 test('defect defaults to log spacing above a separate zero row, independently of grid scale', async () => {
   const { app, el } = await openGrid(release(78));
@@ -273,7 +302,7 @@ test('a wholly solved range needs no positive logarithmic ticks', async () => {
 
 test('log ticks stay positive and fit the visible defects on wide and narrow ranges', async () => {
   const { app } = await openGrid(release(80));
-  for (const [lo, hi] of [[0,1], [0,16], [0,27789], [1500,26000], [23189,23191], [200,200]]) {
+  for (const [lo, hi] of [[0,1], [0,16], [0,27789],[0,65542], [1500,26000], [23189,23191], [200,200]]) {
     const { floor, ceiling, ticks } = app.logDefectAxis(lo, hi, 210);
     assert.ok(floor > 0 && floor <= Math.max(1, lo) && ceiling >= hi && ceiling > floor);
     assert.ok(floor >= lo / 2);
@@ -321,7 +350,7 @@ test('defect uses the current point count and survives a live improvement', asyn
 
 test('defect ticks span all-solved grids, local differences and the full plot', async () => {
   const { app } = await openGrid(release(80));
-  for (const [min,max] of [[0,0],[0,2],[23189,23191],[0,27789]]) {
+  for (const [min,max] of [[0,0],[0,2],[23189,23191],[0,27789],[0,65542]]) {
     const {floor,ceiling,step} = app.verticalAxis(min,max,true);
     assert.ok(floor >= 0 && floor <= min && ceiling >= max && ceiling > floor);
     assert.ok(Number.isInteger(step) && step >= 1 && (ceiling-floor)/step <= 8);
@@ -350,11 +379,11 @@ test('linear plot boundaries survive a new catalogue revision', async () => {
   assert.equal(el('scaleLinear').checked, true);
   assert.equal(el('k').textContent, '160');
   el('resetRange').onclick();
-  assert.deepEqual(range(), ['2', '64000', '80']);
+  assert.deepEqual(range(), ['2', '131072', '80']);
   assert.equal(el('scaleLog').checked, true);
 });
 
-test('plot bounds must be increasing whole numbers from 1 through 64,000', async () => {
+test('plot bounds must be increasing whole numbers from 1 through 131,072', async () => {
   const { el } = await openGrid(release(80));
   const apply = (min, max) => {
     el('rangeMin').value = min;
@@ -362,16 +391,17 @@ test('plot bounds must be increasing whole numbers from 1 through 64,000', async
     el('rangeForm').onsubmit({ preventDefault() {} });
     return el('rangeError').hidden;
   };
-  for (const [min, max] of [['0', '100'], ['70.5', '80'], ['80', '80'], ['90', '80'], ['2', '64,001']]) {
+  for (const [min, max] of [['0', '100'], ['70.5', '80'], ['80', '80'], ['90', '80'], ['2', '131,073']]) {
     assert.equal(apply(min, max), false);
   }
   assert.equal(apply('1', '64,000'), true);
+  assert.equal(apply('1', '131,072'), true);
 });
 
 test('both endpoint labels fit on narrow and wide plots, including adjacent sizes', async () => {
   const { app } = await openGrid(release(80));
   const width = n => n.toLocaleString('en-GB').length * 7;
-  for (const [min, max] of [[1, 2], [75, 200], [2, 64000], [813, 15000], [63998, 63999]]) {
+  for (const [min, max] of [[1, 2], [75, 200], [2, 64000], [813, 15000], [2, 131072], [131071, 131072]]) {
     for (const log of [true, false]) for (const span of [220, 650]) {
       const f = log ? Math.log : n => n;
       const x = n => span * (f(n) - f(min)) / (f(max) - f(min));

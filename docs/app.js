@@ -107,12 +107,14 @@ function scale(canvas){
   return {w,h,g};
 }
 // Plot bounds are independent of the larger range supported by grid lookup.
-const plotLimit=64000,lookupLimit=1000000;
+const {plotLimit,lookupLimit}=NTILLimits;
 const chartRange={min:2,max:plotLimit,log:true};
 const densityMetric={name:'Density',value:(n,k)=>k/n,format:(v,precision)=>v.toFixed(precision)};
 const defectMetric={name:'Defect',value:(n,k)=>2*n-k,format:fmt};
 let metric=densityMetric;
 function metricText({n,k},precision=5){
+  // Resolve half a point per n so a near miss never rounds to 1.5 or 2.
+  if(metric===densityMetric)precision=Math.max(precision,String(n).length);
   return metric.format(metric.value(n,k),precision);
 }
 function changeMetric(){
@@ -148,6 +150,10 @@ function showRange(){
   $('rangeMax').value=fmt(chartRange.max);
   clearRangeError();
 }
+showRange();
+$('resetRange').title='Restore the log scale from 2 to '+fmt(plotLimit);
+$('plotLimit').textContent=fmt(plotLimit);
+$('entrySize').max=lookupLimit;
 function applyRange(min,max){
   chartRange.min=min;
   chartRange.max=max;
@@ -163,7 +169,7 @@ $('rangeForm').onsubmit=e=>{
   for(const id of ['rangeMin','rangeMax']){
     const raw=$(id).value.trim();
     const n=Number(raw.replace(/[, ]/g,''));
-    if(!/^(?:\d+|\d{1,3}[, ]\d{3})$/.test(raw)||n<1||n>plotLimit)
+    if(!/^(?:\d+|\d{1,3}(?:[, ]\d{3})+)$/.test(raw)||n<1||n>plotLimit)
       return rangeError(id,'Enter a whole number from 1 to '+fmt(plotLimit)+'.');
     limits.push(n);
   }
@@ -253,7 +259,9 @@ function drawChart(){
   const {value}=metric;
   g.font='12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
   const left=defect?Math.max(36,Math.ceil(g.measureText(fmt(2*max)).width)+12):36;
-  const right=w-22,top=13,bottom=h-27;
+  const label=t=>t>=1000&&t%1000===0?t/1000+'k':fmt(t);
+  const right=w-Math.max(22,Math.ceil(g.measureText(label(max)).width/2)+3);
+  const top=13,bottom=h-27;
   const f=x=>log?Math.log(x):x,base=f(min),span=f(max)-base;
   const x=n=>left+(right-left)*(f(n)-base)/span;
   const at=xx=>{const v=base+(xx-left)/(right-left)*span;return Math.max(min,Math.min(max,Math.round(log?Math.exp(v):v)))};
@@ -321,7 +329,6 @@ function drawChart(){
     if(!defect&&(t===ceiling||Math.abs(t-1.5)<.00001))continue;
     g.strokeStyle='#e0e6f0';g.beginPath();g.moveTo(left,yy);g.lineTo(right,yy);g.stroke();
   }
-  const label=t=>t>=1000&&t%1000===0?t/1000+'k':fmt(t);
   const ticks=gridTicks(min,max,log,x,n=>g.measureText(label(n)).width);
   for(const t of ticks){
     const xx=Math.round(x(t))+.5;
@@ -487,7 +494,7 @@ $('rows').onclick=e=>{
 };
 $('lookup').onsubmit=e=>{
   e.preventDefault();const input=$('jump'),v=input.value.replace(/[ ,]/g,'');
-  if(!/^\d+$/.test(v)||+v<1||+v>lookupLimit){input.setCustomValidity('Enter an integer from 1 to 1,000,000.');input.reportValidity();return}
+  if(!/^\d+$/.test(v)||+v<1||+v>lookupLimit){input.setCustomValidity('Enter an integer from 1 to '+fmt(lookupLimit)+'.');input.reportValidity();return}
   select(+v);input.value='';
   if(innerWidth<=850)$('preview').scrollIntoView({behavior:'smooth',block:'start'});
 };
@@ -625,7 +632,7 @@ async function loadCatalogue(version){
   const largest=data.records.at(-1).n;
   revision=version;
   cache.clear();
-  records=data.records;lookup=merged;boards=sources;maxN=largest;
+  records=data.records;lookup=merged;boards=sources;maxN=Math.max(plotLimit,largest);
   challenge();
   $('layout').hidden=false;$('load').hidden=true;
   await select(hashN());
@@ -769,7 +776,7 @@ $('check').onclick=()=>{
   if(!records){result('Wait for the catalogue to load, then try again.',true);return}
   const text=$('entry').value;
   if(text.length>8000000){result('Use the command-line verifier for files over 8 MB.',true);return}
-  worker=new Worker('check-worker.js');$('check').textContent='Cancel';
+  worker=new Worker('check-worker.js?v=2');$('check').textContent='Cancel';
   worker.onerror=()=>{reset();result('Could not start the verifier. Try refreshing the page.',true)};
   worker.onmessage=({data})=>{
     if(data.progress!==undefined){result('Checking directions… '+Math.round(100*data.progress)+'%');return}

@@ -1,10 +1,10 @@
 # No three in line
 
-[Explore the configuration catalogue](https://thomasprellberg.github.io/ntil/) · [100 × 100](https://thomasprellberg.github.io/ntil/#n=100) · [64,000 × 64,000](https://thomasprellberg.github.io/ntil/#n=64000)
+[Explore the configuration catalogue](https://thomasprellberg.github.io/ntil/) · [100 × 100](https://thomasprellberg.github.io/ntil/#n=100) · [64,000 × 64,000](https://thomasprellberg.github.io/ntil/#n=64000) · [131,072 × 131,072](https://thomasprellberg.github.io/ntil/#n=131072)
 
 Let D(n) denote the largest number of points in an n × n integer grid with no three on a straight line. The configuration itself certifies a lower bound. Two points per row give the upper bound 2n. When a configuration reaches it, the size is settled.
 
-The catalogue records the best verified examples contributed here. It makes no claim of completeness, priority or optimality beyond the elementary upper bound. Choose a grid size on the plot or type it into the table. The blue dots show direct examples. For other sizes, the site uses empty padding and the four corner crops of the stored examples. A dip in the plot may simply indicate a missing example. The CSV export includes the origin of each bound.
+The catalogue records the best verified examples contributed here. It makes no claim of completeness, priority or optimality beyond the elementary upper bound. Choose a grid size on the plot or type it into the table. The blue dots show direct examples. For other sizes, the site compares padding and corner crops of stored examples with the HJSW construction below. A dip in the plot may simply indicate a missing example. The CSV gives the bound and its source for every size from 1 through 131,072, or through the largest stored grid if it is larger.
 
 When a larger configuration replaces an earlier one on the same grid, the earlier example can still give a better crop on a smaller grid. The catalogue keeps these bounds and links to the original RLE.
 
@@ -14,7 +14,7 @@ Choose **Density** or **Defect** to switch the plot, board summary and table tog
 
 The **Defect** plot uses a logarithmic scale for positive values by default. A separate green row shows sizes with zero defect. Choose **Linear** under the plot to compare absolute differences. This control is independent of the grid size axis.
 
-Choose **Linear** or **Log** to change the grid size axis without changing its range. Enter a lower and upper limit from 1 to 64,000 and press **Apply** or Enter. **Reset** restores the logarithmic view from 2 to 64,000. The table still accepts grid sizes up to 1,000,000.
+Choose **Linear** or **Log** to change the grid size axis without changing its range. Enter a lower and upper limit from 1 to 131,072 and press **Apply** or Enter. **Reset** restores the logarithmic view from 2 to 131,072. The table still accepts grid sizes up to 1,000,000.
 
 Click the board to enlarge it. Click, scroll or pinch to zoom, drag to pan and choose **Fit** to reset the view. Keyboard controls are +, −, the arrow keys and Home. The viewer redraws from the original coordinates at each magnification. RLE and coordinate downloads always contain the full configuration.
 
@@ -65,11 +65,13 @@ GitHub issues have a size limit. The website offers **Download RLE for attachmen
 
 For a direct large submission, use that title, put the optional `Credit to:` line in the issue body, and attach exactly one plain-text `.txt` RLE file (no fenced RLE block). Files must be hosted as GitHub issue attachments, not arbitrary links. A line such as `File SHA-256 <64 hex digits>` is optional and, if supplied, must match the exact bytes. Keep names simple (letters, digits, dots, underscores or hyphens).
 
-The site supports side lengths up to one million. Automatic submissions accept up to 8 MB and 120,000 points, matching the browser's intended checking limits. For larger examples, use the command-line checker and make a pull request adding a record to [data/records.json](data/records.json). Checking time is quadratic in the number of points.
+The site supports side lengths up to one million. Automatic submissions accept up to 8 MB and 262,144 points (twice the plot limit), matching the browser's intended checking limits. For larger examples, use the command-line checker and make a pull request adding a record to [data/records.json](data/records.json). Checking time is quadratic in the number of points.
 
 ## Verification
 
 The verifier scans the points through each pivot. It groups directions by their slopes modulo a prime greater than the grid side and resolves collisions by exact integer cross multiplication. It checks vertical triples separately. Each triple would be detected at its earliest pivot.
+
+The plot and CSV use `PLOT_LIMIT` in [tools/catalogue.py](tools/catalogue.py). The browser and issue checker accept up to twice this number of points. Running `python3 tools/catalogue.py build` also updates `docs/limits.js`. Keep the lookup ceiling high enough to include the next HJSW board for crops. Before expanding the range further, check the RLE file size and the time needed to verify submissions and rebuild all stored records.
 
 Run from the repository root with a C++17 compiler and Python 3.10 or later. The browser construction tests also use Node.js 20 or later.
 

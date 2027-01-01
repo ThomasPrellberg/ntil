@@ -132,6 +132,24 @@ class TestIssue(unittest.TestCase):
             submission.download_attachment('https://evil.com/ntil.txt')
         opener.assert_not_called()
 
+    def test_large_attachment_reaches_geometry_check_up_to_twice_plot_limit(self):
+        self.issue['title'] = '[NTIL] n = 131072'
+        self.issue['body'] = '[grid](https://github.com/user-attachments/files/123/large.txt)'
+        # A deliberately collinear board must reach verification, never publication.
+        data = b'x = 131072, y = 131072\n' + b'2o$'*131071 + b'2o!'
+        with patch.object(submission, 'download_attachment', return_value=data), \
+                patch.object(submission, 'bound', return_value=196602), \
+                patch.object(submission, 'verify', return_value=False) as check:
+            with self.assertRaisesRegex(ValueError, 'Verification failed'):
+                self.submit()
+            check.assert_called_once()
+            self.assertEqual(len(check.call_args.args[1]), 262144)
+            self.issue['title'] = '[NTIL] n = 131073'
+            with patch.object(submission, 'parse_rle', return_value=(131073, range(262145))), \
+                    self.assertRaisesRegex(ValueError, 'automatic verification limit'):
+                self.submit()
+            check.assert_called_once()
+
     def test_tie(self):
         with patch.object(submission, 'bound', return_value=4), patch.object(submission, 'verify') as check:
             self.assertIsNone(self.submit())

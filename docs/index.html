@@ -6,12 +6,13 @@
 <meta name="referrer" content="no-referrer">
 <title>No three in line · Configuration catalogue</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
+<script defer src="limits.js?v=1"></script>
 <script defer src="rle.js?v=2"></script>
 <script defer src="hjsw.js?v=2"></script>
 <script defer src="viewer.js"></script>
 <script defer src="tao.js?v=2"></script>
-<script defer src="app.js?v=13"></script>
+<script defer src="app.js?v=14"></script>
 </head>
 <body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -49,9 +50,9 @@
   </div></div>
   <form id="rangeForm" aria-label="Grid size range">
     <label>From <input type="text" inputmode="numeric" autocomplete="off" id="rangeMin" value="2" aria-label="Minimum grid size" aria-describedby="rangeError"></label>
-    <label>to <input type="text" inputmode="numeric" autocomplete="off" id="rangeMax" value="64,000" aria-label="Maximum grid size" aria-describedby="rangeError"></label>
+    <label>to <input type="text" inputmode="numeric" autocomplete="off" id="rangeMax" aria-label="Maximum grid size" aria-describedby="rangeError"></label>
     <button type="submit">Apply</button>
-    <button type="button" class="link" id="resetRange" title="Restore the log scale from 2 to 64,000">Reset</button>
+    <button type="button" class="link" id="resetRange">Reset</button>
   </form>
 </div>
 <p id="rangeError" role="alert" hidden></p>
@@ -117,7 +118,7 @@
 <p>The creation of this catalogue was inspired by the work of two middle school students, Xuanyi Liu and Shixu Liu, from Chongqing Bashu Secondary School, China, and the subsequent correspondence with their mathematics teacher, Dewei Li.</p>
 <h3>Reading the plot</h3><p>For a configuration with <i>k</i> points, Density shows <i>k / n</i>, a lower bound on <i>D(n) / n</i>. Defect shows <i>2n − k</i>, an upper bound on <i>2n − D(n)</i>. Each extra point reduces the defect by one.</p>
 <p>Defect starts on a logarithmic scale. Equal vertical steps represent equal ratios between positive defects. A separate green row shows sizes that reach 2<i>n</i> points. Choose Linear below the plot to compare absolute differences. On either scale, the board and table show how many points the configuration falls short of 2<i>n</i>.</p>
-<p>The dots give the best direct configurations held here. The pale line adds the bounds obtained by taking any of the four corner squares of a larger example, or by placing a smaller example on a larger grid. Choose Linear or Log for the grid size axis. Enter two sizes from 1 to 64,000 and press Apply. Reset restores the logarithmic view from 2 to 64,000. The grid of side 1 has just one point.</p>
+<p>The dots give the best direct configurations held here. The pale line adds the bounds obtained by taking any of the four corner squares of a larger example, or by placing a smaller example on a larger grid. Choose Linear or Log for the grid size axis. Enter two sizes from 1 to <span id="plotLimit"></span> and press Apply. Reset restores the full logarithmic view starting at 2. The CSV includes every size through the end of the plot and any larger stored grids. The grid of side 1 has just one point.</p>
 <p>In Density view the grey dashed lines mark the historical benchmark 1.5 and the row bound 2.0. The purple dashes show where the bounds from <a href="https://teorth.github.io/optimizationproblems/constants/98a.html">Terry Tao’s catalogue</a> fall between them. These concern <i>C</i><sub>98</sub> = lim inf <i>D(n) / n</i> as <i>n</i> tends to infinity. Individual grid sizes can fall outside this interval. An asterisk marks a bound awaiting verification in that catalogue. <span id="checkInfo"></span></p>
 <p>Choose a point on the graph or enter a grid size up to 1,000,000. Select the board to enlarge it. Click, scroll or pinch to zoom, drag to pan and choose Fit to see the whole grid. On a keyboard use + and −, the arrow keys and Home. On large grids the marks overlap until you zoom in. Downloads always contain the full configuration.</p>
 <p>The table starts with sizes that have a stored configuration, plus the selected size. Choose <b>Show all sizes</b> to include intermediate sizes in groups of 100. The arrows beside the board then move one size at a time.</p>
@@ -135,7 +136,7 @@
 <dialog id="submitDlg"><button class="icon close" aria-label="Close"><svg><use href="#close"/></svg></button>
 <h2>Check a configuration</h2>
 <p>Check your <button class="link" id="helpRLE">RLE</button> in this browser. Submitting a GitHub issue makes the credit and coordinates public.</p>
-<div class="subhead"><label>Grid size <i>n</i> <input type="number" min="1" max="1000000" id="entrySize" placeholder="From header"></label><button id="openFile"><svg><use href="#down"/></svg>Open file</button><input type="file" accept=".rle,.txt,text/plain" id="file" hidden></div>
+<div class="subhead"><label>Grid size <i>n</i> <input type="number" min="1" id="entrySize" placeholder="From header"></label><button id="openFile"><svg><use href="#down"/></svg>Open file</button><input type="file" accept=".rle,.txt,text/plain" id="file" hidden></div>
 <textarea id="entry" rows="5" autocapitalize="off" spellcheck="false" placeholder="x = 3, y = 3&#10;2o$obo$b2o!" aria-label="RLE input"></textarea>
 <div class="attribution">
   <label for="creditTo">Credit to <span>(optional)</span></label>
@@ -145,7 +146,7 @@
 <div class="subhead"><button class="link" id="example">Load example</button><button id="check" class="primary">Check RLE</button></div>
 <div id="verdict" role="status" hidden></div>
 <div id="send" hidden><p id="submitNote"></p><textarea id="manualCopy" rows="4" readonly hidden aria-label="Submission text to copy"></textarea><div class="subhead"><button id="downloadSubmission" hidden>Download RLE for attachment</button><button id="copyIssue">Copy submission</button><a class="primary" id="issue" target="_blank" rel="noopener">Open GitHub <svg><use href="#external"/></svg></a></div></div>
-<p class="fine">Only verified improvements are added. <a href="https://github.com/ThomasPrellberg/ntil#contributing">Large submissions</a></p>
+<p class="fine">Only verified improvements are added. Checking a large board can take several minutes. <a href="https://github.com/ThomasPrellberg/ntil#contributing">Large submissions</a></p>
 </dialog>
 <dialog id="bigDlg" aria-labelledby="bigTitle">
  <div class="panelhead"><h2 id="bigTitle"></h2><button class="icon close" aria-label="Close"><svg><use href="#close"/></svg></button></div>

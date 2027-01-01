@@ -10,6 +10,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import catalogue as c
 
 class TestCatalogue(unittest.TestCase):
+    def test_browser_limits(self):
+        self.assertEqual(Path('docs/limits.js').read_text(), c.browser_limits())
+        self.assertLessEqual(c.PLOT_LIMIT, c.LIMIT)
+
     def test_codec(self):
         n,p=c.parse_rle('#C example\nx = 4, y = 4, rule = B3/S23\n2o2$2bo$3bo!')
         self.assertEqual(p,[(0,0),(1,0),(2,2),(3,3)])
@@ -29,7 +33,7 @@ class TestCatalogue(unittest.TestCase):
     def test_hjsw_sizes(self):
         for n, k in [(1,0),(5,0),(6,6),(8,6),(9,10),(10,12),(18,18),(21,28),
                      (22,30),(755,1125),(9025,13534),(9176,13749),
-                     (41962,62940),(64000,95985),(1000000,1499934)]:
+                     (41962,62940),(64000,95985),(131072,196602),(1000000,1499934)]:
             with self.subTest(n=n):
                 self.assertEqual(c.hjsw_bound(n),k)
 
