@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 import tempfile
 import json
 import subprocess
@@ -63,18 +63,39 @@ class TestCatalogue(unittest.TestCase):
     def test_improvement_preserves_earlier_crop(self):
         old=[(0,0),(1,0),(0,1),(1,1)]
         new=[(0,0),(3,0),(1,1),(0,3),(2,3)]
-        records=[dict(n=4,k=len(p),rle=c.encode_rle(4,p)) for p in (old,new)]
+        records=[dict(n=4,k=len(p),source='',rle=c.encode_rle(4,p)) for p in (old,new)]
         with patch.object(c,'read',return_value=records):
             self.assertEqual(c.bound(2),4)
             self.assertEqual(c.bound(4),5)
             with tempfile.TemporaryDirectory() as tmp:
                 docs=Path(tmp)/'docs'
-                c.build(docs)
+                with patch.object(c,'verify') as verify:
+                    c.build(docs)
+                    verify.assert_not_called()
+                    c.check()
+                    self.assertEqual(verify.call_args_list, [call(4,old),call(4,new)])
                 data=json.loads((docs/'catalogue.json').read_text())
                 self.assertIn([2,4,4,0,'4-4'], data['lookup'])
                 self.assertEqual(data['archive'][0]['archive'],'4-4')
                 self.assertEqual((docs/'boards/4-4.rle').read_text(),records[0]['rle'])
                 self.assertEqual((docs/'boards/4.rle').read_text(),records[1]['rle'])
+
+    def test_missing_marker_checks_only_the_parent_records(self):
+        previous=[dict(n=1,k=1,source='',rle=c.encode_rle(1,[(0,0)]))]
+        with patch.object(subprocess,'check_output',return_value=json.dumps(previous).encode()) as git, \
+                patch.object(c,'read',side_effect=AssertionError), patch.object(c,'verify') as verify:
+            c.check_parent()
+            git.assert_called_once_with(['git','show','HEAD^:data/records.json'])
+            verify.assert_called_once_with(1,[(0,0)])
+
+    def test_build_checks_record_integrity(self):
+        original=dict(n=2,k=1,source='',rle=c.encode_rle(2,[(0,0)]))
+        for change in [dict(n=3),dict(k=2),dict(source='http://example.org'),
+                       dict(rle='#C extra comment\n'+original['rle'])]:
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as tmp, \
+                    patch.object(c,'read',return_value=[dict(original,**change)]), \
+                    self.assertRaises(ValueError):
+                c.build(Path(tmp))
 
     @unittest.skipUnless(Path('verify').is_file(),'Build verifier first')
     def test_integer_check(self):

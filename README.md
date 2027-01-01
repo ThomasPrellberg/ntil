@@ -69,6 +69,10 @@ The site supports side lengths up to one million. Automatic submissions accept u
 
 ## Verification
 
+For an issue that improves the bound, GitHub Actions checks the new configuration once and rebuilds the catalogue, including crops and padding. Publication uses that exact commit. The workflow checks previously accepted configurations again if it cannot confirm that the previous records and verification code match a successful check. Only a verification marker is cached.
+
+Manual changes to the records or verification code trigger a full check. The [monthly audit](https://github.com/ThomasPrellberg/ntil/actions/workflows/audit.yml) also checks every stored configuration, including superseded ones, on the first day of each month at 03:17 UTC. You can run the audit manually without republishing the site.
+
 The verifier scans the points through each pivot. It groups directions by their slopes modulo a prime greater than the grid side and resolves collisions by exact integer cross multiplication. It checks vertical triples separately. Each triple would be detected at its earliest pivot.
 
 The plot and CSV use `PLOT_LIMIT` in [tools/catalogue.py](tools/catalogue.py). The browser and issue checker accept up to twice this number of points. Running `python3 tools/catalogue.py build` also updates `docs/limits.js`. Keep the lookup ceiling high enough to include the next HJSW board for crops. Before expanding the range further, check the RLE file size and the time needed to verify submissions and rebuild all stored records.

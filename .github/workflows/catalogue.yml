@@ -52,6 +52,7 @@ jobs:
       contents: write
     outputs:
       accepted: ${{ steps.update.outputs.accepted }}
+      commit: ${{ steps.update.outputs.commit }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -75,6 +76,7 @@ jobs:
             git add -A -- docs/
             git commit -m "Record verified improvement from issue #$ISSUE"
             if git push origin HEAD:main; then
+              echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
               echo 'accepted=yes' >> "$GITHUB_OUTPUT"
               exit 0
             fi
@@ -95,7 +97,8 @@ jobs:
       !cancelled() && github.ref == 'refs/heads/main' &&
       needs.refresh.result != 'failure' &&
       (github.event_name != 'schedule' || needs.refresh.outputs.changed == 'yes') &&
-      (github.event_name != 'issues' || needs.submit.outputs.accepted == 'yes')
+      (github.event_name != 'issues' ||
+       (needs.submit.result == 'success' && needs.submit.outputs.accepted == 'yes' && needs.submit.outputs.commit != ''))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -103,18 +106,80 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: main
+          ref: ${{ needs.submit.outputs.commit || 'main' }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Verify all records and generate the website
+      - name: Test the checker and catalogue
         run: |
           c++ -O3 -std=c++17 -pthread tools/verify.cpp -o verify
           python3 -m unittest discover -s tests
           node --test tests/*.test.js
-          python3 tools/catalogue.py check
-          python3 tools/catalogue.py build
+
+      # Only the submit job has already verified the new board. Look up its
+      # parent in that case. Never restore data or executables from a cache.
+      - name: Identify the exact records and verification code
+        id: inputs
+        env:
+          SUBMITTED: ${{ needs.submit.outputs.commit }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          inputs=(data/records.json tools/verify.cpp tools/catalogue.py tools/submission.py
+                  docs/check-worker.js docs/rle.js docs/hjsw.js .github/workflows/catalogue.yml)
+          key() { git ls-tree -r "$1" -- "${inputs[@]}" | sha256sum | cut -d' ' -f1; }
+          current=$(key HEAD)
+          base=$current
+          full=no
+          case "$GITHUB_EVENT_NAME" in
+            issues)
+              test "$(git rev-parse HEAD)" = "$SUBMITTED"
+              base=$(key HEAD^)
+              ;;
+            push)
+              # Include the whole push. A missing base also forces a full check.
+              if ! git diff --quiet "$BEFORE" HEAD -- "${inputs[@]}"; then full=yes; fi
+              ;;
+            schedule) ;;
+            *) full=yes ;;
+          esac
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+      - name: Look for a successful verification of these inputs
+        id: verified
+        if: steps.inputs.outputs.full == 'no'
+        uses: actions/cache/restore@v6
+        continue-on-error: true
+        with:
+          path: .verified-catalogue
+          key: ntil-verified-${{ steps.inputs.outputs.base }}
+          lookup-only: true
+      - name: Verify all previously stored and archived configurations
+        if: steps.inputs.outputs.full == 'yes' || steps.verified.outputs.cache-hit != 'true'
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = issues ]; then
+            python3 tools/catalogue.py check-parent
+          else
+            python3 tools/catalogue.py check
+          fi
+
+      # The submit job already generated and committed the updated boards,
+      # crops and padding. The history needs the new commit to exist first.
+      - name: Rebuild boards and derived bounds
+        if: github.event_name != 'issues'
+        run: python3 tools/catalogue.py build
+      - name: Generate the update history and verification marker
+        run: |
           python3 tools/updates.py
           test -s docs/index.html
+          git rev-parse HEAD > .verified-catalogue
+      - name: Remember the verified inputs
+        if: steps.verified.outputs.cache-hit != 'true' || steps.inputs.outputs.base != steps.inputs.outputs.current
+        uses: actions/cache/save@v6
+        continue-on-error: true
+        with:
+          path: .verified-catalogue
+          key: ntil-verified-${{ steps.inputs.outputs.current }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: docs

@@ -1,0 +1,23 @@
+name: Audit all catalogue configurations
+
+on:
+  schedule:
+    - cron: '17 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify every stored and archived configuration independently
+        run: |
+          c++ -O3 -std=c++17 -pthread tools/verify.cpp -o verify
+          python3 tools/catalogue.py check

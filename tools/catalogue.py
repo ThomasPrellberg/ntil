@@ -194,14 +194,24 @@ def symmetry(n,p):
     return 'none'
 
 
-def check():
-    for r in read():
-        n,p = parse_rle(r['rle'])
-        if n!=r['n'] or len(p)!=r['k'] or encode_rle(n,p)!=r['rle']:
-            raise ValueError(f'Inconsistent record for {n}')
-        if r['source'] and not r['source'].startswith('https://'):
-            raise ValueError('Expected HTTPS')
-        verify(n,p)
+def validate_record(r):
+    n,p = parse_rle(r['rle'])
+    if n!=r['n'] or len(p)!=r['k'] or encode_rle(n,p)!=r['rle']:
+        raise ValueError(f'Inconsistent record for {n}')
+    if r['source'] and not r['source'].startswith('https://'):
+        raise ValueError('Expected HTTPS')
+    return n,p
+
+
+def check(records=None):
+    for r in (read() if records is None else records):
+        verify(*validate_record(r))
+
+
+def check_parent():
+    # The issue job verified the only addition to this snapshot.
+    previous = subprocess.check_output(['git','show',f'HEAD^:{PATH}'])
+    check(json.loads(previous))
 
 
 def browser_limits():
@@ -218,8 +228,7 @@ def build(docs=Path('docs')):
     output=[]
     archive=[]
     for r in records:
-        n,p=parse_rle(r['rle'])
-        if n!=r['n'] or len(p)!=r['k']: raise ValueError('Size or count mismatch')
+        n,p=validate_record(r)
         filename=r.get('archive',n)
         (directory/f'{filename}.rle').write_text(r['rle'],encoding='ascii')
         target=archive if 'archive' in r else output
@@ -233,4 +242,4 @@ def build(docs=Path('docs')):
 
 
 if __name__=='__main__':
-    {'check':check,'build':build}[sys.argv[1]]()
+    {'check':check,'check-parent':check_parent,'build':build}[sys.argv[1]]()
