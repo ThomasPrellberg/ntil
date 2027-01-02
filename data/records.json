@@ -1080,6 +1080,15 @@
     "rle": "x = 104, y = 104\n20bo4bo$32bo35bo$25bo39bo$21b2o$49bo22bo$43bo28bo$68bo16bo$24bo35bo$\n39bo5bo$20bo30bo$90b2o$51bo25bo$10bo36bo$10bo68bo$17bo41bo$44bo17bo$\n30bo50bo$89bo$6bo48bo$38bo23bo$94bo8bo$74bo25bo$16bo83bo$47bo23bo$13bo\n82bo$101bobo$11bo30bo$28bo19bo$70bo5bo$21bo$69bo17bo$4b2o$23bo78bo$28b\no$30bo5bo$bo4bo$40bo28bo$53bo3bo$2bo81bo$95bo$67bo$15bo3bo$77bo$7bo90b\no$14bo73bo$95bo$37bo$80bo10bo$18bo57bo$99bo$37bo$92bobo$9bobo$66bo$4bo\n$27bo57bo$12bo10bo$66bo$8bo$15bo73bo$5bo90bo$26bo$84bo3bo$36bo$8bo$19b\no81bo$46bo3bo$34bo28bo$97bo4bo$67bo5bo$75bo$bo78bo$98b2o$16bo17bo$82bo\n$27bo5bo$55bo19bo$61bo30bo$obo$7bo82bo$32bo23bo$3bo83bo$3bo25bo$o8bo$\n41bo23bo$48bo48bo$14bo$22bo50bo$41bo17bo$44bo41bo$24bo68bo$56bo36bo$\n26bo25bo$12b2o$52bo30bo$58bo5bo$43bo35bo$18bo16bo$31bo28bo$31bo22bo$\n81b2o$38bo39bo$35bo35bo$78bo4bo!\n"
   },
   {
+    "n": 104,
+    "k": 204,
+    "credit": "Thomas Prellberg",
+    "source": "https://github.com/ThomasPrellberg/ntil/issues/797",
+    "method": "Community submission",
+    "date": "2027-01-02",
+    "rle": "x = 104, y = 104\n45bo5bo$30bo24bo$16bo67bo$43bo27bo$50bo21bo$36bobo$31bo47bo$43bo13bo$\n65bo2bo$25bo33bo$30bo51bo$34bo23bo$14bo67bo$15bo63bo$47bo43bo$76bo13bo\n$75bo25bo$69bobo$23bo15bo$2bo80bo$19bo19bo$10bobo$28bo21bo$57bo27bo$6b\no6bo$68bo25bo$36bo15bo$15bo32bo$16bo64bo$33bo27bo$93bo8bo$4bo92bo$3bo\n13bo$74bo$17bo74bo$8bo16bo$77bo20bo$40bo$8bo89bo$83bobo$44bo21bo$56bo\n4bo$29bo11bo$96bo3bo$9bo53bo$11bo91bo$7bo15bo$41bo47bo$bo74bo$49bo4bo$\n81bo17bo$26bo76bo$o76bo$4bo17bo$49bo4bo$27bo74bo$14bo47bo$80bo15bo$o\n91bo$40bo53bo$3bo3bo$62bo11bo$42bo4bo$37bo21bo$18bobo$5bo89bo$63bo$5bo\n20bo$78bo16bo$11bo74bo$29bo$86bo13bo$6bo92bo$bo8bo$42bo27bo$22bo64bo$\n55bo32bo$51bo15bo$9bo25bo$90bo6bo$18bo27bo$53bo21bo$91bobo$64bo19bo$\n20bo80bo$64bo15bo$32bobo$2bo25bo$13bo13bo$12bo43bo$24bo63bo$21bo67bo$\n45bo23bo$21bo51bo$44bo33bo$35bo2bo$46bo13bo$24bo47bo$65bobo$31bo21bo$\n32bo27bo$19bo67bo$48bo24bo$52bo5bo!\n"
+  },
+  {
     "n": 106,
     "k": 193,
     "credit": "Aleksandr Zakharov",
