@@ -103,6 +103,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v6
         with:
@@ -116,7 +117,7 @@ jobs:
           node --test tests/*.test.js
 
       # Only the submit job has already verified the new board. Look up its
-      # parent in that case. Never restore data or executables from a cache.
+      # parent in that case. Only trust a marker from a successful main run.
       - name: Identify the exact records and verification code
         id: inputs
         env:
@@ -124,8 +125,8 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          inputs=(data/records.json tools/verify.cpp tools/catalogue.py tools/submission.py
-                  docs/check-worker.js docs/rle.js docs/hjsw.js .github/workflows/catalogue.yml)
+          inputs=(data/records.json tools docs/check-worker.js docs/rle.js docs/hjsw.js
+                  .github/workflows/catalogue.yml)
           key() { git ls-tree -r "$1" -- "${inputs[@]}" | sha256sum | cut -d' ' -f1; }
           current=$(key HEAD)
           base=$current
@@ -142,20 +143,26 @@ jobs:
             schedule) ;;
             *) full=yes ;;
           esac
+          # A queued event can run older workflow code against a newer checkout.
+          # Such a run must not certify inputs under the newer workflow's key.
+          same_workflow=yes
+          if ! git diff --quiet "$GITHUB_WORKFLOW_SHA" HEAD -- .github/workflows/catalogue.yml; then
+            same_workflow=no
+            full=yes
+          fi
+          echo "same_workflow=$same_workflow" >> "$GITHUB_OUTPUT"
           echo "base=$base" >> "$GITHUB_OUTPUT"
           echo "current=$current" >> "$GITHUB_OUTPUT"
           echo "full=$full" >> "$GITHUB_OUTPUT"
       - name: Look for a successful verification of these inputs
         id: verified
         if: steps.inputs.outputs.full == 'no'
-        uses: actions/cache/restore@v6
-        continue-on-error: true
-        with:
-          path: .verified-catalogue
-          key: ntil-verified-${{ steps.inputs.outputs.base }}
-          lookup-only: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_KEY: ${{ steps.inputs.outputs.base }}
+        run: python3 tools/verification_marker.py
       - name: Verify all previously stored and archived configurations
-        if: steps.inputs.outputs.full == 'yes' || steps.verified.outputs.cache-hit != 'true'
+        if: steps.inputs.outputs.full == 'yes' || steps.verified.outputs.hit != 'true'
         run: |
           if [ "$GITHUB_EVENT_NAME" = issues ]; then
             python3 tools/catalogue.py check-parent
@@ -172,14 +179,19 @@ jobs:
         run: |
           python3 tools/updates.py
           test -s docs/index.html
-          git rev-parse HEAD > .verified-catalogue
+          git rev-parse HEAD > verified-catalogue.txt
+      # Issue runs can upload artifacts but cannot write Actions caches.
+      # This tiny marker contains no data or executable; the next run checks
+      # provenance via the authenticated Actions API, without downloading it.
       - name: Remember the verified inputs
-        if: steps.verified.outputs.cache-hit != 'true' || steps.inputs.outputs.base != steps.inputs.outputs.current
-        uses: actions/cache/save@v6
+        if: steps.inputs.outputs.same_workflow == 'yes' && (steps.verified.outputs.hit != 'true' || steps.inputs.outputs.base != steps.inputs.outputs.current)
+        uses: actions/upload-artifact@v4
         continue-on-error: true
         with:
-          path: .verified-catalogue
-          key: ntil-verified-${{ steps.inputs.outputs.current }}
+          name: ntil-verified-v2-${{ steps.inputs.outputs.current }}
+          path: verified-catalogue.txt
+          if-no-files-found: error
+          retention-days: 30
       - uses: actions/upload-pages-artifact@v4
         with:
           path: docs
