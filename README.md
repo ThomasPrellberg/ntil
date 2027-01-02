@@ -69,7 +69,7 @@ The site supports side lengths up to one million. Automatic submissions accept u
 
 ## Verification
 
-For an issue that improves the bound, GitHub Actions checks the new configuration once and rebuilds the catalogue, including crops and padding. Publication uses that exact commit. The workflow checks previously accepted configurations again if it cannot confirm that the previous records and verification code match a successful check. Only a verification marker is cached.
+For an issue that improves the bound, GitHub Actions checks the new configuration once and rebuilds the catalogue, including crops and padding. Publication uses that exact commit. The workflow checks previously accepted configurations again if it cannot confirm that the previous records and verification code match a successful check. The confirmation is a tiny artifact from a successful run of this workflow on main, named by a hash of the exact records and verification inputs. Public issue runs can upload artifacts without writable cache permissions. Missing, expired or untrusted markers (including API failures) cause a full fallback check; no cached executable or board data is restored.
 
 Manual changes to the records or verification code trigger a full check. The [monthly audit](https://github.com/ThomasPrellberg/ntil/actions/workflows/audit.yml) also checks every stored configuration, including superseded ones, on the first day of each month at 03:17 UTC. You can run the audit manually without republishing the site.
 
