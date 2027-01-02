@@ -6,13 +6,13 @@
 <meta name="referrer" content="no-referrer">
 <title>No three in line · Configuration catalogue</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <script defer src="limits.js?v=1"></script>
-<script defer src="rle.js?v=2"></script>
+<script defer src="rle.js?v=3"></script>
 <script defer src="hjsw.js?v=2"></script>
 <script defer src="viewer.js"></script>
 <script defer src="tao.js?v=2"></script>
-<script defer src="app.js?v=14"></script>
+<script defer src="app.js?v=15"></script>
 </head>
 <body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -134,19 +134,21 @@
 2o$obo$b2o!</pre><button class="primary" id="tryRLE">Try an example</button>
 </dialog>
 <dialog id="submitDlg"><button class="icon close" aria-label="Close"><svg><use href="#close"/></svg></button>
-<h2>Check a configuration</h2>
-<p>Check your <button class="link" id="helpRLE">RLE</button> in this browser. Submitting a GitHub issue makes the credit and coordinates public.</p>
+<h2>Check and submit RLE</h2>
+<p>Paste one or more <button class="link" id="helpRLE">RLE</button> boards or open a single file. Checking happens in your browser. Submitting a GitHub issue makes the credit and coordinates public.</p>
 <div class="subhead"><label>Grid size <i>n</i> <input type="number" min="1" id="entrySize" placeholder="From header"></label><button id="openFile"><svg><use href="#down"/></svg>Open file</button><input type="file" accept=".rle,.txt,text/plain" id="file" hidden></div>
-<textarea id="entry" rows="5" autocapitalize="off" spellcheck="false" placeholder="x = 3, y = 3&#10;2o$obo$b2o!" aria-label="RLE input"></textarea>
+<textarea id="entry" rows="5" autocapitalize="off" spellcheck="false" placeholder="x = 3, y = 3&#10;2o$obo$b2o!" aria-label="RLE input" aria-describedby="bulkHelp"></textarea>
+<p class="fine" id="bulkHelp">For bulk submissions, start each board with its own <code>x = …, y = …</code> line and end it with <code>!</code>. Up to 256 boards, 262,144 points and 8 MB in total.</p>
 <div class="attribution">
   <label for="creditTo">Credit to <span>(optional)</span></label>
   <input id="creditTo" type="text" dir="auto" autocomplete="off" spellcheck="false" placeholder="Names or team name" aria-describedby="creditHelp">
-  <small id="creditHelp">Leave blank to use your GitHub username.</small>
+  <small id="creditHelp">Applies to all boards. Leave blank to use your GitHub username.</small>
 </div>
 <div class="subhead"><button class="link" id="example">Load example</button><button id="check" class="primary">Check RLE</button></div>
 <div id="verdict" role="status" hidden></div>
+<details id="bulkReview" hidden><summary>Results by board</summary><ol id="bulkResults" tabindex="0" aria-label="Results in input order"></ol></details>
 <div id="send" hidden><p id="submitNote"></p><textarea id="manualCopy" rows="4" readonly hidden aria-label="Submission text to copy"></textarea><div class="subhead"><button id="downloadSubmission" hidden>Download RLE for attachment</button><button id="copyIssue">Copy submission</button><a class="primary" id="issue" target="_blank" rel="noopener">Open GitHub <svg><use href="#external"/></svg></a></div></div>
-<p class="fine">Only verified improvements are added. Checking a large board can take several minutes. <a href="https://github.com/ThomasPrellberg/ntil#contributing">Large submissions</a></p>
+<p class="fine">The catalogue automatically rechecks and publishes improvements. Checking a large board can take several minutes. <a href="https://github.com/ThomasPrellberg/ntil#contributing">Submission guide</a></p>
 </dialog>
 <dialog id="bigDlg" aria-labelledby="bigTitle">
  <div class="panelhead"><h2 id="bigTitle"></h2><button class="icon close" aria-label="Close"><svg><use href="#close"/></svg></button></div>

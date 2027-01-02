@@ -12,6 +12,7 @@ require('../docs/rle.js');
 function element() {
   return {
     children: [], dataset: {}, style: {}, setAttribute(name, value) { this[name] = String(value); },
+    showModal() { this.open = true; },
     focus() {}, insertAdjacentHTML() {}, getBoundingClientRect: () => ({ top: 60 }),
     append(...nodes) { this.children.push(...nodes); },
     replaceChildren(...nodes) { this.children = nodes; },
@@ -38,7 +39,8 @@ async function openGrid(initial, HJSW = require('../docs/hjsw.js')) {
   const app = {
     document: { getElementById: el, createElement: element, createTextNode: text => ({ textContent: text }),
       querySelectorAll: () => [], addEventListener() {} },
-    location: { hash: '#n=80' }, ResizeObserver: class { observe() {} },
+    location: { hash: initial.hash || '#n=80' }, ResizeObserver: class { observe() {} },
+    history: { replaceState(a, b, hash) { app.location.hash = hash; } },
     Date: class extends Date { static now() { return now; } },
     setInterval(fn, ms) { if (ms === 60000) tick = fn; },
     createBoardViewer: () => () => {}, TaoBounds: { load() {} },
@@ -70,6 +72,63 @@ async function openGrid(initial, HJSW = require('../docs/hjsw.js')) {
   };
   return { app, el, minute, requests };
 }
+
+test('the public submission link opens the form on load and from a selected grid', async () => {
+  const { app, el } = await openGrid({...release(80), hash:'#submit'});
+  assert.equal(el('submitDlg').open,true);
+  assert.equal(app.location.hash,'#n=100');
+  el('submitDlg').open=false;
+  app.location.hash='#submit';
+  app.onhashchange();
+  assert.equal(el('submitDlg').open,true);
+});
+
+test('the form submits only the strongest improvements in size order with a shared credit', async () => {
+  const { app, el } = await openGrid(release(78));
+  const board = (n, body) => {
+    const rle = 'x = ' + n + ', y = ' + n + '\n' + body + '!\n';
+    return {ok:true, n, k:RLE.parse(rle).points.length, rle};
+  };
+  const large = board(3, '2o$obo$b2o'), small = board(2, '2o$2o');
+  let entries = [large, board(2, 'o'), small, small, board(4, '2o$2o'),
+    {ok:false, error:'Incomplete RLE'}, board(1, 'o')];
+  let runs = 0;
+  app.Worker = class {
+    postMessage(){ runs++; this.onmessage({data: {ok:true, entries}}); }
+    terminate(){}
+  };
+  app.TextEncoder = TextEncoder; app.URL = URL;
+  el('issue').removeAttribute = key => { delete el('issue')[key]; };
+  el('verdict').classList = { toggle(){} };
+  el('entry').value = entries.map(e => e.rle).join('\n');
+  el('creditTo').value = 'Sample team';
+  el('check').onclick();
+  const params = () => new URL(el('issue').href).searchParams;
+  assert.equal(params().get('title'), '[NTIL] bulk');
+  assert.equal(params().get('body'), 'Credit to: Sample team\n\n```rle\n'+small.rle+'\n'+large.rle+'```');
+  assert.match(el('verdict').textContent, /2 of 7 boards.*1 invalid/);
+  const rows = el('bulkResults').children;
+  assert.match(rows[1].textContent,/Fewer points than board 3/);
+  assert.match(rows[3].textContent,/Tied with board 3/);
+  assert.match(rows[4].textContent,/padding/);
+  assert.match(rows[5].textContent,/Incomplete RLE/);
+  assert.match(rows[6].textContent,/Matches the catalogue/);
+  el('creditTo').value = 'New credit';
+  el('creditTo').oninput();
+  assert.match(params().get('body'), /^Credit to: New credit/);
+  assert.equal(runs,1);
+  entries = [small, small];
+  el('check').onclick();
+  assert.equal(params().get('title'), '[NTIL] n = 2');
+  assert.equal(params().get('body'), 'Credit to: New credit\n\n```rle\n'+small.rle+'```');
+  entries = [board(1,'o'), board(1,'o')];
+  el('check').onclick();
+  assert.equal(el('issue').href, undefined);
+  assert.equal(el('send').hidden, true);
+  assert.match(el('verdict').textContent, /No improvements/);
+  el('entry').oninput();
+  assert.equal(el('bulkReview').hidden, true);
+});
 
 test('an open grid follows a verified release from padding to a direct record', async () => {
   const old = release(78), next = release(80);

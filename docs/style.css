@@ -174,3 +174,9 @@ td:last-child{overflow-wrap:anywhere}
 }
 
 #send .subhead{flex-wrap:wrap}
+#bulkReview{margin-top:10px;font-size:14px}
+#bulkReview summary{color:var(--deep)}
+#bulkResults{margin:8px 0 0;padding:4px 10px 4px 42px;max-height:26dvh;overflow:auto;overflow-wrap:anywhere;border:1px solid var(--border);border-radius:8px;color:var(--muted)}
+#bulkResults li{padding:4px 0}
+#bulkResults .included{color:var(--deep)}
+#bulkResults .invalid{color:#a42f17}

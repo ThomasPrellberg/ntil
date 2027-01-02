@@ -1,5 +1,7 @@
 # No three in line
 
+**[Submit one or more RLE configurations](https://thomasprellberg.github.io/ntil/#submit)** · [Submission guide](#contributing) · Use the form for new records, not a pull request.
+
 [Explore the configuration catalogue](https://thomasprellberg.github.io/ntil/) · [100 × 100](https://thomasprellberg.github.io/ntil/#n=100) · [64,000 × 64,000](https://thomasprellberg.github.io/ntil/#n=64000) · [131,072 × 131,072](https://thomasprellberg.github.io/ntil/#n=131072)
 
 Let D(n) denote the largest number of points in an n × n integer grid with no three on a straight line. The configuration itself certifies a lower bound. Two points per row give the upper bound 2n. When a configuration reaches it, the size is settled.
@@ -40,11 +42,23 @@ The browser uses the newest of the published snapshot and its own cached result.
 
 ## Contributing
 
-Choose **Submit RLE** on the website. Paste a pattern or open a file. Checking runs locally. If the configuration improves the catalogue, the site prepares a GitHub issue for you to review.
+Choose [**Submit RLE**](https://thomasprellberg.github.io/ntil/#submit). Paste one or more patterns or open one text file. **Check RLE** runs in your browser. Review the results and follow the instructions to submit a single GitHub issue. No fork or pull request is needed.
+
+For a batch, put each square board's `x = n, y = n` header on a new line and finish its pattern with `!`. Blank lines and `#` comments are optional. For example:
+
+```text
+x = 3, y = 3
+2o$obo$b2o!
+
+x = 4, y = 4
+obo$bobo$bobo$obo!
+```
+
+These examples already match the catalogue. **Results by board** explains which entries are excluded. The form includes only improvements, keeping the strongest valid board per size (first on ties). Smaller sizes are considered first so that padding is counted. Use a separate submission for each credit.
 
 Use **Credit to** for one or more names or a team name. Leave it blank to display the submitter’s GitHub handle. The credit links to the original issue. Submitting the issue makes the coordinates, credit and submitter’s account public. Agree on credit and publication with contributors beforehand.
 
-To submit directly on GitHub, title the issue `[NTIL] n = 100` with your grid size in place of 100. Include exactly one fenced block labelled `rle`. The optional `Credit to:` line goes before the block and accepts up to 160 characters of plain text. For example,
+To submit directly on GitHub, title the issue `[NTIL] n = 100` with your grid size in place of 100, or `[NTIL] bulk` for two or more boards. Include exactly one fenced block labelled `rle` containing all boards. The optional `Credit to:` line goes before the block and accepts up to 160 characters of plain text. For example,
 
 ````text
 Credit to: Example team
@@ -61,11 +75,13 @@ The input uses [Conway RLE](https://conwaylife.com/wiki/Run_Length_Encoded). Rea
 
 The workflow checks new or edited issues from their original authors. A submission must beat both the stored bounds and the HJSW construction. It must also pass an independent integer check before the workflow commits the record and publishes the updated site. Use the [Actions log](https://github.com/ThomasPrellberg/ntil/actions) to check the result. Ties leave the catalogue unchanged. A failed check does not establish an upper bound.
 
-GitHub issues have a size limit. The website offers **Download RLE for attachment** when a verified configuration is too large to paste. Download the file, open the prepared issue, attach the downloaded `.rle.txt` file to its body using GitHub's attachment control, and submit. Keep the title `[NTIL] n = N`. The same automatic checks and publication apply; no maintainer upload is needed.
+GitHub issues have a size limit. The website offers **Download RLE for attachment** when verified configurations are too large to paste. Download the file, open the prepared issue, attach the downloaded `.rle.txt` file to its body using GitHub's attachment control, and submit. Keep the title supplied by the form. The same automatic checks and publication apply; no maintainer upload is needed.
 
 For a direct large submission, use that title, put the optional `Credit to:` line in the issue body, and attach exactly one plain-text `.txt` RLE file (no fenced RLE block). Files must be hosted as GitHub issue attachments, not arbitrary links. A line such as `File SHA-256 <64 hex digits>` is optional and, if supplied, must match the exact bytes. Keep names simple (letters, digits, dots, underscores or hyphens).
 
-The site supports side lengths up to one million. Automatic submissions accept up to 8 MB and 262,144 points (twice the plot limit), matching the browser's intended checking limits. For larger examples, use the command-line checker and make a pull request adding a record to [data/records.json](data/records.json). Checking time is quadratic in the number of points.
+The site supports side lengths up to one million. Each submission can contain **up to 256 boards, 8 MB and 262,144 points in total**. Split larger batches. For a single example exceeding the limits, use the command-line checker and open an issue to discuss it. Checking time is quadratic in the number of points per board.
+
+GitHub rechecks every submitted board against the latest records, so the final result can change while an issue waits. A malformed board or a collinear triple does not disqualify the other boards. An invalid attachment, ambiguous submission or exceeded batch limit stops the entire submission. The workflow summary lists results by entry. Improvements are published in one update. The issue closes automatically after publication, or after checking if no improvement remains.
 
 ## Verification
 

@@ -610,7 +610,10 @@ $('copyBtn').onclick=async()=>{
 $('csv').onclick=()=>download('ntil-bounds.csv','n,k,k_over_n,source_n,method\n'+
   Array.from({length:maxN},(_,i)=>{const r=record(i+1);return [r.n,r.k,(r.k/r.n).toFixed(10),r.source,r.hjsw?r.method:r.direct?'direct':r.source>r.n?'crop':'padding'].join(',')}).join('\n')+'\n');
 new ResizeObserver(()=>{if(selected)drawChart()}).observe($('chart'));
-window.onhashchange=()=>{if(records)select(hashN())};
+window.onhashchange=()=>{
+  if(location.hash==='#submit')openSubmission();
+  else if(records)select(hashN());
+};
 function hashN(){const n=Number(location.hash.slice(3));return /^#n=\d+$/.test(location.hash)&&n>=1&&n<=lookupLimit?n:100}
 // One small, uncached request keeps open tabs current. Only a new catalogue
 // digest requires a full download. Never combine two different deployments.
@@ -635,6 +638,7 @@ async function loadCatalogue(version){
   records=data.records;lookup=merged;boards=sources;maxN=Math.max(plotLimit,largest);
   challenge();
   $('layout').hidden=false;$('load').hidden=true;
+  if(location.hash==='#submit')openSubmission();
   await select(hashN());
 }
 async function refreshCatalogue(){
@@ -698,6 +702,7 @@ function clearIssue(){
 function reset(){
   if(worker)worker.terminate();
   worker=null;checkedEntry=null;clearIssue();
+  $('bulkReview').hidden=true;$('bulkReview').open=false;$('bulkResults').replaceChildren();
   $('verdict').hidden=true;$('check').textContent='Check RLE';
 }
 function result(text,error=false){
@@ -708,7 +713,11 @@ $('about').onclick=()=>{$('infoDlg').showModal();$('infoDlg').scrollTop=0};
 $('hjswInfo').onclick=()=>{$('infoDlg').showModal();$('hjswHeading').scrollIntoView({block:'start'})};
 $('format').onclick=()=>{$('infoDlg').showModal();$('infoDlg').scrollTop=$('infoDlg').scrollHeight};
 $('helpRLE').onclick=$('format').onclick;
-$('submit').onclick=()=>{$('submitDlg').showModal();$('submitDlg').scrollTop=0};
+function openSubmission(){
+  if(!$('submitDlg').open)$('submitDlg').showModal();
+  $('submitDlg').scrollTop=0;
+}
+$('submit').onclick=openSubmission;
 $('example').onclick=sample;
 $('tryRLE').onclick=()=>{$('infoDlg').close();sample();if(!$('submitDlg').open)$('submitDlg').showModal()};
 for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close();
@@ -716,7 +725,10 @@ for(const d of document.querySelectorAll('dialog'))d.onclick=e=>{
   const r=d.getBoundingClientRect();
   if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close();
 };
-$('submitDlg').onclose=reset;
+$('submitDlg').onclose=()=>{
+  reset();
+  if(location.hash==='#submit')history.replaceState(null,'','#n='+(selected?.n||100));
+};
 $('entry').oninput=$('entrySize').oninput=reset;
 $('openFile').onclick=()=>$('file').click();
 $('file').onchange=async e=>{
@@ -739,28 +751,68 @@ $('copyIssue').onclick=async()=>{
 $('downloadSubmission').onclick=()=>{
   if(attachmentName&&checkedEntry)download(attachmentName,checkedEntry.rle);
 };
+// Keep the first strongest valid board for each size. An accepted board
+// also supplies a padded bound at every larger size in this submission.
+function reviewBatch(entries){
+  const best=new Map(),accepted=[];
+  entries.forEach((entry,i)=>{
+    if(!entry.ok)return;
+    const previous=best.get(entry.n);
+    if(previous===undefined||entry.k>entries[previous].k)best.set(entry.n,i);
+  });
+  const lines=entries.map(({ok,n,k,error},i)=>{
+    const line=document.createElement('li');
+    if(!ok){
+      line.className='invalid';line.textContent='Invalid: '+error;
+    }else{
+      line.textContent='n = '+fmt(n)+' · '+fmt(k)+' points · ';
+      const winner=best.get(n);
+      if(winner!==i)line.textContent+=(entries[winner].k===k?'Tied with':'Fewer points than')+' board '+(winner+1)+'.';
+    }
+    return line;
+  });
+  let padded=0;
+  for(const n of [...best.keys()].sort((a,b)=>a-b)){
+    const i=best.get(n),entry=entries[i],line=lines[i],bound=record(n).k;
+    if(entry.k<=bound){
+      line.textContent+=entry.k===bound?'Matches the catalogue.':'Catalogue has '+fmt(bound)+'.';
+    }else if(entry.k<=padded){
+      line.textContent+='Already covered by padding a smaller board in this batch.';
+    }else{
+      line.className='included';line.textContent+='Included.';
+      accepted.push(entry);padded=entry.k;
+    }
+  }
+  $('bulkResults').replaceChildren(...lines);
+  $('bulkReview').hidden=false;
+  const count=accepted.length,invalid=entries.length-entries.filter(entry=>entry.ok).length;
+  const summary=count+' of '+entries.length+' boards to submit. '+(invalid?invalid+' invalid. ':'')+
+    (count?'Only improvements are included.':'No improvements to submit.');
+  if(!count){result(summary,invalid>0);$('bulkReview').open=true;return null}
+  return {...accepted[0],count,summary,rle:accepted.map(entry=>entry.rle).join('\n')};
+}
 // Editing attribution never needs another geometry check. Regenerate both
 // the prefilled URL and the clipboard text from the same verified RLE.
 function prepareIssue(){
   if(!checkedEntry)return;
   clearIssue();
-  const {n,k,rle}=checkedEntry,r=record(n);
+  const {n,k,rle,count=1,summary}=checkedEntry,r=record(n);
   const lead='Valid · '+fmt(k)+' points on '+fmt(n)+' × '+fmt(n)+'. ';
-  if(k<=r.k){
+  if(!summary&&k<=r.k){
     result(lead+(k===r.k?'This matches the catalogue bound.':'The catalogue already has '+fmt(r.k)+' points at this size.'));return;
   }
   const credit=$('creditTo').value.trim();
   if([...credit].length>160||/[\x00-\x1f\x7f-\x9f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]|\x60{3}/.test(credit)){
     result('Please use a single line of plain text for the credit, up to 160 characters.',true);return;
   }
-  const {body,filename}=RLE.submission(n,k,rle,credit);
   if(new TextEncoder().encode(rle).length>8000000){
-    result(lead+'This is over the 8 MB automatic submission limit. Please make a data pull request.');return;
+    result('The encoded RLE is over 8 MB. Split it into smaller submissions.',true);return;
   }
-  result(lead+'This improves the catalogue by '+fmt(k-r.k)+' points.');
+  const {body,filename}=RLE.submission(n,k,rle,credit,count);
+  result(summary||lead+'This improves the catalogue by '+fmt(k-r.k)+' points.');
   issueText=body;attachmentName=filename;
   $('downloadSubmission').hidden=!filename;
-  const url=new URL(repo+'/issues/new');url.searchParams.set('title','[NTIL] n = '+n);
+  const url=new URL(repo+'/issues/new');url.searchParams.set('title',count>1?'[NTIL] bulk':'[NTIL] n = '+n);
   url.searchParams.set('body',body);
   const useCopy=url.href.length>1950;
   if(useCopy)url.searchParams.delete('body');
@@ -775,14 +827,17 @@ $('check').onclick=()=>{
   reset();
   if(!records){result('Wait for the catalogue to load, then try again.',true);return}
   const text=$('entry').value;
-  if(text.length>8000000){result('Use the command-line verifier for files over 8 MB.',true);return}
-  worker=new Worker('check-worker.js?v=2');$('check').textContent='Cancel';
+  if(text.length>8000000||new TextEncoder().encode(text).length>8000000){result('Submit at most 8 MB of RLE at a time.',true);return}
+  worker=new Worker('check-worker.js?v=3');$('check').textContent='Cancel';
   worker.onerror=()=>{reset();result('Could not start the verifier. Try refreshing the page.',true)};
   worker.onmessage=({data})=>{
-    if(data.progress!==undefined){result('Checking directions… '+Math.round(100*data.progress)+'%');return}
+    if(data.progress!==undefined){
+      const label=data.count>1?'Checking board '+data.index+' of '+data.count:'Checking directions';
+      result(label+'… '+Math.round(100*data.progress)+'%');return;
+    }
     reset();
     if(!data.ok){result(data.error,true);return}
-    checkedEntry=data;
+    checkedEntry=data.entries?reviewBatch(data.entries):data;
     prepareIssue();
   };
   worker.postMessage({text,n:Number($('entrySize').value)});

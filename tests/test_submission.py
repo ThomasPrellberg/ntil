@@ -1,6 +1,10 @@
 import hashlib
 import io
+import json
+import os
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from email.message import Message
@@ -9,6 +13,7 @@ from urllib.request import Request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import submission
+import catalogue
 
 
 class TestIssue(unittest.TestCase):
@@ -170,6 +175,92 @@ class TestIssue(unittest.TestCase):
         self.event['sender']['id'] = 18
         with self.assertRaises(ValueError):
             self.submit()
+
+    @unittest.skipUnless(Path('verify').is_file(), 'Build verifier first')
+    def test_batch_to_published_catalogue_and_replay(self):
+        # Strongest valid entry wins, independent of order. A bogus entry
+        # must not crowd out the real one or leak into the workflow summary.
+        self.issue.update(title='[NTIL] bulk', body="""Credit to: Test team
+```rle
+#C one shared credit
+x=4,y=4
+obo$bobo$bobo$obo!
+x=3,y=3
+o$o$o!
+x=3,y=3
+2o$obo!
+x=3,y=3
+2o$obo$b2o!
+
+x=3,y=3
+2o$obo$b2o!
+x=5,y=5
+::warning::untrusted!
+x=5,y=5
+obo$bobo$bobo$obo!
+```""")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            records, event, summary = root/'records.json', root/'event.json', root/'report'
+            records.write_text('[]')
+            event.write_text(json.dumps(self.event))
+            env = dict(GITHUB_EVENT_NAME='issues', GITHUB_REPOSITORY=self.repo,
+                       GITHUB_EVENT_PATH=str(event), GITHUB_STEP_SUMMARY=str(summary))
+            with patch.dict(os.environ, env), patch.object(catalogue, 'PATH', records), \
+                    patch.object(submission, 'RECORDS', records), \
+                    patch.object(submission, 'write_records', wraps=catalogue.write_records) as write:
+                submission.main()
+                report = summary.read_text()
+                self.assertIn('2 of 7 accepted', report)
+                self.assertIn('Collinear points', report)
+                self.assertIn('Invalid RLE', report)
+                self.assertNotIn('untrusted', report)
+                self.assertEqual(report.count('Duplicate or superseded'), 2)
+                self.assertIn('| 7 | 5 | 8 | No improvement', report)
+                catalogue.build(root)
+                published = json.loads((root/'catalogue.json').read_text())['records']
+                self.assertEqual([(r['n'], r['k']) for r in published], [(3, 6), (4, 8)])
+                for r in published:
+                    self.assertEqual(r['credit'], 'Test team')
+                    self.assertEqual(r['source'], 'https://github.com/example/ntil/issues/8')
+                    self.assertTrue((root/'boards'/f"{r['n']}.rle").is_file())
+                submission.main()
+                self.assertIn('0 of 7 accepted', summary.read_text())
+                write.assert_called_once()
+
+    def test_batch_attachment_uses_current_bounds_once(self):
+        self.issue.update(title='[NTIL] bulk',
+                          body='[file](https://github.com/user-attachments/files/123/bulk.rle.txt)')
+        data = b'\xef\xbb\xbf#C test\r\nx=2, y=2\r\n2o$2o!\r\n X = 6, Y = 6\r\n2o$obo$b2o!'
+        with patch.object(submission, 'download_attachment', return_value=data), \
+                patch.object(submission, 'bounds', return_value=[[2,4,3,0]]) as lookup, \
+                patch.object(submission, 'verify', return_value=True) as check:
+            size, text, meta = submission.submission(self.event, self.repo)
+            self.assertIsNone(size)
+            self.assertEqual(meta['credit'], '@researcher')
+            accepted, report = submission.bulk(text, meta)
+            self.assertEqual(accepted, [])  # existing crop and HJSW, respectively
+            self.assertEqual(report.count('No improvement'), 2)
+            lookup.assert_called_once()
+            self.assertEqual(check.call_count, 2)
+        self.event['sender']['id'] = 18
+        with patch.object(submission, 'download_attachment') as download, self.assertRaises(ValueError):
+            submission.submission(self.event, self.repo)
+        download.assert_not_called()
+
+    def test_batch_limits_and_checker_failure(self):
+        board = 'x=2,y=2\n2o$2o!\n'
+        with patch.object(submission, 'verify') as check:
+            for text in (board, 'prose\n' + board * 2, board * 257):
+                with self.assertRaises(ValueError):
+                    submission.bulk(text, {})
+            with patch.object(submission, 'MAX_AUTOMATIC_POINTS', 7), self.assertRaises(ValueError):
+                submission.bulk(board * 2, {})
+            check.assert_not_called()
+            for code in (1, -9):
+                check.side_effect = [True, subprocess.CalledProcessError(code, 'verify')]
+                with self.assertRaises(subprocess.CalledProcessError):
+                    submission.bulk(board * 2, {})
 
 
 if __name__ == '__main__':

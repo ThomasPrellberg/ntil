@@ -14,7 +14,11 @@ PATH = Path('data/records.json')
 HEADER = re.compile(r'x\s*=\s*([0-9]{1,7})\s*,\s*y\s*=\s*([0-9]{1,7})(?:\s*,\s*rule\s*=\s*[a-z0-9/]+)?',re.I)
 
 
-def parse_rle(text):
+class PointLimitExceeded(ValueError):
+    """The submission as a whole exceeds its checking budget."""
+
+
+def parse_rle(text, *, point_budget=None):
     lines = [s.strip() for s in text.splitlines() if s.strip() and not s.lstrip().startswith('#')]
     h = HEADER.fullmatch(lines[0]) if lines else None
     if not h or int(h[1]) != int(h[2]) or not 1 <= int(h[1]) <= LIMIT:
@@ -45,6 +49,8 @@ def parse_rle(text):
             if cell == 'o':
                 if run>2 or len(points)+run>2*n:
                     raise ValueError('Too many points')
+                if point_budget is not None and len(points)+run > point_budget:
+                    raise PointLimitExceeded('Exceeded automatic point limit')
                 points.extend((a,y) for a in range(x,x+run))
             x += run
         else:
@@ -82,9 +88,10 @@ def encode_rle(n,points):
     return '\n'.join(lines+[line])+'\n'
 
 
-def verify(n,points):
+def verify(n,points, *, capture_error=False):
     data = f'{n} {len(points)}\n'+''.join(f'{x} {y}\n' for x,y in points)
-    subprocess.run(['./verify'],input=data,text=True,check=True)
+    subprocess.run(['./verify'],input=data,text=True,check=True,
+                   stderr=subprocess.PIPE if capture_error else None)
     return True
 
 
@@ -181,9 +188,11 @@ def hjsw_bound(n):
     return max(padded, hjsw_crop(q, 2 * q - n))
 
 
-def bound(n):
+def bound(n, lookup=None):
     # The browser generates HJSW configurations on demand, outside the static lookup.
-    stored = next((row[1] for row in reversed(bounds(sources())) if row[0]<=n),0)
+    if lookup is None:
+        lookup = bounds(sources())
+    stored = next((row[1] for row in reversed(lookup) if row[0]<=n),0)
     return max(stored, hjsw_bound(n))
 
 
@@ -209,7 +218,7 @@ def check(records=None):
 
 
 def check_parent():
-    # The issue job verified the only addition to this snapshot.
+    # The issue job verified all additions to this snapshot.
     previous = subprocess.check_output(['git','show',f'HEAD^:{PATH}'])
     check(json.loads(previous))
 

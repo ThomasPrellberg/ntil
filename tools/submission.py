@@ -10,7 +10,8 @@ from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from catalogue import LIMIT, PLOT_LIMIT, parse_rle, encode_rle, bound, verify, write_records
+from catalogue import (LIMIT, PLOT_LIMIT, PointLimitExceeded, bound, bounds,
+                       encode_rle, parse_rle, sources, verify, write_records)
 
 RECORDS = Path('data/records.json')
 
@@ -22,6 +23,8 @@ ATTACHMENT = re.compile(
 DIGEST = re.compile(r'^File SHA-256[ \t]+`?([a-fA-F0-9]{64})`?[ \t]*$', re.M | re.I)
 MAX_ATTACHMENT_BYTES = 8_000_000
 MAX_AUTOMATIC_POINTS = 2 * PLOT_LIMIT
+MAX_BOARDS = 256
+BULK_TITLE = '[NTIL] bulk'
 
 
 class AttachmentRedirect(HTTPRedirectHandler):
@@ -89,7 +92,7 @@ def display_credit(preamble, user):
     return name or '@' + user
 
 
-def candidate(event, repo):
+def submission(event, repo):
     issue = event['issue']
     if (event.get('action') not in ('opened', 'edited')
             or 'pull_request' in issue or issue.get('state') != 'open'
@@ -97,31 +100,109 @@ def candidate(event, repo):
             or event['sender']['id'] != issue['user']['id']):
         raise ValueError('Unexpected event or author')
     title = re.fullmatch(r'\[NTIL\]\s*n\s*=\s*([1-9][0-9]{0,6})', issue['title'].strip())
-    if not title or int(title[1]) > LIMIT:
-        raise ValueError('Expected [NTIL] n = N')
+    if issue['title'].strip() != BULK_TITLE and (not title or int(title[1]) > LIMIT):
+        raise ValueError('Expected [NTIL] n = N or [NTIL] bulk')
     body = (issue.get('body') or '').replace('\r\n', '\n')
     if len(body.encode('utf-8')) > 65536:
         raise ValueError('Issue too long')
-    # Source always comes from the issue itself, not an attachment link.
-    preamble, rle = submission_rle(body)
-    n, points = parse_rle(rle)
-    if n != int(title[1]) or not 1 <= len(points) <= min(n*n, 2*n, MAX_AUTOMATIC_POINTS):
-        raise ValueError('Inconsistent size or automatic verification limit')
     user = issue['user']['login']
     number = issue['number']
     if (not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9-]{0,38}', user)
             or type(number) is not int or number <= 0):
         raise ValueError('Invalid submission metadata')
     submitted = date.fromisoformat(issue['updated_at'][:10]).isoformat()
-    credit = display_credit(preamble, user)
+    # Source always comes from the issue itself, not an attachment link.
+    preamble, rle = submission_rle(body)
+    metadata = dict(credit=display_credit(preamble, user),
+                    source=f'https://github.com/{repo}/issues/{number}',
+                    method='Community submission', date=submitted)
+    return int(title[1]) if title else None, rle, metadata
+
+
+def single(size, rle, metadata):
+    n, points = parse_rle(rle)
+    if n != size or not 1 <= len(points) <= min(n*n, 2*n, MAX_AUTOMATIC_POINTS):
+        raise ValueError('Inconsistent size or automatic verification limit')
     if len(points) <= bound(n):
         return None
     if verify(n, points) is False:
         raise ValueError('Verification failed')
-    return dict(n=n, k=len(points), credit=credit,
-                source=f'https://github.com/{repo}/issues/{number}',
-                method='Community submission', date=submitted,
-                rle=encode_rle(n, points))
+    return dict(n=n, k=len(points), rle=encode_rle(n, points), **metadata)
+
+
+def candidate(event, repo):
+    return single(*submission(event, repo))
+
+
+def parse_batch(text):
+    text = text.removeprefix('\ufeff').replace('\r\n', '\n').replace('\r', '\n')
+    starts = []
+    for match in re.finditer(r'^[^\S\r\n]*x[^\S\r\n]*=', text, re.I | re.M):
+        starts.append(match.start())
+        if len(starts) > MAX_BOARDS:
+            raise ValueError('Too many boards')
+    if len(starts) < 2 or any(line.strip() and not line.lstrip().startswith('#')
+                              for line in text[:starts[0]].splitlines()):
+        raise ValueError('Expected two or more complete RLEs')
+    remaining = MAX_AUTOMATIC_POINTS
+    boards = []
+    for start, end in zip(starts, starts[1:] + [len(text)]):
+        try:
+            n, points = parse_rle(text[start:end], point_budget=remaining)
+        except PointLimitExceeded:
+            raise
+        except ValueError:
+            boards.append(None)
+            continue
+        remaining -= len(points)
+        boards.append((n, points))
+    return boards
+
+
+def bulk(rle, metadata):
+    boards = parse_batch(rle)
+    outcomes = ['Invalid RLE'] * len(boards)
+    best = {}
+    for i, board in enumerate(boards):
+        if board is None:
+            continue
+        n, points = board
+        try:
+            valid = verify(n, points, capture_error=True)
+        except subprocess.CalledProcessError as error:
+            # Only a definite geometric rejection is a bad entry. If the
+            # checker itself failed, never publish a partially checked batch.
+            if error.returncode != 1 or not (error.stderr or '').startswith('FAIL frame 1: collinear:'):
+                raise
+            valid = False
+        if not valid:
+            outcomes[i] = 'Collinear points'
+            continue
+        outcomes[i] = 'Duplicate or superseded in batch'
+        if n not in best or len(points) > len(boards[best[n]][1]):
+            best[n] = i
+
+    # One catalogue scan per submission, including crops of archived boards.
+    # Process in increasing n: padding of earlier improvements counts too.
+    accepted = []
+    lookup = bounds(sources()) if best else []
+    padded = 0
+    for n, i in sorted(best.items()):
+        points = boards[i][1]
+        if len(points) <= max(padded, bound(n, lookup)):
+            outcomes[i] = 'No improvement'
+            continue
+        accepted.append(dict(n=n, k=len(points), rle=encode_rle(n, points), **metadata))
+        padded = len(points)
+        outcomes[i] = 'Accepted'
+
+    # Only integers and fixed labels are safe in workflow output.
+    lines = [f'### Bulk RLE: {len(accepted)} of {len(boards)} accepted', '',
+             '| Entry | n | Points | Result |', '| ---: | ---: | ---: | :--- |']
+    for i, (board, status) in enumerate(zip(boards, outcomes), 1):
+        n, points = board or ('—', None)
+        lines.append(f'| {i} | {n} | {len(points) if points else "—"} | {status} |')
+    return accepted, '\n'.join(lines) + '\n'
 
 
 def main():
@@ -129,17 +210,26 @@ def main():
         raise SystemExit('Only GitHub issue events are supported')
     event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text(encoding='utf-8'))
     try:
-        record = candidate(event, os.environ['GITHUB_REPOSITORY'])
+        size, rle, metadata = submission(event, os.environ['GITHUB_REPOSITORY'])
+        if size is None:
+            additions, report = bulk(rle, metadata)
+            print(report)
+            if 'GITHUB_STEP_SUMMARY' in os.environ:
+                # On a push retry report only the decision on the new base.
+                Path(os.environ['GITHUB_STEP_SUMMARY']).write_text(report, encoding='utf-8')
+        else:
+            record = single(size, rle, metadata)
+            additions = [record] if record else []
     except (ValueError, TypeError, KeyError, OSError, URLError, subprocess.CalledProcessError):
         # Never echo arbitrary input to workflow commands or the step summary.
         raise SystemExit('Invalid submission. Check the title, credit, RLE or attachment, and geometry.')
-    if record is None:
+    if not additions:
         print('No improvement over the existing bound. No changes.')
         return
     records = json.loads(RECORDS.read_text(encoding='utf-8'))
-    records.append(record)
-    write_records(records)
-    print(f"Verified {record['k']} points at n = {record['n']}.")
+    write_records(records + additions)
+    for record in additions:
+        print(f"Verified {record['k']} points at n = {record['n']}.")
 
 
 if __name__ == '__main__':

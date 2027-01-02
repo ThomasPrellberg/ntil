@@ -9,7 +9,22 @@ globalThis.RLE = (() => {
     return n;
   }
 
-  function parse(text, fallbackSize) {
+  // Split only on dimension lines, never on blank lines inside a pattern.
+  // Headerless input remains available for a single board with a supplied n.
+  function splitBoards(text) {
+    const starts = [];
+    for (const match of text.matchAll(/^[^\S\r\n]*x[^\S\r\n]*=/gim)) {
+      starts.push(match.index);
+      if (starts.length > 256) throw Error('Submit at most 256 boards at a time.');
+    }
+    if (starts.length < 2) return [text];
+    if (text.slice(0, starts[0]).split(/[\r\n]+/).some(line => !/^\s*(?:#.*)?$/.test(line))) {
+      throw Error('Only blank lines and # comments may precede the first board. Give each board its own x, y header.');
+    }
+    return starts.map((start, i) => text.slice(start, starts[i + 1]));
+  }
+
+  function parse(text, fallbackSize, pointBudget = Infinity) {
     if (typeof text !== 'string') throw Error('Paste a configuration in RLE format.');
     const lines = text.split(/[\r\n]+/).map(s => s.trim()).filter(s => s && !s.startsWith('#'));
     if (!lines.length) throw Error('Paste a configuration in RLE format.');
@@ -41,6 +56,7 @@ globalThis.RLE = (() => {
               (x + 1) + ', ' + y + '), (' + (x + 2) + ', ' + y + ').');
           }
           if (points.length + run > 2 * n) throw Error('More than 2n points force three points in a row.');
+          if (points.length + run > pointBudget) throw RangeError('The submission exceeds the total point limit.');
           for (let a = x; a < x + run; a++) points.push([a, y]);
         }
         x += run;
@@ -95,19 +111,21 @@ globalThis.RLE = (() => {
 
   // GitHub issue text is limited; valid large configurations use a .txt
   // attachment in the same submission issue instead of requiring a maintainer.
-  function submission(n, k, rle, credit) {
+  function submission(n, k, rle, credit, count = 1) {
     const preamble = credit ? 'Credit to: ' + credit + '\n\n' : '';
     const inline = preamble + '```rle\n' + rle + '```';
     if (new TextEncoder().encode(inline).length <= 65000) {
       return { body: inline, filename: null };
     }
-    const filename = 'ntil-' + n + '-' + k + '.rle.txt';
+    const filename = count > 1 ? 'ntil-bulk.rle.txt' : 'ntil-' + n + '-' + k + '.rle.txt';
+    const description = count > 1 ? 'Bulk submission: ' + count + ' configurations.'
+      : 'Configuration: ' + k + ' points on a ' + n + ' × ' + n + ' grid.';
     return {
-      body: preamble + 'Configuration: ' + k + ' points on a ' + n + ' × ' + n + ' grid.\n\n' +
+      body: preamble + description + '\n\n' +
         'Attach the downloaded ' + filename + ' below before submitting.\n',
       filename
     };
   }
 
-  return Object.freeze({ parse, encode, symmetry, submission });
+  return Object.freeze({ splitBoards, parse, encode, symmetry, submission });
 })();

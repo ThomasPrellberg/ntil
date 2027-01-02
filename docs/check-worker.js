@@ -1,12 +1,9 @@
 'use strict';
-importScripts('limits.js?v=1', 'rle.js?v=2');
+importScripts('limits.js?v=1', 'rle.js?v=3');
 const maxPoints = 2 * NTILLimits.plotLimit;
 
-function check(points) {
+function check(points, report) {
   const k = points.length;
-  if (k > maxPoints) {
-    throw Error('For more than ' + maxPoints.toLocaleString('en-GB') + ' points, use the offline C++ checker in tools/verify.cpp in the GitHub repository.');
-  }
   const x = Int32Array.from(points, p => p[0]);
   const y = Int32Array.from(points, p => p[1]);
   const bins = 4 * k;
@@ -37,7 +34,7 @@ function check(points) {
     }
     if ((i & 15) === 0 && performance.now() - last > 100) {
       const left = k - i - 1;
-      self.postMessage({progress: 1 - left * (left - 1) / (k * (k - 1))});
+      report(1 - left * (left - 1) / (k * (k - 1)));
       last = performance.now();
     }
   }
@@ -46,12 +43,37 @@ function check(points) {
 self.onmessage = ({data: {text, n: fallback}}) => {
   try {
     self.postMessage({progress: 0});
-    const {n, points} = RLE.parse(text, fallback);
-    check(points);
-    const sym = RLE.symmetry(n, points);
-    const rle = RLE.encode(n, points);
+    const parts = RLE.splitBoards(text);
+    const count = parts.length;
+    // Enforce the shared budget before doing any quadratic geometry checks.
+    let remaining = maxPoints;
+    const boards = parts.map(part => {
+      try {
+        const board = RLE.parse(part, count === 1 ? fallback : undefined, remaining);
+        remaining -= board.points.length;
+        return board;
+      } catch (err) {
+        if (err instanceof RangeError) {
+          throw Error('Submit at most ' + maxPoints.toLocaleString('en-GB') + ' points in total. For larger checks, use the offline C++ checker in tools/verify.cpp.');
+        }
+        return {error: err.message};
+      }
+    });
+    const entries = boards.map(({n, points, error}, i) => {
+      if (error) return {ok: false, error};
+      const report = progress => self.postMessage({progress, index: i + 1, count});
+      if (count > 1) report(0);
+      try {
+        check(points, report);
+        const rle = RLE.encode(n, points);
+        return {ok: true, n, k: points.length, rle};
+      } catch (err) {
+        return {ok: false, n, error: err.message};
+      }
+    });
     self.postMessage({progress: 1});
-    self.postMessage({ok: true, n, k: points.length, sym, rle});
+    if (count === 1 && entries[0].ok) entries[0].sym = RLE.symmetry(boards[0].n, boards[0].points);
+    self.postMessage(count === 1 ? entries[0] : {ok: true, entries});
   } catch (err) {
     self.postMessage({ok: false, error: err.message});
   }
